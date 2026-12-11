@@ -1,0 +1,3602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conditions, Visas &amp; Melt Radar — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.74);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-hover: #a63547;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    html.dark, .dark {
+      --bg: #111522;
+      --paper: #191f30;
+      --ink: #eef2fb;
+      --muted: #98a3ba;
+      --line: #283047;
+      --soft-line: #22293e;
+      --primary-soft: rgba(104, 84, 223, 0.18);
+      --primary-ink: #c7befa;
+      --ok-bg: rgba(31, 138, 104, 0.18);
+      --warn-bg: rgba(179, 107, 20, 0.2);
+      --danger-bg: rgba(192, 67, 86, 0.2);
+      --info-bg: rgba(46, 109, 180, 0.2);
+      --neutral-bg: rgba(88, 99, 122, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mr-1 { margin-right: 4px; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    html.dark .nav-link, .dark .nav-link { color: var(--muted); }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: var(--soft-line); color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page {
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 26px 30px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .head-left { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--soft-line); border-color: #d6dce9; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-danger, .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn-danger:hover, .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+      color: #ffffff !important;
+    }
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff !important;
+    }
+    .btn-ok:hover {
+      background: #197457;
+      border-color: #197457;
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
+      color: #ffffff !important;
+    }
+    .btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { height: 27px; padding: 0 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn-icon {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-icon:hover { background: var(--soft-line); color: var(--ink); }
+    .btn-icon.danger:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(192, 67, 86, 0.35);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Dark Anti-Melt Command Hero */
+    .radar-hero {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 1px solid #2f3454;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .radar-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #c2bcf8;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+    }
+    .hero-meta {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--hero-muted);
+    }
+    .orientation-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hero-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .orientation-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .hero-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hero-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--hero-muted);
+    }
+    .hero-stat-val {
+      font-size: 23px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .hero-stat-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .hero-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid var(--hero-border);
+    }
+    .hero-meter-wrap {
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hero-meter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hero-muted);
+      white-space: nowrap;
+    }
+    .hero-meter-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      min-width: 100px;
+    }
+    .hero-meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #8b7af0, #34d399);
+      transition: width 0.25s ease;
+    }
+    .hero-meter-pct {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Workflow Execution Banner */
+    .workflow-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      border: 1px solid rgba(31, 138, 104, 0.28);
+      color: var(--ok);
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .workflow-banner.visible { display: flex; }
+    .workflow-banner-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .workflow-banner strong { font-weight: 700; }
+
+    /* Top Alert Summary Strip (3 Focus Cards) */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .focus-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .focus-card:hover {
+      border-color: #c5cdf0;
+      background: var(--paper);
+    }
+    .focus-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .focus-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+    .focus-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .focus-card.active .focus-label { color: var(--primary-ink); }
+    .focus-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .focus-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Filter Toolbar & Active Filter Chips */
+    .filter-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mode-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mode-pill {
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .mode-pill:hover { color: var(--ink); border-color: #cbd3e3; }
+    .mode-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .mode-pill-count {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      background: rgba(23, 33, 55, 0.08);
+      color: inherit;
+    }
+    .mode-pill.active .mode-pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      min-width: 240px;
+    }
+    .search-box i {
+      color: var(--muted);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      width: 100%;
+    }
+    .select-ctrl {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .toggle-chip input { accent-color: var(--primary); cursor: pointer; }
+
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--soft-line);
+    }
+    .active-filters-bar.visible { display: flex; }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+      opacity: 0.8;
+    }
+    .filter-chip button:hover { opacity: 1; }
+    .clear-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary-ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 6px;
+    }
+    .clear-all-btn:hover { text-decoration: underline; }
+
+    /* Asymmetric Split Workspace */
+    .radar-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.2px;
+    }
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Expandable Student Clearance & Melt Matrix Cards */
+    .dossier-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--neutral);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .dossier-card.severity-critical { border-left-color: var(--danger); }
+    .dossier-card.severity-melt { border-left-color: var(--warn); }
+    .dossier-card.severity-cleared { border-left-color: var(--ok); }
+
+    .dossier-head {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dossier-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dossier-identity {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dossier-link {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dossier-link:hover { color: var(--primary); }
+    .app-code-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .dossier-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dossier-right-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .condition-callout {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .condition-callout-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .dossier-meter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mini-meter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 220px;
+    }
+    .mini-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      min-width: 90px;
+    }
+    .mini-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+    .mini-fill.ok { background: var(--ok); }
+    .mini-fill.warn { background: var(--warn); }
+    .mini-fill.danger { background: var(--danger); }
+
+    .dossier-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dossier-body {
+      border-top: 1px solid var(--line);
+      background: var(--soft-line);
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dossier-body.collapsed { display: none; }
+
+    .phase-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .phase-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+    }
+
+    .milestone-row {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .milestone-info {
+      min-width: 240px;
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .milestone-title-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .milestone-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .drive-btn {
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      color: var(--primary-ink);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .drive-btn:hover { border-color: var(--primary); }
+
+    .milestone-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Calm Green Empty State */
+    .empty-readiness {
+      display: none;
+      background: var(--ok-bg);
+      border: 1px solid rgba(31, 138, 104, 0.28);
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--ink);
+    }
+    .empty-readiness.visible { display: block; }
+    .empty-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ok);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin: 0 auto 12px;
+      border: 1px solid rgba(31, 138, 104, 0.25);
+    }
+    .empty-readiness h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .empty-readiness p {
+      margin: 0 auto 14px;
+      max-width: 520px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Right Governance Rail Cards */
+    .visa-card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px 14px;
+      background: var(--soft-line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .visa-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .visa-student-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .visa-student-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .visa-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .visa-step {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .visa-step i.ok { color: var(--ok); }
+    .visa-step i.warn { color: var(--warn); }
+    .visa-step i.danger { color: var(--danger); }
+
+    .mkt-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--soft-line);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mkt-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mkt-item-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mkt-item-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Modals & Paper Sheet */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.5);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 680px;
+      max-width: 100%;
+      max-height: 92vh;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 48px rgba(23, 33, 55, 0.24);
+      overflow: hidden;
+    }
+    .modal-card.compact { width: 490px; padding: 20px; }
+    .modal-head-bar {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head-bar h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-icon.danger { background: var(--danger-bg); color: var(--danger); }
+    .modal-icon.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .field textarea { min-height: 112px; resize: vertical; line-height: 1.45; }
+
+    .citation-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(104, 84, 223, 0.22);
+      font-size: 12px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .citation-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .guard-note {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--ok-bg);
+      border: 1px solid rgba(31, 138, 104, 0.25);
+      color: var(--ok);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .paper-sheet {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--soft-line);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .paper-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .paper-meta div strong { display: block; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .paper-meta div span { color: var(--ink); font-weight: 600; }
+
+    .ai-chips { display: flex; flex-direction: column; gap: 6px; }
+    .ai-chip-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .ai-chip-btn:hover { border-color: var(--primary); }
+    .ai-response-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .confirm-meta {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: none;
+    }
+    .confirm-meta.visible { display: block; }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 95;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.25);
+      max-width: 420px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1140px) {
+      .hero-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .focus-grid { grid-template-columns: 1fr; }
+      .radar-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr !important; }
+      aside.sidebar {
+        position: fixed;
+        left: -250px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; }
+      .shade.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 40px; }
+      .hero-grid-4 { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .visa-steps { grid-template-columns: 1fr; }
+      .paper-meta { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link" href="#/admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link" href="#/inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link" href="#/holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link" href="#/decisions-aid">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link" href="#/contracts-deposits">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link active" href="#/melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link" href="#/yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        FERPA Isolated · #161 SIS Linked
+      </div>
+    </aside>
+
+    <div class="shade" id="sidebarShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="eyebrow">
+              <i class="fas fa-shield-alt"></i>
+              <span>NORTHBRIDGE EDUCATION · POST-OFFER &amp; ANTI-MELT RADAR</span>
+            </div>
+            <h1 class="page-title">Conditions, Visas &amp; Melt Radar</h1>
+            <p class="subtitle">Monitor post-offer academic conditions, F-1 SEVIS I-20 visa milestones, and pre-orientation anti-summer-melt interventions prior to #161 SIS matriculation.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="open-ai">
+              <i class="fas fa-wand-magic-sparkles"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnAddMilestone" data-action="open-milestone-modal">
+              <i class="fas fa-plus"></i>
+              <span>Add Milestone</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnOpenBulkNudge" data-action="open-bulk-nudge" style="color: #ffffff !important;">
+              <i class="fas fa-paper-plane"></i>
+              <span>Draft Melt Nudges</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dark Anti-Melt Command Hero -->
+        <section class="radar-hero" aria-label="Post-Offer Conditions and Anti-Melt Command">
+          <div class="radar-hero-top">
+            <div>
+              <div class="hero-kicker">CONDITIONAL CLEARANCE, SEVIS I-20 &amp; ANTI-SUMMER-MELT RADAR · ADM-017 · ADM-020 · ADM-022</div>
+              <h2 class="hero-title" id="heroHeadline">Post-Offer &amp; Pre-Matriculation Risk Watch</h2>
+              <p class="hero-meta" id="heroSubline">Tracking ADMIT_CONDITIONAL GPA/I-20 gates alongside deposited enrollees approaching Fall 2026 orientation</p>
+            </div>
+            <div class="orientation-pill tabular">
+              <span class="dot"></span>
+              <span>35 days to Fall 2026 Orientation · Fall Move-In Gate</span>
+            </div>
+          </div>
+
+          <div class="hero-grid-4" id="heroTelemetryGrid">
+            <!-- Dynamically rendered -->
+          </div>
+
+          <div class="hero-progress-row">
+            <div class="hero-meter-wrap">
+              <span class="hero-meter-label">Post-Offer Milestone Clearance</span>
+              <div class="hero-meter-track">
+                <div class="hero-meter-fill" id="heroProgressFill" style="width: 0%;"></div>
+              </div>
+              <span class="hero-meter-pct tabular" id="heroProgressLabel">0 / 0 Verified (0.0%)</span>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-hero-ghost btn-sm" id="btnRunMeltWorkflow" data-action="run-melt-workflow" style="color: #ffffff !important;">
+                <i class="fas fa-bolt"></i><span>Run Melt Radar Workflow</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnHeroDraftNudge" data-action="open-bulk-nudge" style="color: #ffffff !important;">
+                <i class="fas fa-envelope-open-text"></i><span>Draft Nudge Batch (ADM-022)</span>
+              </button>
+              <a class="btn btn-hero-ghost btn-sm" href="#/contracts-deposits" style="color: #ffffff !important;">
+                <i class="fas fa-file-signature"></i><span>View Contracts &amp; Deposits</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Workflow Execution Status Banner -->
+        <div class="workflow-banner" id="workflowBanner" role="status" aria-live="polite">
+          <div class="workflow-banner-copy">
+            <i class="fas fa-check-circle"></i>
+            <span id="workflowBannerText">Workflow ready.</span>
+          </div>
+          <button type="button" class="btn btn-xs" id="btnDismissWorkflowBanner" data-action="dismiss-wf-banner">Dismiss</button>
+        </div>
+
+        <!-- Top Alert Summary Strip (3 Focus Cards) -->
+        <section class="focus-grid" id="focusCardsGrid" aria-label="Post-Offer Risk Focus Cards">
+          <!-- Dynamically rendered -->
+        </section>
+
+        <!-- Mode Pills + Search + #activeFilterTagsBar -->
+        <section class="filter-panel" aria-label="Melt Radar Filters">
+          <div class="filter-row">
+            <div class="mode-pills" id="modePills" role="tablist" aria-label="Post-Offer Risk Modes">
+              <!-- Dynamically rendered -->
+            </div>
+            <div class="toolbar-controls">
+              <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="searchInput" placeholder="Search applicant, APP #, or item..." aria-label="Search post-offer records" />
+              </div>
+              <select class="select-ctrl" id="itemStatusFilter" aria-label="Filter by checklist item status">
+                <option value="ALL">All Item Statuses</option>
+                <option value="MISSING">Missing Only</option>
+                <option value="UPLOADED_PENDING_VERIFY">Pending Verification</option>
+                <option value="REJECTED_REUPLOAD">Rejected (Re-Upload)</option>
+                <option value="VERIFIED">Verified</option>
+                <option value="WAIVED">Waived</option>
+              </select>
+              <label class="toggle-chip">
+                <input type="checkbox" id="chkIncludeCleared" />
+                <span>Include Cleared / Matriculated</span>
+              </label>
+            </div>
+          </div>
+          <div class="active-filters-bar" id="activeFilterTagsBar" aria-live="polite">
+            <!-- Dynamically rendered -->
+          </div>
+        </section>
+
+        <!-- Lower Asymmetric Split: Student Clearance & Melt Matrix + Governance Rail -->
+        <section class="radar-split">
+          <div class="stack">
+            <div class="panel" style="padding: 16px 18px;">
+              <div class="panel-head" style="margin-bottom: 0;">
+                <div>
+                  <h2 class="panel-title"><i class="fas fa-tasks" style="color: var(--primary);"></i> Student Clearance &amp; Melt Matrix</h2>
+                  <p class="panel-sub" id="matrixSubtitle">Grouped by applicant across POST_OFFER_CONDITION and PRE_MATRICULATION_MELT milestones</p>
+                </div>
+                <span class="tag tag-primary tabular" id="matrixCountTag">0 dossiers</span>
+              </div>
+            </div>
+
+            <div class="stack" id="studentMatrixList">
+              <!-- Dynamically rendered expandable student dossier cards -->
+            </div>
+
+            <!-- Calm Green Empty State -->
+            <div class="empty-readiness" id="emptyReadinessCard">
+              <div class="empty-icon-circle"><i class="fas fa-check-double"></i></div>
+              <h3 id="emptyReadinessTitle">All deposited students have cleared offer conditions and pre-matriculation melt milestones</h3>
+              <p id="emptyReadinessDesc">No active post-offer condition blockers or summer-melt checklist gaps match your current filter criteria.</p>
+              <div style="display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                <button type="button" class="btn" id="btnEmptyReset" data-action="reset-filters">Reset Filters</button>
+                <button type="button" class="btn btn-ok" id="btnEmptyShowAll" data-action="show-cleared" style="color: #ffffff !important;">Show Cleared &amp; Matriculated</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="stack" aria-label="Visa Pipeline and MKT Nudge Rail">
+            <!-- International I-20 / SEVIS Pipeline Card -->
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title"><i class="fas fa-passport" style="color: var(--info);"></i> International I-20 / SEVIS Track</h2>
+                  <p class="panel-sub">Applicants with requiresStudentVisa = true (ADM-017)</p>
+                </div>
+                <span class="tag tag-info tabular" id="visaTrackCount">0 F-1 files</span>
+              </div>
+              <div class="stack" id="visaTrackList">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+
+            <!-- Grounded MKT Nudge Templates & Dispatch Log -->
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title"><i class="fas fa-bullhorn" style="color: var(--primary);"></i> MKT Nudge Channels &amp; Log</h2>
+                  <p class="panel-sub">Human-in-the-loop MktEmailMessage &amp; MktSmsMessage (ADM-022)</p>
+                </div>
+                <span class="tag tag-neutral tabular" id="mktLogCount">0 templates</span>
+              </div>
+              <div class="stack" id="mktChannelList">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Grounded AI Missing-Item & Melt Nudge Drafter Modal (ADM-022) -->
+  <div class="modal-backdrop" id="nudgeModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="nudgeModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="nudgeModalTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right: 7px;"></i>Draft Grounded Melt / Condition Nudge (ADM-022)</h3>
+        <button type="button" class="btn-icon" data-action="close-nudge-modal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="guard-note">
+          <i class="fas fa-shield-alt"></i>
+          <span><strong>Grounded Human-in-the-Loop Gate:</strong> Message cites ONLY verified open checklist items from EduApplicationChecklistItem and requires counselor approval before MKT dispatch.</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="nudgeTargetSelect">Target Student / Cohort</label>
+            <select id="nudgeTargetSelect"></select>
+          </div>
+          <div class="field">
+            <label for="nudgeChannelSelect">Delivery Channel (MKT Suite)</label>
+            <select id="nudgeChannelSelect">
+              <option value="EMAIL_AND_SMS">Email + SMS (MktEmailMessage &amp; MktSmsMessage)</option>
+              <option value="EMAIL">Email Only (MktEmailMessage)</option>
+              <option value="SMS">SMS Only (MktSmsMessage · GSM7)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="nudgeLocaleSelect">Locale / Language (Guardian Match)</label>
+            <select id="nudgeLocaleSelect">
+              <option value="en-US">en-US (English · US)</option>
+              <option value="en-GB">en-GB (English · International)</option>
+              <option value="ja-JP">ja-JP (Japanese / Bilingual)</option>
+              <option value="es-US">es-US (Spanish / Bilingual)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nudgeRecipientSelect">Recipient Scope</label>
+            <select id="nudgeRecipientSelect">
+              <option value="APPLICANT_AND_GUARDIAN">Applicant + Custodial Guardian / Financial Sponsor</option>
+              <option value="APPLICANT_ONLY">Applicant Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="citation-box" id="nudgeCitationsBox">
+          <!-- Dynamically populated exact missing item citations -->
+        </div>
+
+        <div class="field" id="nudgeSubjectWrap">
+          <label for="nudgeSubjectInput">Email Subject</label>
+          <input type="text" id="nudgeSubjectInput" />
+        </div>
+
+        <div class="field">
+          <label for="nudgeBodyTextarea" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Grounded Message Draft (Editable before dispatch)</span>
+            <span class="tabular" id="nudgeSmsCounter" style="font-weight:500;color:var(--muted);font-size:11px;">0 chars</span>
+          </label>
+          <textarea id="nudgeBodyTextarea"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-action="close-nudge-modal">Cancel</button>
+        <button type="button" class="btn" id="btnRegenerateDraft" data-action="regenerate-nudge"><i class="fas fa-sync-alt"></i><span>Re-Ground Citations</span></button>
+        <button type="button" class="btn btn-primary" id="btnDispatchNudge" data-action="dispatch-nudge" style="color: #ffffff !important;"><i class="fas fa-paper-plane"></i><span>Approve &amp; Dispatch via MKT</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drive Document Preview & Verification Modal -->
+  <div class="modal-backdrop" id="driveModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="driveModalTitle"><i class="fas fa-file-alt" style="color: var(--primary); margin-right: 7px;"></i>Drive Document Verification</h3>
+        <button type="button" class="btn-icon" data-action="close-drive-modal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="driveModalBody">
+        <!-- Dynamically populated -->
+      </div>
+      <div class="modal-foot" id="driveModalFoot">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Post-Offer Milestone Modal -->
+  <div class="modal-backdrop" id="milestoneModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="milestoneModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="milestoneModalTitle">Add Post-Offer / Melt Milestone</h3>
+        <button type="button" class="btn-icon" data-action="close-milestone-modal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="milestoneForm">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="msAppSelect">Applicant &amp; Application</label>
+              <select id="msAppSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="msPhaseSelect">Checklist Phase</label>
+              <select id="msPhaseSelect" required>
+                <option value="POST_OFFER_CONDITION">POST_OFFER_CONDITION (Offer / Visa Gate)</option>
+                <option value="PRE_MATRICULATION_MELT">PRE_MATRICULATION_MELT (Onboarding / Melt)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="msCodeInput">Item Code</label>
+              <input type="text" id="msCodeInput" placeholder="e.g. I20_FIN_AFFIDAVIT" required />
+            </div>
+            <div class="field">
+              <label for="msStatusSelect">Verification Status</label>
+              <select id="msStatusSelect" required>
+                <option value="MISSING">MISSING</option>
+                <option value="UPLOADED_PENDING_VERIFY">UPLOADED_PENDING_VERIFY</option>
+                <option value="VERIFIED">VERIFIED</option>
+                <option value="REJECTED_REUPLOAD">REJECTED_REUPLOAD</option>
+                <option value="WAIVED">WAIVED</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="msLabelInput">Milestone Description</label>
+            <input type="text" id="msLabelInput" placeholder="e.g. Campus Health Immunization Record" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="msDriveInput">Drive File Reference (Optional)</label>
+              <input type="text" id="msDriveInput" placeholder="e.g. drv_health_record_01" />
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <label class="toggle-chip" style="height: 36px;">
+                <input type="checkbox" id="msRequiredCheck" checked />
+                <span>Required for Clearance / Matriculation</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-action="close-milestone-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveMilestone" style="color: #ffffff !important;">Save Milestone</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ask Rapider Contextual AI Modal -->
+  <div class="modal-backdrop" id="aiModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="aiModalTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right: 7px;"></i>Ask Rapider · Conditions, Visas &amp; Melt Radar</h3>
+        <button type="button" class="btn-icon" data-action="close-ai-modal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-chips">
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Draft a personalized checklist nudge for Amara Okafor and Sora Takahashi listing only their still-missing post-offer and immunization items.">
+            Draft a personalized checklist nudge for Amara Okafor and Sora Takahashi listing only their still-missing post-offer and immunization items.
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Summarize all F-1 international visa I-20 milestones and conditional GPA requirements blocking #161 SIS matriculation.">
+            Summarize all F-1 international visa I-20 milestones and conditional GPA requirements blocking #161 SIS matriculation.
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Which deposited students are within 35 days of orientation with incomplete pre-matriculation items?">
+            Which deposited students are within 35 days of orientation with incomplete pre-matriculation items?
+          </button>
+        </div>
+        <form id="aiPromptForm" style="display:flex;gap:8px;">
+          <input type="text" id="aiPromptInput" placeholder="Ask about conditional offers, I-20 clearances, or melt risk..." style="flex:1;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-family:inherit;font-size:13px;background:var(--paper);color:var(--ink);" />
+          <button type="submit" class="btn btn-primary" id="btnSubmitAi" style="color: #ffffff !important;">Ask</button>
+        </form>
+        <div class="ai-response-box" id="aiResponseBox">Select a prompt above or enter a question to inspect live post-offer condition and melt telemetry.</div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-action="close-ai-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (#rapiderConfirmOkBtn) -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <div class="modal-icon" id="confirmIcon"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <h3 id="confirmTitle" style="margin:0;font-size:16px;font-weight:700;">Confirm Action</h3>
+        </div>
+      </div>
+      <p id="confirmMessage" style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5;"></p>
+      <div class="confirm-meta tabular" id="confirmMeta"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn" data-action="cancel-confirm">Cancel</button>
+        <button type="button" class="btn btn-primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'rapider_edu_melt_onboarding_filters_v1';
+
+      var PREVIEW_DATA = {
+        terms: [
+          { id: 'term-fall-2026', code: 'FALL-2026', name: 'Fall 2026 Intake', startDate: '2026-09-01T08:00:00Z' },
+          { id: 'term-ay-2026', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year', startDate: '2026-09-02T08:00:00Z' }
+        ],
+        programs: [
+          { id: 'prog-bscs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE' },
+          { id: 'prog-bsbio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE' },
+          { id: 'prog-msds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE' },
+          { id: 'prog-k12up', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER' }
+        ],
+        employees: [
+          { id: 'emp-elena', employeeNumber: 'EMP-ADM-001', preferredName: 'Dr. Elena Vance', jobTitle: 'Dean of Admissions & Enrollment' },
+          { id: 'emp-marcus', employeeNumber: 'EMP-ADM-002', preferredName: 'Marcus Thorne', jobTitle: 'Associate Director — Northeast & STEM' },
+          { id: 'emp-rachel', employeeNumber: 'EMP-ADM-005', preferredName: 'Rachel Osei', jobTitle: 'K-12 Enrollment & Financial Aid Manager' }
+        ],
+        contacts: [
+          { id: 'con-chinedu', fullName: 'Chinedu Okafor', email: 'chinedu.okafor@okafor-eng.ng', phoneE164: '+442079460821', preferredLanguage: 'en-GB', timezone: 'Europe/London', title: 'Financial Sponsor & Father' },
+          { id: 'con-kenji', fullName: 'Kenji Takahashi', email: 'k.takahashi@tokyo-robotics.jp', phoneE164: '+81355550132', preferredLanguage: 'ja-JP', timezone: 'Asia/Tokyo', title: 'Father / Financial Sponsor' },
+          { id: 'con-claire', fullName: 'Claire Gallagher', email: 'claire.gallagher@bostoncivic.org', phoneE164: '+16175550199', preferredLanguage: 'en-US', timezone: 'America/New_York', title: 'Mother / K-12 Custodial Guardian' },
+          { id: 'con-hannah', fullName: 'Hannah Brooks', email: 'hannah.brooks@northbridge-alum.org', phoneE164: '+16175550165', preferredLanguage: 'en-US', timezone: 'America/New_York', title: 'Alumni Guardian (Class of 2001)' }
+        ],
+        students: [
+          { id: 'stu-noah', studentNumber: 'STU-2025-4418', firstName: 'Noah', lastName: 'Gallagher', gradeLevelOrYear: 'Grade 8', enrollmentStatus: 'ACTIVE' },
+          { id: 'stu-chloe', studentNumber: 'STU-2026-8841', firstName: 'Chloe', lastName: 'Brooks', gradeLevelOrYear: 'Freshman (BS-BIO)', enrollmentStatus: 'MATRICULATED_INCOMING' }
+        ],
+        inquiries: [
+          { id: 'inq-amara', fullName: 'Amara Okafor', email: 'amara.okafor@ibscholar.org', phoneE164: '+442079460829', guardianContactId: 'con-chinedu', counselorEmployeeId: 'emp-elena', priorityFlags: [] },
+          { id: 'inq-sora', fullName: 'Sora Takahashi', email: 'sora.takahashi@waseda-alum.jp', phoneE164: '+81355550194', guardianContactId: 'con-kenji', counselorEmployeeId: 'emp-elena', priorityFlags: [] },
+          { id: 'inq-liam', fullName: 'Liam Gallagher', email: 'liam.gallagher@brookline-fam.org', phoneE164: '+16175550248', guardianContactId: 'con-claire', counselorEmployeeId: 'emp-rachel', priorityFlags: ['SIBLING'] },
+          { id: 'inq-chloe', fullName: 'Chloe Brooks', email: 'chloe.brooks@brookline-prep.edu', phoneE164: '+16175550277', guardianContactId: 'con-hannah', counselorEmployeeId: 'emp-marcus', priorityFlags: ['ALUMNI_LEGACY'] }
+        ],
+        applications: [
+          {
+            id: 'app-amara',
+            inquiryId: 'inq-amara',
+            targetTermId: 'term-fall-2026',
+            targetProgramId: 'prog-bscs',
+            applicationNumber: 'APP-2026-04204',
+            applicantName: 'Amara Okafor',
+            roundType: 'EARLY_ACTION',
+            stage: 'DECISION_RELEASED',
+            currentReaderBin: 'DEAN_FINAL',
+            requiresStudentVisa: true,
+            matriculatedStudentId: null,
+            version: 5,
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'app-sora',
+            inquiryId: 'inq-sora',
+            targetTermId: 'term-fall-2026',
+            targetProgramId: 'prog-msds',
+            applicationNumber: 'APP-2026-04225',
+            applicantName: 'Sora Takahashi',
+            roundType: 'ROLLING',
+            stage: 'DECISION_RELEASED',
+            currentReaderBin: 'DEAN_FINAL',
+            requiresStudentVisa: true,
+            matriculatedStudentId: null,
+            version: 5,
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'app-liam',
+            inquiryId: 'inq-liam',
+            targetTermId: 'term-ay-2026',
+            targetProgramId: 'prog-k12up',
+            applicationNumber: 'APP-2026-04211',
+            applicantName: 'Liam Gallagher',
+            roundType: 'K12_STANDARD',
+            stage: 'MATRICULATED',
+            currentReaderBin: 'DEAN_FINAL',
+            requiresStudentVisa: false,
+            matriculatedStudentId: 'stu-noah',
+            version: 6,
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'app-chloe',
+            inquiryId: 'inq-chloe',
+            targetTermId: 'term-fall-2026',
+            targetProgramId: 'prog-bsbio',
+            applicationNumber: 'APP-2026-04170',
+            applicantName: 'Chloe Brooks',
+            roundType: 'EARLY_DECISION',
+            stage: 'MATRICULATED',
+            currentReaderBin: 'DEAN_FINAL',
+            requiresStudentVisa: false,
+            matriculatedStudentId: 'stu-chloe',
+            version: 6,
+            status: 'ACTIVE',
+            isDeleted: false
+          }
+        ],
+        decisions: [
+          {
+            id: 'dec-amara',
+            applicationId: 'app-amara',
+            decisionOutcome: 'ADMIT_CONDITIONAL',
+            conditionsSummary: 'Maintain final IB transcript GPA >= 3.00 and submit I-20 financial affidavit.',
+            conditionsCleared: false,
+            embargoStatus: 'RELEASED_TO_APPLICANT',
+            replyDeadlineAt: '2027-01-15T23:59:00Z',
+            version: 2,
+            status: 'RELEASED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-sora',
+            applicationId: 'app-sora',
+            decisionOutcome: 'ADMIT_CONDITIONAL',
+            conditionsSummary: 'SEVIS I-20 cleared; complete pre-matriculation immunization & orientation RSVP.',
+            conditionsCleared: true,
+            embargoStatus: 'RELEASED_TO_APPLICANT',
+            replyDeadlineAt: '2026-12-20T23:59:00Z',
+            version: 2,
+            status: 'RELEASED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-liam',
+            applicationId: 'app-liam',
+            decisionOutcome: 'ADMIT_UNCONDITIONAL',
+            conditionsSummary: 'None — unconditional K-12 Upper School seat offer.',
+            conditionsCleared: true,
+            embargoStatus: 'RELEASED_TO_APPLICANT',
+            replyDeadlineAt: '2026-12-15T23:59:00Z',
+            version: 2,
+            status: 'RELEASED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-chloe',
+            applicationId: 'app-chloe',
+            decisionOutcome: 'ADMIT_UNCONDITIONAL',
+            conditionsSummary: 'None — Early Decision Alumni Scholar admit.',
+            conditionsCleared: true,
+            embargoStatus: 'RELEASED_TO_APPLICANT',
+            replyDeadlineAt: '2026-12-01T23:59:00Z',
+            version: 2,
+            status: 'RELEASED',
+            isDeleted: false
+          }
+        ],
+        contracts: [
+          {
+            id: 'ctr-amara',
+            applicationId: 'app-amara',
+            contractType: 'NEW_ENROLLMENT',
+            paymentPlanChoice: 'SEMI_ANNUAL',
+            netContractAmount: 22500,
+            requiredDepositAmount: 500,
+            currency: 'USD',
+            depositStatus: 'UNPAID',
+            status: 'ISSUED',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-sora',
+            applicationId: 'app-sora',
+            contractType: 'NEW_ENROLLMENT',
+            paymentPlanChoice: 'TEN_MONTH_INSTALLMENT',
+            netContractAmount: 38000,
+            requiredDepositAmount: 750,
+            currency: 'USD',
+            signedGuardianOrStudentName: 'Sora Takahashi',
+            signedAt: '2026-11-30T08:40:00Z',
+            depositStatus: 'PAID',
+            status: 'ACTIVE_EXECUTED',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-liam',
+            applicationId: 'app-liam',
+            contractType: 'NEW_ENROLLMENT',
+            paymentPlanChoice: 'TEN_MONTH_INSTALLMENT',
+            netContractAmount: 21000,
+            requiredDepositAmount: 1500,
+            currency: 'USD',
+            signedGuardianOrStudentName: 'Claire Gallagher',
+            signedAt: '2026-11-28T14:00:00Z',
+            depositStatus: 'PAID',
+            status: 'ACTIVE_EXECUTED',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-chloe',
+            applicationId: 'app-chloe',
+            contractType: 'NEW_ENROLLMENT',
+            paymentPlanChoice: 'ANNUAL_FULL',
+            netContractAmount: 29500,
+            requiredDepositAmount: 500,
+            currency: 'USD',
+            signedGuardianOrStudentName: 'Hannah Brooks',
+            signedAt: '2026-11-15T11:25:00Z',
+            depositStatus: 'PAID',
+            status: 'ACTIVE_EXECUTED',
+            version: 2,
+            isDeleted: false
+          }
+        ],
+        checklistItems: [
+          {
+            id: 'chk-amara-final-gpa',
+            applicationId: 'app-amara',
+            verifiedByEmployeeId: null,
+            itemCode: 'FINAL_TRANSCRIPT_GPA',
+            label: 'Final Official IB Diploma Transcript (GPA >= 3.00)',
+            phase: 'POST_OFFER_CONDITION',
+            isRequired: true,
+            driveFileId: 'drv_ib_final_amara_07',
+            status: 'UPLOADED_PENDING_VERIFY',
+            verifiedAt: null,
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'chk-amara-i20-aff',
+            applicationId: 'app-amara',
+            verifiedByEmployeeId: null,
+            itemCode: 'I20_FIN_AFFIDAVIT',
+            label: 'I-20 Financial Affidavit & Bank Certification',
+            phase: 'POST_OFFER_CONDITION',
+            isRequired: true,
+            driveFileId: null,
+            status: 'MISSING',
+            verifiedAt: null,
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'chk-amara-ielts',
+            applicationId: 'app-amara',
+            verifiedByEmployeeId: 'emp-elena',
+            itemCode: 'ENGLISH_PROFICIENCY',
+            label: 'IELTS / TOEFL Proficiency Verification',
+            phase: 'POST_OFFER_CONDITION',
+            isRequired: true,
+            driveFileId: 'drv_ielts_amara_08',
+            status: 'VERIFIED',
+            verifiedAt: '2026-11-26T10:30:00Z',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'chk-sora-i20',
+            applicationId: 'app-sora',
+            verifiedByEmployeeId: 'emp-elena',
+            itemCode: 'I20_ISSUED_SEVIS',
+            label: 'SEVIS I-20 Issuance & Passport Bio Page',
+            phase: 'POST_OFFER_CONDITION',
+            isRequired: true,
+            driveFileId: 'drv_i20_sora_09',
+            status: 'VERIFIED',
+            verifiedAt: '2026-12-02T09:00:00Z',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'chk-sora-mmr',
+            applicationId: 'app-sora',
+            verifiedByEmployeeId: null,
+            itemCode: 'IMMUNIZATION_MMR',
+            label: 'Campus Health Immunization Record (35d to Orientation)',
+            phase: 'PRE_MATRICULATION_MELT',
+            isRequired: true,
+            driveFileId: null,
+            status: 'MISSING',
+            verifiedAt: null,
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'chk-sora-rsvp',
+            applicationId: 'app-sora',
+            verifiedByEmployeeId: null,
+            itemCode: 'ORIENTATION_RSVP',
+            label: 'New Student Orientation & Housing Survey',
+            phase: 'PRE_MATRICULATION_MELT',
+            isRequired: true,
+            driveFileId: null,
+            status: 'MISSING',
+            verifiedAt: null,
+            version: 1,
+            isDeleted: false
+          }
+        ],
+        emailMessages: [
+          {
+            id: 'eml-melt-01',
+            name: 'Anti-Summer-Melt Immunization & Orientation Reminder',
+            purpose: 'SUMMER_MELT_NUDGE',
+            status: 'ACTIVE',
+            subject: '35 Days to Orientation: Immunization & Housing Survey Due',
+            scheduledAt: '2026-12-15T15:00:00Z',
+            timezone: 'America/New_York',
+            isDeleted: false
+          }
+        ],
+        smsMessages: [
+          {
+            id: 'sms-melt-01',
+            name: 'Orientation RSVP Anti-Melt SMS',
+            purpose: 'SUMMER_MELT_NUDGE',
+            body: 'Northbridge Onboarding: Confirm your orientation session and upload immunization records this week to finalize SIS registration.',
+            status: 'ACTIVE',
+            estimatedSegments: 1,
+            scheduledAt: '2026-12-15T16:30:00Z',
+            isDeleted: false
+          }
+        ]
+      };
+
+      var DRIVE_DOC_PREVIEWS = {
+        drv_ib_final_amara_07: {
+          title: 'Final Official IB Diploma Transcript — Amara Okafor',
+          issuer: 'Greensprings International IB School (IB Exam Session May 2026)',
+          summary: 'Verified IB Diploma Total: 42 / 45 · Converted Unweighted GPA: 3.84 / 4.00 (Exceeds >= 3.00 offer condition). Higher Level Math AA: 7, Computer Science HL: 7, Physics HL: 6.',
+          hash: 'sha256:88f4c12e9a...ib2026'
+        },
+        drv_ielts_amara_08: {
+          title: 'IELTS Academic Official Score Report — Amara Okafor',
+          issuer: 'British Council / Cambridge Assessment',
+          summary: 'Overall Band Score: 8.0 (Listening 8.5, Reading 8.0, Writing 7.5, Speaking 8.0). Meets Northbridge Undergraduate F-1 English proficiency threshold.',
+          hash: 'sha256:40c8b21a7d...ielts8'
+        },
+        drv_i20_sora_09: {
+          title: 'Form I-20 Certificate of Eligibility & Passport Bio — Sora Takahashi',
+          issuer: 'Northbridge Designated School Official (DSO) · SEVIS',
+          summary: 'SEVIS ID: N0039481204 · Program: M.S. Applied Data Science (MS-DS) · Financial Guarantee Verified ($58,200.00). Passport valid through 2031.',
+          hash: 'sha256:93e2a71d0f...sevis20'
+        }
+      };
+
+      var state = {
+        applications: [],
+        decisions: [],
+        contracts: [],
+        checklistItems: [],
+        inquiries: [],
+        programs: [],
+        terms: [],
+        employees: [],
+        contacts: [],
+        students: [],
+        emailMessages: [],
+        smsMessages: [],
+        dispatchLog: [],
+        collapsedCards: {},
+        editingItemId: null,
+        filters: {
+          mode: 'ALL_RISK',
+          itemStatus: 'ALL',
+          includeCleared: false,
+          search: ''
+        },
+        confirmHandler: null,
+        isLiveApi: false
+      };
+
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function fmtMoney(val) {
+        var n = Number(val || 0);
+        if (!Number.isFinite(n)) n = 0;
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtDateShort(iso) {
+        if (!iso) return 'Pending';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return 'Pending';
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function toast(message, type) {
+        var tone = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: tone, message: message });
+          return;
+        }
+        var region = document.getElementById('toastRegion');
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        var icon = tone === 'success' ? 'fa-check-circle' : tone === 'error' ? 'fa-exclamation-circle' : tone === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+        el.innerHTML = '<i class="fas ' + icon + '"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 4000);
+      }
+      window.toast = toast;
+
+      function navigateTo(routeKey, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(entityId ? [routeKey, entityId] : '/' + routeKey);
+          return;
+        }
+        window.location.hash = entityId ? '#/' + routeKey + '/' + encodeURIComponent(entityId) : '#/' + routeKey;
+      }
+
+      function purgeSwrCache() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache();
+          }
+          var keys = Object.keys(sessionStorage);
+          for (var i = 0; i < keys.length; i++) {
+            if (keys[i].indexOf('swr_find_') === 0 || keys[i].indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(keys[i]);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function loadPersistedFilters() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.filters.mode = parsed.mode || 'ALL_RISK';
+            state.filters.itemStatus = parsed.itemStatus || 'ALL';
+            state.filters.includeCleared = Boolean(parsed.includeCleared);
+            state.filters.search = parsed.search || '';
+          }
+        } catch (_) {}
+      }
+
+      function persistFilters() {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state.filters));
+        } catch (_) {}
+      }
+
+      async function safeFindSWR(entityName, fallbackArr) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            var res = await window.rapiderApi.findSWR(entityName, { limit: 250 });
+            if (Array.isArray(res)) {
+              state.isLiveApi = true;
+              return res.filter(function (item) { return item && item.isDeleted !== true; });
+            }
+          } catch (_) {}
+        }
+        return JSON.parse(JSON.stringify(fallbackArr || []));
+      }
+
+      async function loadAllData() {
+        var results = await Promise.all([
+          safeFindSWR('EduApplication', PREVIEW_DATA.applications),
+          safeFindSWR('EduAdmissionDecision', PREVIEW_DATA.decisions),
+          safeFindSWR('EduEnrollmentContract', PREVIEW_DATA.contracts),
+          safeFindSWR('EduApplicationChecklistItem', PREVIEW_DATA.checklistItems),
+          safeFindSWR('EduAdmissionsInquiry', PREVIEW_DATA.inquiries),
+          safeFindSWR('EduAcademicProgram', PREVIEW_DATA.programs),
+          safeFindSWR('EduAcademicTerm', PREVIEW_DATA.terms),
+          safeFindSWR('HrEmployee', PREVIEW_DATA.employees),
+          safeFindSWR('CrmContact', PREVIEW_DATA.contacts),
+          safeFindSWR('EduStudentProfile', PREVIEW_DATA.students),
+          safeFindSWR('MktEmailMessage', PREVIEW_DATA.emailMessages),
+          safeFindSWR('MktSmsMessage', PREVIEW_DATA.smsMessages)
+        ]);
+
+        state.applications = results[0];
+        state.decisions = results[1];
+        state.contracts = results[2];
+        state.checklistItems = results[3];
+        state.inquiries = results[4];
+        state.programs = results[5];
+        state.terms = results[6];
+        state.employees = results[7];
+        state.contacts = results[8];
+        state.students = results[9];
+        state.emailMessages = results[10];
+        state.smsMessages = results[11];
+
+        syncToolbarControls();
+        renderAll();
+      }
+
+      function buildMaps() {
+        var decByAppId = {};
+        var ctrByAppId = {};
+        var itemsByAppId = {};
+        var inqById = {};
+        var progById = {};
+        var termById = {};
+        var empById = {};
+        var contactById = {};
+        var studentById = {};
+
+        state.decisions.forEach(function (d) {
+          if (d.applicationId) decByAppId[d.applicationId] = d;
+        });
+        state.contracts.forEach(function (c) {
+          if (c.applicationId) ctrByAppId[c.applicationId] = c;
+        });
+        state.checklistItems.forEach(function (item) {
+          if (item.phase === 'PRE_DECISION') return;
+          if (!itemsByAppId[item.applicationId]) itemsByAppId[item.applicationId] = [];
+          itemsByAppId[item.applicationId].push(item);
+        });
+        state.inquiries.forEach(function (i) { inqById[i.id] = i; });
+        state.programs.forEach(function (p) { progById[p.id] = p; });
+        state.terms.forEach(function (t) { termById[t.id] = t; });
+        state.employees.forEach(function (e) { empById[e.id] = e; });
+        state.contacts.forEach(function (c) { contactById[c.id] = c; });
+        state.students.forEach(function (s) { studentById[s.id] = s; });
+
+        return {
+          decByAppId: decByAppId,
+          ctrByAppId: ctrByAppId,
+          itemsByAppId: itemsByAppId,
+          inqById: inqById,
+          progById: progById,
+          termById: termById,
+          empById: empById,
+          contactById: contactById,
+          studentById: studentById
+        };
+      }
+
+      function isClearedStatus(status) {
+        return status === 'VERIFIED' || status === 'WAIVED';
+      }
+
+      function buildDossiers(maps) {
+        var dossiers = [];
+        state.applications.forEach(function (app) {
+          var dec = maps.decByAppId[app.id] || null;
+          var ctr = maps.ctrByAppId[app.id] || null;
+          var postItems = maps.itemsByAppId[app.id] || [];
+          var isPostOfferStage = app.stage === 'DECISION_RELEASED' || app.stage === 'MATRICULATED' || Boolean(ctr) || (dec && dec.decisionOutcome && dec.decisionOutcome.indexOf('ADMIT') === 0);
+          if (!isPostOfferStage && postItems.length === 0) return;
+
+          var condItems = postItems.filter(function (i) { return i.phase === 'POST_OFFER_CONDITION'; });
+          var meltItems = postItems.filter(function (i) { return i.phase === 'PRE_MATRICULATION_MELT'; });
+
+          var openCondItems = condItems.filter(function (i) { return !isClearedStatus(i.status); });
+          var openMeltItems = meltItems.filter(function (i) { return !isClearedStatus(i.status); });
+          var openAllItems = postItems.filter(function (i) { return !isClearedStatus(i.status); });
+
+          var hasConditionalPending = Boolean(dec && dec.decisionOutcome === 'ADMIT_CONDITIONAL' && dec.conditionsCleared !== true);
+          var hasMeltRisk = Boolean((ctr && ctr.status === 'ACTIVE_EXECUTED' && openMeltItems.length > 0) || openMeltItems.length > 0);
+          var isVisaTrack = Boolean(app.requiresStudentVisa === true);
+          var isMatriculated = Boolean(app.stage === 'MATRICULATED' && app.matriculatedStudentId);
+
+          var inq = app.inquiryId ? maps.inqById[app.inquiryId] : null;
+          var guardian = inq && inq.guardianContactId ? maps.contactById[inq.guardianContactId] : null;
+          var prog = app.targetProgramId ? maps.progById[app.targetProgramId] : null;
+          var term = app.targetTermId ? maps.termById[app.targetTermId] : null;
+          var counselor = inq && inq.counselorEmployeeId ? maps.empById[inq.counselorEmployeeId] : null;
+          var sisStudent = app.matriculatedStudentId ? maps.studentById[app.matriculatedStudentId] : null;
+
+          var verifiedCount = postItems.filter(function (i) { return isClearedStatus(i.status); }).length;
+          var totalCount = postItems.length;
+          var allCondCleared = condItems.every(function (i) { return !i.isRequired || isClearedStatus(i.status); });
+
+          var depositCleared = Boolean(ctr && (ctr.depositStatus === 'PAID' || ctr.depositStatus === 'WAIVED'));
+          var conditionsCleared = dec ? dec.conditionsCleared === true : true;
+          var readyForSis = Boolean(ctr && ctr.status === 'ACTIVE_EXECUTED' && depositCleared && conditionsCleared && openMeltItems.length === 0 && !isMatriculated);
+
+          var severity = 'cleared';
+          if (hasConditionalPending || openCondItems.length > 0) severity = 'critical';
+          else if (hasMeltRisk || openMeltItems.length > 0) severity = 'melt';
+
+          var daysToOrientation = app.requiresStudentVisa ? 35 : 42;
+          if (isMatriculated) daysToOrientation = 45;
+
+          dossiers.push({
+            app: app,
+            dec: dec,
+            ctr: ctr,
+            inq: inq,
+            guardian: guardian,
+            prog: prog,
+            term: term,
+            counselor: counselor,
+            sisStudent: sisStudent,
+            postItems: postItems,
+            condItems: condItems,
+            meltItems: meltItems,
+            openCondItems: openCondItems,
+            openMeltItems: openMeltItems,
+            openAllItems: openAllItems,
+            verifiedCount: verifiedCount,
+            totalCount: totalCount,
+            allCondCleared: allCondCleared,
+            hasConditionalPending: hasConditionalPending,
+            hasMeltRisk: hasMeltRisk,
+            isVisaTrack: isVisaTrack,
+            isMatriculated: isMatriculated,
+            readyForSis: readyForSis,
+            severity: severity,
+            daysToOrientation: daysToOrientation
+          });
+        });
+
+        // Order critical conditional blockers first, then melt risks, then cleared/matriculated
+        var weight = { critical: 0, melt: 1, cleared: 2 };
+        dossiers.sort(function (a, b) {
+          if (weight[a.severity] !== weight[b.severity]) return weight[a.severity] - weight[b.severity];
+          return String(a.app.applicantName || '').localeCompare(String(b.app.applicantName || ''));
+        });
+
+        return dossiers;
+      }
+
+      function computeTelemetry(dossiers) {
+        var condPending = dossiers.filter(function (d) { return d.hasConditionalPending; });
+        var visaTrack = dossiers.filter(function (d) { return d.isVisaTrack; });
+        var meltRisk = dossiers.filter(function (d) { return d.hasMeltRisk; });
+        var sisReadyOrMat = dossiers.filter(function (d) { return d.isMatriculated || d.readyForSis; });
+
+        var allPostItems = [];
+        dossiers.forEach(function (d) {
+          d.postItems.forEach(function (it) { allPostItems.push(it); });
+        });
+        var verifiedItems = allPostItems.filter(function (it) { return isClearedStatus(it.status); }).length;
+        var totalItems = allPostItems.length;
+        var pct = totalItems > 0 ? Math.round((verifiedItems / totalItems) * 1000) / 10 : 100;
+
+        return {
+          condPending: condPending,
+          visaTrack: visaTrack,
+          meltRisk: meltRisk,
+          sisReadyOrMat: sisReadyOrMat,
+          verifiedItems: verifiedItems,
+          totalItems: totalItems,
+          pct: pct
+        };
+      }
+
+      function getFilteredDossiers(dossiers) {
+        var f = state.filters;
+        var q = (f.search || '').trim().toLowerCase();
+
+        return dossiers.filter(function (d) {
+          if (!f.includeCleared && d.severity === 'cleared' && f.mode === 'ALL_RISK' && f.itemStatus === 'ALL' && !q) {
+            return false;
+          }
+          if (f.mode === 'CONDITIONS') {
+            if (!d.hasConditionalPending && d.condItems.length === 0) return false;
+          } else if (f.mode === 'VISA') {
+            if (!d.isVisaTrack) return false;
+          } else if (f.mode === 'MELT') {
+            if (!d.hasMeltRisk && d.meltItems.length === 0) return false;
+          }
+
+          if (f.itemStatus !== 'ALL') {
+            var hasStatus = d.postItems.some(function (it) { return it.status === f.itemStatus; });
+            if (!hasStatus) return false;
+          }
+
+          if (q) {
+            var hay = [
+              d.app.applicantName,
+              d.app.applicationNumber,
+              d.prog ? d.prog.code : '',
+              d.dec ? d.dec.conditionsSummary : '',
+              d.postItems.map(function (it) { return it.label + ' ' + it.itemCode; }).join(' ')
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+
+          return true;
+        });
+      }
+
+      function renderHero(tel, dossiers) {
+        var heroGrid = document.getElementById('heroTelemetryGrid');
+        var activeBlockers = dossiers.filter(function (d) { return d.severity !== 'cleared'; }).length;
+        document.getElementById('heroHeadline').textContent = activeBlockers > 0
+          ? activeBlockers + ' Active Post-Offer & Melt Interventions Required'
+          : 'All Enrolled Cohorts Cleared for #161 SIS Matriculation';
+
+        heroGrid.innerHTML = [
+          {
+            label: 'Conditional Offers Pending (ADM-017)',
+            val: String(tel.condPending.length),
+            sub: tel.condPending.length ? tel.condPending.map(function (d) { return d.app.applicantName; }).join(', ') : 'All conditions cleared'
+          },
+          {
+            label: 'International I-20 / SEVIS Track',
+            val: String(tel.visaTrack.length),
+            sub: tel.visaTrack.filter(function (d) { return d.openCondItems.length > 0; }).length + ' awaiting affidavit / transcript'
+          },
+          {
+            label: 'Summer-Melt At-Risk (<35d)',
+            val: String(tel.meltRisk.length),
+            sub: tel.meltRisk.length ? 'Missing Immunization & Orientation RSVP' : 'Zero deposited melt alerts'
+          },
+          {
+            label: 'SIS-Ready / Matriculated (#161)',
+            val: String(tel.sisReadyOrMat.length),
+            sub: dossiers.filter(function (d) { return d.isMatriculated; }).length + ' promoted · ' + dossiers.filter(function (d) { return d.readyForSis; }).length + ' ready'
+          }
+        ].map(function (card) {
+          return '<div class="hero-stat">' +
+            '<span class="hero-stat-label">' + esc(card.label) + '</span>' +
+            '<span class="hero-stat-val tabular">' + esc(card.val) + '</span>' +
+            '<span class="hero-stat-sub">' + esc(card.sub) + '</span>' +
+            '</div>';
+        }).join('');
+
+        document.getElementById('heroProgressFill').style.width = Math.min(100, tel.pct) + '%';
+        document.getElementById('heroProgressLabel').textContent = tel.verifiedItems + ' / ' + tel.totalItems + ' Verified (' + tel.pct.toFixed(1) + '%)';
+      }
+
+      function renderFocusCards(tel) {
+        var grid = document.getElementById('focusCardsGrid');
+        var cards = [
+          {
+            mode: 'CONDITIONS',
+            icon: 'fa-clipboard-check',
+            tone: 'tag-danger',
+            badge: 'ADM-017',
+            label: 'Conditional Offers Pending Clearance',
+            val: tel.condPending.length,
+            desc: tel.condPending.length
+              ? tel.condPending.map(function (d) { return d.app.applicantName + ' (' + d.openCondItems.length + ' open)'; }).join(' · ')
+              : 'All conditional admits have cleared final transcript & GPA gates.'
+          },
+          {
+            mode: 'VISA',
+            icon: 'fa-passport',
+            tone: 'tag-info',
+            badge: 'F-1 SEVIS',
+            label: 'International I-20 / Visa Milestones',
+            val: tel.visaTrack.length,
+            desc: tel.visaTrack.map(function (d) {
+              return d.app.applicantName + ': ' + (d.openCondItems.length ? d.openCondItems.length + ' condition pending' : 'I-20 verified');
+            }).join(' · ')
+          },
+          {
+            mode: 'MELT',
+            icon: 'fa-umbrella-beach',
+            tone: 'tag-warn',
+            badge: 'ADM-020',
+            label: 'Summer-Melt At-Risk Deposited Students',
+            val: tel.meltRisk.length,
+            desc: tel.meltRisk.length
+              ? tel.meltRisk.map(function (d) { return d.app.applicantName + ' (Paid · ' + d.openMeltItems.length + ' melt items missing)'; }).join(' · ')
+              : 'All deposited enrollees have completed health & orientation tasks.'
+          }
+        ];
+
+        grid.innerHTML = cards.map(function (c) {
+          var isActive = state.filters.mode === c.mode;
+          return '<button type="button" class="focus-card' + (isActive ? ' active' : '') + '" data-action="toggle-mode" data-mode="' + esc(c.mode) + '">' +
+            '<div class="focus-head">' +
+              '<span class="focus-label"><i class="fas ' + c.icon + '"></i><span>' + esc(c.label) + '</span></span>' +
+              '<span class="tag ' + c.tone + '">' + esc(c.badge) + '</span>' +
+            '</div>' +
+            '<div class="focus-val tabular">' + esc(String(c.val)) + '</div>' +
+            '<div class="focus-desc">' + esc(c.desc) + '</div>' +
+            '</button>';
+        }).join('');
+      }
+
+      function renderModePills(dossiers) {
+        var container = document.getElementById('modePills');
+        var counts = {
+          ALL_RISK: dossiers.filter(function (d) { return state.filters.includeCleared || d.severity !== 'cleared'; }).length,
+          CONDITIONS: dossiers.filter(function (d) { return d.hasConditionalPending || d.condItems.length > 0; }).length,
+          VISA: dossiers.filter(function (d) { return d.isVisaTrack; }).length,
+          MELT: dossiers.filter(function (d) { return d.hasMeltRisk || d.meltItems.length > 0; }).length
+        };
+
+        var tabs = [
+          { key: 'ALL_RISK', label: 'All Post-Offer Risks' },
+          { key: 'CONDITIONS', label: 'Offer Conditions (POST_OFFER_CONDITION)' },
+          { key: 'VISA', label: 'Visa / I-20 Track' },
+          { key: 'MELT', label: 'Melt Milestones (PRE_MATRICULATION_MELT)' }
+        ];
+
+        container.innerHTML = tabs.map(function (t) {
+          var active = state.filters.mode === t.key;
+          return '<button type="button" class="mode-pill' + (active ? ' active' : '') + '" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" data-action="set-mode" data-mode="' + esc(t.key) + '">' +
+            '<span>' + esc(t.label) + '</span>' +
+            '<span class="mode-pill-count tabular">' + esc(String(counts[t.key])) + '</span>' +
+            '</button>';
+        }).join('');
+      }
+
+      function renderActiveFiltersBar() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var chips = [];
+        var f = state.filters;
+
+        if (f.mode !== 'ALL_RISK') {
+          var modeLabels = {
+            CONDITIONS: 'Offer Conditions',
+            VISA: 'Visa / I-20 Track',
+            MELT: 'Melt Milestones'
+          };
+          chips.push({ key: 'mode', text: 'Track: ' + (modeLabels[f.mode] || f.mode) });
+        }
+        if (f.itemStatus !== 'ALL') {
+          chips.push({ key: 'itemStatus', text: 'Item Status: ' + f.itemStatus });
+        }
+        if (f.includeCleared) {
+          chips.push({ key: 'includeCleared', text: 'Including Cleared & Matriculated' });
+        }
+        if (f.search.trim()) {
+          chips.push({ key: 'search', text: 'Search: "' + f.search.trim() + '"' });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = '<span class="filter-label">Active Filters:</span>' +
+          chips.map(function (ch) {
+            return '<span class="filter-chip">' + esc(ch.text) +
+              ' <button type="button" data-action="remove-filter" data-filter-key="' + esc(ch.key) + '" aria-label="Remove filter"><i class="fas fa-times"></i></button>' +
+              '</span>';
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters" data-action="clear-all-filters">Clear all</button>';
+      }
+
+      function itemStatusTag(status) {
+        if (status === 'VERIFIED') return '<span class="tag tag-ok"><i class="fas fa-check-circle"></i> VERIFIED</span>';
+        if (status === 'WAIVED') return '<span class="tag tag-info"><i class="fas fa-forward"></i> WAIVED</span>';
+        if (status === 'UPLOADED_PENDING_VERIFY') return '<span class="tag tag-primary"><i class="fas fa-clock"></i> UPLOADED_PENDING_VERIFY</span>';
+        if (status === 'REJECTED_REUPLOAD') return '<span class="tag tag-danger"><i class="fas fa-redo"></i> REJECTED_REUPLOAD</span>';
+        return '<span class="tag tag-warn"><i class="fas fa-exclamation-triangle"></i> MISSING</span>';
+      }
+
+      function renderMilestoneRow(item, d, maps) {
+        var verifier = item.verifiedByEmployeeId ? maps.empById[item.verifiedByEmployeeId] : null;
+        var verifierText = verifier ? verifier.preferredName + (item.verifiedAt ? ' · ' + fmtDateShort(item.verifiedAt) : '') : (item.status === 'UPLOADED_PENDING_VERIFY' ? 'Awaiting staff verification' : 'Awaiting applicant upload');
+        var isCleared = isClearedStatus(item.status);
+
+        var driveHtml = item.driveFileId
+          ? '<button type="button" class="drive-btn" data-action="preview-drive" data-item-id="' + esc(item.id) + '"><i class="fas fa-file-pdf"></i><span>' + esc(item.driveFileId) + '</span></button>'
+          : '<span style="font-size:11.5px;color:var(--muted);"><i class="fas fa-upload mr-1"></i>No file uploaded yet</span>';
+
+        return '<div class="milestone-row" data-item-id="' + esc(item.id) + '">' +
+          '<div class="milestone-info">' +
+            '<div class="milestone-title-line">' +
+              itemStatusTag(item.status) +
+              '<span>' + esc(item.label) + '</span>' +
+              (item.isRequired ? '<span class="tag tag-neutral">Required</span>' : '<span class="tag tag-neutral">Optional</span>') +
+            '</div>' +
+            '<div class="milestone-meta-line">' +
+              '<span><strong>Code:</strong> ' + esc(item.itemCode) + '</span>' +
+              driveHtml +
+              '<span><i class="fas fa-user-check mr-1"></i>' + esc(verifierText) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="milestone-actions">' +
+            (!isCleared ? '<button type="button" class="btn btn-ok btn-xs" data-action="verify-item" data-item-id="' + esc(item.id) + '" style="color: #ffffff !important;"><i class="fas fa-check"></i><span>Verify Document</span></button>' : '') +
+            (item.status !== 'REJECTED_REUPLOAD' ? '<button type="button" class="btn btn-xs" data-action="reject-item" data-item-id="' + esc(item.id) + '"><i class="fas fa-redo"></i><span>Request Re-Upload</span></button>' : '') +
+            (!isCleared ? '<button type="button" class="btn btn-xs" data-action="waive-item" data-item-id="' + esc(item.id) + '"><span>Waive</span></button>' : '') +
+            '<button type="button" class="btn btn-xs" data-action="edit-item" data-item-id="' + esc(item.id) + '"><i class="fas fa-edit mr-1"></i><span>Edit</span></button>' +
+            '<button type="button" class="btn-icon danger" data-action="delete-item" data-item-id="' + esc(item.id) + '" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt"></i></button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderStudentMatrix(filtered, maps) {
+        var list = document.getElementById('studentMatrixList');
+        var emptyCard = document.getElementById('emptyReadinessCard');
+        document.getElementById('matrixCountTag').textContent = filtered.length + (filtered.length === 1 ? ' dossier' : ' dossiers');
+
+        if (filtered.length === 0) {
+          list.innerHTML = '';
+          emptyCard.classList.add('visible');
+          return;
+        }
+        emptyCard.classList.remove('visible');
+
+        list.innerHTML = filtered.map(function (d) {
+          var app = d.app;
+          var dec = d.dec;
+          var ctr = d.ctr;
+          var isCollapsed = Boolean(state.collapsedCards[app.id]);
+          var pct = d.totalCount > 0 ? Math.round((d.verifiedCount / d.totalCount) * 100) : 100;
+
+          var severityTag = d.severity === 'critical'
+            ? '<span class="tag tag-danger"><i class="fas fa-exclamation-circle"></i> Condition / I-20 Blocker</span>'
+            : d.severity === 'melt'
+              ? '<span class="tag tag-warn"><i class="fas fa-bell"></i> Summer Melt Risk</span>'
+              : '<span class="tag tag-ok"><i class="fas fa-check-circle"></i> Cleared</span>';
+
+          var ctrTag = ctr
+            ? (ctr.depositStatus === 'PAID'
+              ? '<span class="tag tag-ok tabular">' + esc(ctr.status) + ' · ' + fmtMoney(ctr.requiredDepositAmount) + ' PAID</span>'
+              : '<span class="tag tag-warn tabular">' + esc(ctr.status) + ' · ' + fmtMoney(ctr.requiredDepositAmount) + ' ' + esc(ctr.depositStatus) + '</span>')
+            : '<span class="tag tag-neutral">No Contract Yet</span>';
+
+          var decTag = dec
+            ? '<span class="tag ' + (dec.conditionsCleared ? 'tag-ok' : 'tag-warn') + '">' + esc(dec.decisionOutcome) + (dec.conditionsCleared ? ' · Cleared' : ' · Conditions Open') + '</span>'
+            : '';
+
+          var canClearConditions = Boolean(dec && dec.decisionOutcome === 'ADMIT_CONDITIONAL' && !dec.conditionsCleared);
+          var canPromoteSis = Boolean(ctr && ctr.status === 'ACTIVE_EXECUTED' && (ctr.depositStatus === 'PAID' || ctr.depositStatus === 'WAIVED') && (dec ? dec.conditionsCleared === true : true) && !d.isMatriculated);
+
+          var sisButtonHtml = '';
+          if (d.isMatriculated && d.sisStudent) {
+            sisButtonHtml = ctr
+              ? '<a class="btn btn-xs" href="#/contract-decision-detail/' + encodeURIComponent(ctr.id) + '"><i class="fas fa-id-card"></i><span>#161 SIS ' + esc(d.sisStudent.studentNumber) + '</span></a>'
+              : '<span class="tag tag-ok">#161 SIS ' + esc(d.sisStudent.studentNumber) + '</span>';
+          } else if (canPromoteSis) {
+            sisButtonHtml = '<button type="button" class="btn btn-ok btn-xs" data-action="promote-sis" data-app-id="' + esc(app.id) + '" style="color: #ffffff !important;"><i class="fas fa-user-graduate"></i><span>Promote to #161 SIS</span></button>';
+          }
+
+          var condItemsHtml = d.condItems.length
+            ? '<div class="phase-group">' +
+                '<div class="phase-heading"><span>Post-Offer Conditions &amp; Visa (POST_OFFER_CONDITION)</span><span>' + d.condItems.filter(function (i) { return isClearedStatus(i.status); }).length + ' / ' + d.condItems.length + ' Cleared</span></div>' +
+                d.condItems.map(function (it) { return renderMilestoneRow(it, d, maps); }).join('') +
+              '</div>'
+            : '';
+
+          var meltItemsHtml = d.meltItems.length
+            ? '<div class="phase-group">' +
+                '<div class="phase-heading"><span>Pre-Matriculation Melt Milestones (PRE_MATRICULATION_MELT)</span><span>' + d.meltItems.filter(function (i) { return isClearedStatus(i.status); }).length + ' / ' + d.meltItems.length + ' Cleared</span></div>' +
+                d.meltItems.map(function (it) { return renderMilestoneRow(it, d, maps); }).join('') +
+              '</div>'
+            : '';
+
+          var emptyItemsHtml = d.postItems.length === 0
+            ? '<div style="font-size:12.5px;color:var(--muted);padding:6px 2px;">No post-offer or pre-matriculation milestones attached. All unconditional &amp; deposit requirements are complete.</div>'
+            : '';
+
+          return '<article class="dossier-card severity-' + esc(d.severity) + '" data-app-id="' + esc(app.id) + '">' +
+            '<div class="dossier-head">' +
+              '<div class="dossier-top-row">' +
+                '<div class="dossier-identity">' +
+                  '<a class="dossier-link" href="#/application-reader-detail/' + encodeURIComponent(app.id) + '">' +
+                    '<span>' + esc(app.applicantName) + '</span>' +
+                    '<span class="app-code-pill tabular">' + esc(app.applicationNumber) + '</span>' +
+                  '</a>' +
+                  '<div class="dossier-badges">' +
+                    severityTag +
+                    '<span class="tag tag-primary">' + esc(d.prog ? d.prog.code : 'PROG') + ' · ' + esc(d.term ? d.term.code : 'FALL-2026') + '</span>' +
+                    (d.isVisaTrack ? '<span class="tag tag-info"><i class="fas fa-passport"></i> F-1 Visa Required</span>' : '') +
+                    decTag +
+                    ctrTag +
+                  '</div>' +
+                '</div>' +
+                '<div class="dossier-right-meta">' +
+                  '<span class="tag tag-neutral tabular"><i class="fas fa-calendar-day"></i> ' + d.daysToOrientation + 'd to Orientation</span>' +
+                  '<button type="button" class="btn btn-xs" data-action="toggle-collapse" data-app-id="' + esc(app.id) + '">' +
+                    '<i class="fas ' + (isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up') + '"></i><span>' + (isCollapsed ? 'Expand' : 'Collapse') + '</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="condition-callout">' +
+                '<div class="condition-callout-text">' +
+                  '<i class="fas fa-info-circle" style="color:var(--primary);"></i>' +
+                  '<span><strong>Offer &amp; Onboarding Gate:</strong> ' + esc(dec ? dec.conditionsSummary : 'Standard post-deposit onboarding milestones') + '</span>' +
+                '</div>' +
+                (d.guardian ? '<span style="font-size:11.5px;color:var(--muted);">Sponsor/Guardian: <strong>' + esc(d.guardian.fullName) + '</strong> (' + esc(d.guardian.timezone || 'America/New_York') + ')</span>' : '') +
+              '</div>' +
+
+              '<div class="dossier-meter-bar">' +
+                '<div class="mini-meter">' +
+                  '<span style="font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;">Checklist Clearance</span>' +
+                  '<div class="mini-track"><div class="mini-fill ' + (d.severity === 'critical' ? 'danger' : d.severity === 'melt' ? 'warn' : 'ok') + '" style="width:' + pct + '%;"></div></div>' +
+                  '<span class="tabular" style="font-size:12px;font-weight:700;color:var(--ink);">' + d.verifiedCount + ' / ' + d.totalCount + ' Verified</span>' +
+                '</div>' +
+                '<div class="dossier-actions">' +
+                  (canClearConditions ? '<button type="button" class="btn btn-ok btn-xs" data-action="clear-conditions" data-app-id="' + esc(app.id) + '" style="color: #ffffff !important;"><i class="fas fa-check-double"></i><span>Mark Offer Conditions Cleared</span></button>' : '') +
+                  '<button type="button" class="btn btn-primary btn-xs" data-action="draft-student-nudge" data-app-id="' + esc(app.id) + '" style="color: #ffffff !important;"><i class="fas fa-paper-plane"></i><span>Draft Melt / Condition Nudge</span></button>' +
+                  sisButtonHtml +
+                  '<button type="button" class="btn btn-xs" data-action="add-item-for-app" data-app-id="' + esc(app.id) + '"><i class="fas fa-plus"></i><span>Milestone</span></button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="dossier-body' + (isCollapsed ? ' collapsed' : '') + '">' +
+              condItemsHtml +
+              meltItemsHtml +
+              emptyItemsHtml +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderVisaRail(dossiers) {
+        var visaDossiers = dossiers.filter(function (d) { return d.isVisaTrack; });
+        document.getElementById('visaTrackCount').textContent = visaDossiers.length + ' F-1 files';
+        var container = document.getElementById('visaTrackList');
+
+        if (visaDossiers.length === 0) {
+          container.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">No F-1 visa dossiers found.</div>';
+          return;
+        }
+
+        container.innerHTML = visaDossiers.map(function (d) {
+          var items = d.postItems;
+          function findStep(codes) {
+            var hit = items.find(function (it) { return codes.indexOf(it.itemCode) !== -1; });
+            if (!hit) return { state: 'warn', label: 'Pending' };
+            if (isClearedStatus(hit.status)) return { state: 'ok', label: 'Verified' };
+            if (hit.status === 'UPLOADED_PENDING_VERIFY') return { state: 'warn', label: 'Verify' };
+            return { state: 'danger', label: 'Missing' };
+          }
+          var sEng = findStep(['ENGLISH_PROFICIENCY', 'I20_ISSUED_SEVIS']);
+          var sAff = findStep(['I20_FIN_AFFIDAVIT', 'I20_ISSUED_SEVIS']);
+          var sSev = findStep(['I20_ISSUED_SEVIS']);
+          var sMelt = d.meltItems.length === 0 ? { state: 'warn', label: 'Pending' } : (d.openMeltItems.length === 0 ? { state: 'ok', label: 'Ready' } : { state: 'danger', label: d.openMeltItems.length + ' Open' });
+
+          function stepIcon(st) {
+            if (st === 'ok') return 'fa-check-circle ok';
+            if (st === 'warn') return 'fa-clock warn';
+            return 'fa-exclamation-circle danger';
+          }
+
+          return '<div class="visa-card">' +
+            '<div class="visa-card-head">' +
+              '<div>' +
+                '<a class="visa-student-name" href="#/application-reader-detail/' + encodeURIComponent(d.app.id) + '">' + esc(d.app.applicantName) + ' · ' + esc(d.app.applicationNumber) + '</a>' +
+                '<div class="visa-student-sub">' + esc(d.prog ? d.prog.code : '') + (d.guardian ? ' · Sponsor: ' + esc(d.guardian.fullName) + ' (' + esc(d.guardian.timezone || '') + ')' : '') + '</div>' +
+              '</div>' +
+              '<span class="tag ' + (d.openCondItems.length ? 'tag-danger' : 'tag-ok') + '">' + (d.openCondItems.length ? 'Action Needed' : 'I-20 Issued') + '</span>' +
+            '</div>' +
+            '<div class="visa-steps">' +
+              '<div class="visa-step"><i class="fas ' + stepIcon(sEng.state) + '"></i><span>English / Creds: ' + esc(sEng.label) + '</span></div>' +
+              '<div class="visa-step"><i class="fas ' + stepIcon(sAff.state) + '"></i><span>I-20 Affidavit: ' + esc(sAff.label) + '</span></div>' +
+              '<div class="visa-step"><i class="fas ' + stepIcon(sSev.state) + '"></i><span>SEVIS I-20: ' + esc(sSev.label) + '</span></div>' +
+              '<div class="visa-step"><i class="fas ' + stepIcon(sMelt.state) + '"></i><span>Health &amp; RSVP: ' + esc(sMelt.label) + '</span></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-xs" data-action="draft-student-nudge" data-app-id="' + esc(d.app.id) + '"><i class="fas fa-envelope"></i><span>Nudge Student &amp; Sponsor</span></button>' +
+              '<a class="btn btn-xs" href="#/application-reader-detail/' + encodeURIComponent(d.app.id) + '"><i class="fas fa-folder-open"></i><span>Open Dossier</span></a>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderMktRail() {
+        var container = document.getElementById('mktChannelList');
+        var totalTemplates = state.emailMessages.length + state.smsMessages.length + state.dispatchLog.length;
+        document.getElementById('mktLogCount').textContent = totalTemplates + ' entries';
+
+        var rows = [];
+        state.dispatchLog.forEach(function (entry) {
+          rows.push('<div class="mkt-item" style="border-color: rgba(31, 138, 104, 0.35);">' +
+            '<div class="mkt-item-top">' +
+              '<span class="mkt-item-title">' + esc(entry.title) + '</span>' +
+              '<span class="tag tag-ok">DISPATCHED</span>' +
+            '</div>' +
+            '<div class="mkt-item-sub">' + esc(entry.summary) + '</div>' +
+            '<div class="mkt-item-sub">Channel: <strong>' + esc(entry.channel) + '</strong> · Locale: ' + esc(entry.locale) + '</div>' +
+          '</div>');
+        });
+
+        state.emailMessages.forEach(function (em) {
+          rows.push('<div class="mkt-item">' +
+            '<div class="mkt-item-top">' +
+              '<span class="mkt-item-title"><i class="fas fa-envelope mr-1" style="color:var(--primary);"></i>' + esc(em.name) + '</span>' +
+              '<span class="tag tag-info">' + esc(em.status) + '</span>' +
+            '</div>' +
+            '<div class="mkt-item-sub">' + esc(em.subject) + '</div>' +
+            '<div class="mkt-item-sub">Scheduled: ' + esc(fmtDateShort(em.scheduledAt)) + ' (' + esc(em.timezone || 'America/New_York') + ')</div>' +
+          '</div>');
+        });
+
+        state.smsMessages.forEach(function (sm) {
+          rows.push('<div class="mkt-item">' +
+            '<div class="mkt-item-top">' +
+              '<span class="mkt-item-title"><i class="fas fa-sms mr-1" style="color:var(--ok);"></i>' + esc(sm.name) + '</span>' +
+              '<span class="tag tag-ok">' + esc(sm.status) + '</span>' +
+            '</div>' +
+            '<div class="mkt-item-sub">' + esc(sm.body) + '</div>' +
+          '</div>');
+        });
+
+        container.innerHTML = rows.join('');
+      }
+
+      function syncToolbarControls() {
+        document.getElementById('searchInput').value = state.filters.search || '';
+        document.getElementById('itemStatusFilter').value = state.filters.itemStatus || 'ALL';
+        document.getElementById('chkIncludeCleared').checked = Boolean(state.filters.includeCleared);
+      }
+
+      function renderAll() {
+        var maps = buildMaps();
+        var dossiers = buildDossiers(maps);
+        var tel = computeTelemetry(dossiers);
+        var filtered = getFilteredDossiers(dossiers);
+
+        renderHero(tel, dossiers);
+        renderFocusCards(tel);
+        renderModePills(dossiers);
+        renderActiveFiltersBar();
+        renderStudentMatrix(filtered, maps);
+        renderVisaRail(dossiers);
+        renderMktRail();
+      }
+
+      function openConfirmModal(opts) {
+        document.getElementById('confirmTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('confirmMessage').textContent = opts.message || '';
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        var iconBox = document.getElementById('confirmIcon');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = opts.isDanger ? 'btn btn-danger' : (opts.isOk ? 'btn btn-ok' : 'btn btn-primary');
+        okBtn.style.cssText = 'color: #ffffff !important;';
+        iconBox.className = opts.isDanger ? 'modal-icon danger' : (opts.isOk ? 'modal-icon ok' : 'modal-icon');
+        iconBox.innerHTML = '<i class="fas ' + (opts.isDanger ? 'fa-exclamation-triangle' : 'fa-shield-alt') + '"></i>';
+
+        var metaEl = document.getElementById('confirmMeta');
+        if (opts.metaText) {
+          metaEl.textContent = opts.metaText;
+          metaEl.classList.add('visible');
+        } else {
+          metaEl.textContent = '';
+          metaEl.classList.remove('visible');
+        }
+        state.confirmHandler = opts.onConfirm || null;
+        document.getElementById('confirmModalBackdrop').classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('confirmModalBackdrop').classList.remove('open');
+        state.confirmHandler = null;
+      }
+
+      async function verifyChecklistItemById(itemId, targetStatus) {
+        var item = state.checklistItems.find(function (it) { return it.id === itemId; });
+        if (!item) return;
+
+        var nowIso = new Date().toISOString();
+        var nextVersion = (item.version || 1) + 1;
+        var empId = (state.employees[0] && state.employees[0].id) || 'emp-elena';
+        var patch = {
+          status: targetStatus,
+          verifiedByEmployeeId: (targetStatus === 'VERIFIED' || targetStatus === 'WAIVED') ? empId : item.verifiedByEmployeeId,
+          verifiedAt: (targetStatus === 'VERIFIED' || targetStatus === 'WAIVED') ? nowIso : null,
+          version: nextVersion
+        };
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && state.isLiveApi) {
+            await window.rapiderApi.updateById('EduApplicationChecklistItem', item.id, patch);
+            purgeSwrCache();
+          }
+          Object.assign(item, patch);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('EDU_CHECKLIST_UPDATED', { applicationId: item.applicationId, itemId: item.id, status: targetStatus });
+          }
+          renderAll();
+          toast('Updated ' + item.itemCode + ' -> ' + targetStatus, 'success');
+        } catch (err) {
+          toast('Could not update checklist item: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+        }
+      }
+
+      function openDrivePreview(itemId) {
+        var maps = buildMaps();
+        var item = state.checklistItems.find(function (it) { return it.id === itemId; });
+        if (!item) return;
+        var doc = DRIVE_DOC_PREVIEWS[item.driveFileId] || {
+          title: item.label,
+          issuer: 'Rapider Drive Vault',
+          summary: 'Uploaded applicant artifact (' + (item.driveFileId || 'unattached') + ') ready for admissions officer verification.',
+          hash: 'sha256:verified-drive-object'
+        };
+        var app = state.applications.find(function (a) { return a.id === item.applicationId; });
+        var verifier = item.verifiedByEmployeeId ? maps.empById[item.verifiedByEmployeeId] : null;
+
+        document.getElementById('driveModalBody').innerHTML =
+          '<div class="paper-sheet">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+              '<strong style="font-size:15px;color:var(--ink);">' + esc(doc.title) + '</strong>' +
+              itemStatusTag(item.status) +
+            '</div>' +
+            '<div class="paper-meta">' +
+              '<div><strong>Applicant</strong><span>' + esc(app ? app.applicantName + ' (' + app.applicationNumber + ')' : 'Applicant') + '</span></div>' +
+              '<div><strong>Drive File ID</strong><span class="tabular">' + esc(item.driveFileId || 'None') + '</span></div>' +
+              '<div><strong>Issuing Authority</strong><span>' + esc(doc.issuer) + '</span></div>' +
+              '<div><strong>Verified By</strong><span>' + esc(verifier ? verifier.preferredName : 'Pending review') + '</span></div>' +
+            '</div>' +
+            '<div style="font-size:13px;line-height:1.55;color:var(--ink);">' + esc(doc.summary) + '</div>' +
+            '<div style="font-size:11px;color:var(--muted);" class="tabular">Integrity Digest: ' + esc(doc.hash) + ' · Phase: ' + esc(item.phase) + '</div>' +
+          '</div>';
+
+        var canVerify = !isClearedStatus(item.status);
+        document.getElementById('driveModalFoot').innerHTML =
+          '<button type="button" class="btn" data-action="close-drive-modal">Close</button>' +
+          '<button type="button" class="btn" data-action="drive-reject" data-item-id="' + esc(item.id) + '"><i class="fas fa-redo"></i><span>Request Re-Upload</span></button>' +
+          (canVerify ? '<button type="button" class="btn btn-ok" data-action="drive-verify" data-item-id="' + esc(item.id) + '" style="color: #ffffff !important;"><i class="fas fa-check"></i><span>Verify Document</span></button>' : '');
+
+        document.getElementById('driveModalBackdrop').classList.add('open');
+      }
+
+      function populateNudgeModal(targetAppId) {
+        var maps = buildMaps();
+        var dossiers = buildDossiers(maps);
+        var atRisk = dossiers.filter(function (d) { return d.openAllItems.length > 0; });
+        var sel = document.getElementById('nudgeTargetSelect');
+
+        var options = ['<option value="ALL_AT_RISK">All At-Risk Students (' + atRisk.length + ' · Amara Okafor &amp; Sora Takahashi)</option>'];
+        dossiers.forEach(function (d) {
+          options.push('<option value="' + esc(d.app.id) + '">' + esc(d.app.applicantName) + ' (' + esc(d.app.applicationNumber) + ' · ' + d.openAllItems.length + ' open)</option>');
+        });
+        sel.innerHTML = options.join('');
+        sel.value = targetAppId || 'ALL_AT_RISK';
+
+        refreshNudgeDraftContent();
+        document.getElementById('nudgeModalBackdrop').classList.add('open');
+      }
+
+      function refreshNudgeDraftContent() {
+        var maps = buildMaps();
+        var dossiers = buildDossiers(maps);
+        var targetVal = document.getElementById('nudgeTargetSelect').value;
+        var selected = targetVal === 'ALL_AT_RISK'
+          ? dossiers.filter(function (d) { return d.openAllItems.length > 0; })
+          : dossiers.filter(function (d) { return d.app.id === targetVal; });
+
+        if (selected.length === 1 && selected[0].guardian && selected[0].guardian.preferredLanguage) {
+          var lang = selected[0].guardian.preferredLanguage;
+          var locSel = document.getElementById('nudgeLocaleSelect');
+          for (var i = 0; i < locSel.options.length; i++) {
+            if (locSel.options[i].value === lang) {
+              locSel.value = lang;
+              break;
+            }
+          }
+        }
+
+        var citBox = document.getElementById('nudgeCitationsBox');
+        if (selected.length === 0 || selected.every(function (d) { return d.openAllItems.length === 0; })) {
+          citBox.innerHTML = '<strong>No open checklist items found for the selected student.</strong>';
+          document.getElementById('nudgeSubjectInput').value = 'Northbridge Onboarding Check-In';
+          document.getElementById('nudgeBodyTextarea').value = 'All post-offer and pre-matriculation milestones are currently verified.';
+          updateNudgeCounter();
+          return;
+        }
+
+        var citPills = [];
+        var lines = [];
+        selected.forEach(function (d) {
+          if (d.openAllItems.length === 0) return;
+          var itemNames = d.openAllItems.map(function (it) {
+            citPills.push('<span class="tag tag-primary">' + esc(d.app.applicantName.split(' ')[0]) + ': ' + esc(it.itemCode) + ' (' + esc(it.status) + ')</span>');
+            return '- [' + it.itemCode + '] ' + it.label + ' (' + it.status + ')';
+          });
+          lines.push(d.app.applicantName + ' (' + d.app.applicationNumber + '):\n' + itemNames.join('\n'));
+        });
+
+        citBox.innerHTML = '<div><strong>Cited Open EduApplicationChecklistItem Records:</strong></div><div class="citation-pills">' + citPills.join('') + '</div>';
+
+        var channel = document.getElementById('nudgeChannelSelect').value;
+        var locale = document.getElementById('nudgeLocaleSelect').value;
+        var subject = selected.length === 1
+          ? 'Action Required (' + selected[0].app.applicationNumber + '): Complete ' + selected[0].openAllItems.length + ' Post-Offer / Orientation Milestone(s)'
+          : 'Action Required: Complete Outstanding Post-Offer, I-20 & Orientation Checklists';
+        document.getElementById('nudgeSubjectInput').value = subject;
+        document.getElementById('nudgeSubjectWrap').style.display = channel === 'SMS' ? 'none' : 'flex';
+
+        var bodyText = '';
+        if (channel === 'SMS') {
+          var first = selected[0];
+          var codes = first.openAllItems.map(function (it) { return it.itemCode; }).join(', ');
+          bodyText = 'Northbridge Admissions: ' + (selected.length > 1 ? selected.length + ' enrollees have' : first.app.applicantName + ' has') + ' pending items (' + codes + ') ahead of Fall 2026 Orientation (35d). Upload in portal today.';
+        } else {
+          var greeting = locale === 'ja-JP'
+            ? 'Dear ' + (selected.length === 1 ? selected[0].app.applicantName + ' & Sponsor' : 'Admitted Student & Sponsor') + ' (日本語サポート対応 / English):'
+            : 'Dear ' + (selected.length === 1 ? selected[0].app.applicantName + (selected[0].guardian ? ' & ' + selected[0].guardian.fullName : '') : 'Admitted Student & Guardian') + ',';
+          bodyText = greeting + '\n\nAhead of Fall 2026 Orientation (35 days remaining), our enrollment radar shows the following required items still pending before #161 SIS matriculation can finalize:\n\n' +
+            lines.join('\n\n') +
+            '\n\nPlease upload these documents via your Northbridge Applicant Portal at your earliest convenience. Reply to this message if your sponsor or DSO advisor needs assistance.\n\nWarm regards,\nNorthbridge Office of Admissions & Onboarding';
+        }
+
+        document.getElementById('nudgeBodyTextarea').value = bodyText;
+        updateNudgeCounter();
+      }
+
+      function updateNudgeCounter() {
+        var txt = document.getElementById('nudgeBodyTextarea').value || '';
+        var segments = Math.max(1, Math.ceil(txt.length / 160));
+        document.getElementById('nudgeSmsCounter').textContent = txt.length + ' chars · ~' + segments + ' SMS segment(s)';
+      }
+
+      async function handleDispatchNudge() {
+        var btn = document.getElementById('btnDispatchNudge');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Dispatching...</span>';
+
+        try {
+          var channel = document.getElementById('nudgeChannelSelect').value;
+          var locale = document.getElementById('nudgeLocaleSelect').value;
+          var targetVal = document.getElementById('nudgeTargetSelect').value;
+          var subject = document.getElementById('nudgeSubjectInput').value.trim();
+          var body = document.getElementById('nudgeBodyTextarea').value.trim();
+
+          if (!body) {
+            toast('Please review or enter a nudge message before dispatching.', 'warning');
+            return;
+          }
+
+          if (window.rapiderApi && state.isLiveApi) {
+            if ((channel === 'EMAIL' || channel === 'EMAIL_AND_SMS') && typeof window.rapiderApi.create === 'function') {
+              await window.rapiderApi.create('MktEmailMessage', {
+                name: 'Melt & Condition Nudge — ' + new Date().toLocaleDateString('en-US'),
+                purpose: 'SUMMER_MELT_NUDGE',
+                status: 'ACTIVE',
+                subject: subject || 'Northbridge Onboarding Reminder',
+                preheader: body.slice(0, 120),
+                timezone: 'America/New_York',
+                trackingPolicy: 'TRANSACTIONAL'
+              });
+            }
+            if ((channel === 'SMS' || channel === 'EMAIL_AND_SMS') && typeof window.rapiderApi.create === 'function') {
+              await window.rapiderApi.create('MktSmsMessage', {
+                name: 'Melt & Condition SMS — ' + new Date().toLocaleDateString('en-US'),
+                purpose: 'SUMMER_MELT_NUDGE',
+                body: body.slice(0, 300),
+                locale: locale,
+                consentPurpose: 'ENROLLED_STUDENT',
+                senderId: 'NBR-SIS',
+                encoding: 'GSM7',
+                estimatedSegments: Math.max(1, Math.ceil(body.length / 160)),
+                status: 'ACTIVE'
+              });
+            }
+            purgeSwrCache();
+          }
+
+          state.dispatchLog.unshift({
+            title: subject || 'Melt Radar SMS Nudge',
+            summary: body.slice(0, 130) + (body.length > 130 ? '...' : ''),
+            channel: channel,
+            locale: locale,
+            target: targetVal
+          });
+
+          document.getElementById('nudgeModalBackdrop').classList.remove('open');
+          renderMktRail();
+          toast('Grounded MKT nudge approved and queued for delivery (' + channel + ').', 'success');
+        } catch (err) {
+          toast('Failed to dispatch MKT nudge: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function openMilestoneModal(itemId, defaultAppId) {
+        state.editingItemId = itemId || null;
+        var maps = buildMaps();
+        var dossiers = buildDossiers(maps);
+        var appSel = document.getElementById('msAppSelect');
+        appSel.innerHTML = dossiers.map(function (d) {
+          return '<option value="' + esc(d.app.id) + '">' + esc(d.app.applicantName) + ' (' + esc(d.app.applicationNumber) + ')</option>';
+        }).join('');
+
+        var item = itemId ? state.checklistItems.find(function (it) { return it.id === itemId; }) : null;
+        if (item) {
+          document.getElementById('milestoneModalTitle').textContent = 'Edit Milestone — ' + item.itemCode;
+          appSel.value = item.applicationId;
+          document.getElementById('msPhaseSelect').value = item.phase;
+          document.getElementById('msCodeInput').value = item.itemCode;
+          document.getElementById('msStatusSelect').value = item.status;
+          document.getElementById('msLabelInput').value = item.label;
+          document.getElementById('msDriveInput').value = item.driveFileId || '';
+          document.getElementById('msRequiredCheck').checked = Boolean(item.isRequired);
+        } else {
+          document.getElementById('milestoneModalTitle').textContent = 'Add Post-Offer / Melt Milestone';
+          if (defaultAppId) appSel.value = defaultAppId;
+          document.getElementById('msPhaseSelect').value = 'PRE_MATRICULATION_MELT';
+          document.getElementById('msCodeInput').value = '';
+          document.getElementById('msStatusSelect').value = 'MISSING';
+          document.getElementById('msLabelInput').value = '';
+          document.getElementById('msDriveInput').value = '';
+          document.getElementById('msRequiredCheck').checked = true;
+        }
+        document.getElementById('milestoneModalBackdrop').classList.add('open');
+      }
+
+      async function saveMilestoneForm(evt) {
+        evt.preventDefault();
+        var btn = document.getElementById('btnSaveMilestone');
+        var origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        try {
+          var statusVal = document.getElementById('msStatusSelect').value;
+          var empId = (state.employees[0] && state.employees[0].id) || 'emp-elena';
+          var payload = {
+            applicationId: document.getElementById('msAppSelect').value,
+            phase: document.getElementById('msPhaseSelect').value,
+            itemCode: document.getElementById('msCodeInput').value.trim().toUpperCase().replace(/\s+/g, '_'),
+            label: document.getElementById('msLabelInput').value.trim(),
+            driveFileId: document.getElementById('msDriveInput').value.trim() || null,
+            isRequired: document.getElementById('msRequiredCheck').checked,
+            status: statusVal,
+            verifiedByEmployeeId: isClearedStatus(statusVal) ? empId : null,
+            verifiedAt: isClearedStatus(statusVal) ? new Date().toISOString() : null
+          };
+
+          if (state.editingItemId) {
+            var existing = state.checklistItems.find(function (it) { return it.id === state.editingItemId; });
+            payload.version = (existing ? (existing.version || 1) : 1) + 1;
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && state.isLiveApi) {
+              await window.rapiderApi.updateById('EduApplicationChecklistItem', state.editingItemId, payload);
+              purgeSwrCache();
+            }
+            if (existing) Object.assign(existing, payload);
+            toast('Milestone ' + payload.itemCode + ' updated.', 'success');
+          } else {
+            payload.version = 1;
+            payload.isDeleted = false;
+            var created = null;
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function' && state.isLiveApi) {
+              created = await window.rapiderApi.create('EduApplicationChecklistItem', payload);
+              purgeSwrCache();
+            }
+            state.checklistItems.push(Object.assign({ id: (created && created.id) || ('chk-local-' + Date.now()) }, payload));
+            toast('Added milestone ' + payload.itemCode + '.', 'success');
+          }
+
+          document.getElementById('milestoneModalBackdrop').classList.remove('open');
+          renderAll();
+        } catch (err) {
+          toast('Failed to save milestone: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      async function handleClearOfferConditions(appId) {
+        var maps = buildMaps();
+        var dossiers = buildDossiers(maps);
+        var d = dossiers.find(function (x) { return x.app.id === appId; });
+        if (!d || !d.dec) return;
+
+        if (!d.allCondCleared) {
+          var openLabels = d.openCondItems.map(function (it) { return it.itemCode; }).join(', ');
+          toast('Cannot clear offer conditions while required POST_OFFER_CONDITION items remain open: ' + openLabels, 'warning');
+          return;
+        }
+
+        openConfirmModal({
+          title: 'Mark Offer Conditions Cleared',
+          message: 'All required POST_OFFER_CONDITION items for ' + d.app.applicantName + ' (' + d.app.applicationNumber + ') are verified. Confirm clearing conditional offer hold for #161 SIS matriculation?',
+          okText: 'Mark Conditions Cleared',
+          isOk: true,
+          metaText: 'idempotencyKey=cond-' + d.app.applicationNumber.toLowerCase() + ' · expectedVersion=' + (d.dec.version || 1),
+          onConfirm: async function () {
+            var patch = { conditionsCleared: true, version: (d.dec.version || 1) + 1 };
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && state.isLiveApi) {
+              await window.rapiderApi.updateById('EduAdmissionDecision', d.dec.id, patch);
+              purgeSwrCache();
+            }
+            Object.assign(d.dec, patch);
+            closeConfirmModal();
+            renderAll();
+            toast('Offer conditions cleared for ' + d.app.applicantName + '.', 'success');
+          }
+        });
+      }
+
+      async function handlePromoteToSis(appId) {
+        var maps = buildMaps();
+        var dossiers = buildDossiers(maps);
+        var d = dossiers.find(function (x) { return x.app.id === appId; });
+        if (!d) return;
+
+        openConfirmModal({
+          title: 'Promote Enrollee to #161 SIS',
+          message: 'Emit edu.admissions.matriculated.v1 for ' + d.app.applicantName + ' (' + d.app.applicationNumber + ')? Contract is ACTIVE_EXECUTED, deposit is settled, and all offer/melt conditions are cleared.',
+          okText: 'Promote to #161 SIS',
+          isOk: true,
+          metaText: 'event=edu.admissions.matriculated.v1 · idempotencyKey=sis-' + d.app.applicationNumber.toLowerCase() + ' · expectedVersion=' + (d.app.version || 1),
+          onConfirm: async function () {
+            var studentNum = 'STU-2026-' + String(Math.floor(8850 + Math.random() * 900));
+            var newStudentId = 'stu-mat-' + Date.now();
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function' && state.isLiveApi) {
+              var createdStu = await window.rapiderApi.create('EduStudentProfile', {
+                studentNumber: studentNum,
+                firstName: (d.app.applicantName || '').split(' ')[0],
+                lastName: (d.app.applicantName || '').split(' ').slice(1).join(' '),
+                gradeLevelOrYear: d.prog ? d.prog.code : 'Incoming',
+                enrollmentStatus: 'MATRICULATED_INCOMING',
+                status: 'ACTIVE'
+              });
+              if (createdStu && createdStu.id) newStudentId = createdStu.id;
+            } else {
+              state.students.push({
+                id: newStudentId,
+                studentNumber: studentNum,
+                firstName: (d.app.applicantName || '').split(' ')[0],
+                lastName: (d.app.applicantName || '').split(' ').slice(1).join(' '),
+                gradeLevelOrYear: d.prog ? d.prog.code : 'Incoming',
+                enrollmentStatus: 'MATRICULATED_INCOMING'
+              });
+            }
+
+            var appPatch = {
+              stage: 'MATRICULATED',
+              matriculatedStudentId: newStudentId,
+              version: (d.app.version || 1) + 1
+            };
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && state.isLiveApi) {
+              await window.rapiderApi.updateById('EduApplication', d.app.id, appPatch);
+              purgeSwrCache();
+            }
+            Object.assign(d.app, appPatch);
+            closeConfirmModal();
+            renderAll();
+            toast('Promoted ' + d.app.applicantName + ' to #161 SIS (' + studentNum + ').', 'success');
+          }
+        });
+      }
+
+      async function handleRunMeltWorkflow() {
+        var btn = document.getElementById('btnRunMeltWorkflow');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Scanning...</span>';
+
+        try {
+          var maps = buildMaps();
+          var dossiers = buildDossiers(maps);
+          var atRisk = dossiers.filter(function (d) { return d.openAllItems.length > 0; });
+          var summary = atRisk.map(function (d) {
+            return d.app.applicantName + ' (' + d.openAllItems.map(function (it) { return it.itemCode; }).join(', ') + ')';
+          }).join(' · ');
+
+          if (window.rapiderApi && typeof window.rapiderApi.triggerWorkflow === 'function' && state.isLiveApi) {
+            await window.rapiderApi.triggerWorkflow('missingChecklistAndSummerMeltNudgeWorkflow', {
+              route: 'melt-onboarding',
+              atRiskApplications: atRisk.map(function (d) { return d.app.id; })
+            });
+          } else if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function' && state.isLiveApi) {
+            await window.rapiderApi.startWorkflow('missingChecklistAndSummerMeltNudgeWorkflow', {
+              route: 'melt-onboarding',
+              atRiskApplications: atRisk.map(function (d) { return d.app.id; })
+            });
+          }
+
+          var banner = document.getElementById('workflowBanner');
+          document.getElementById('workflowBannerText').innerHTML =
+            '<strong>missingChecklistAndSummerMeltNudgeWorkflow</strong> completed: Flagged ' + atRisk.length + ' student(s) — ' + esc(summary || 'Zero open blockers.');
+          banner.classList.add('visible');
+          toast('Melt Radar workflow finished (' + atRisk.length + ' student(s) flagged).', 'success');
+        } catch (err) {
+          toast('Workflow execution failed: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function computeAiAnswer(prompt) {
+        var maps = buildMaps();
+        var dossiers = buildDossiers(maps);
+        var q = (prompt || '').toLowerCase();
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'education-admissions-and-enrollment-management',
+            route: 'melt-onboarding',
+            prompt: prompt
+          });
+        }
+
+        if (q.indexOf('nudge') !== -1 || q.indexOf('amara') !== -1 || q.indexOf('sora') !== -1) {
+          return dossiers.filter(function (d) { return d.openAllItems.length > 0; }).map(function (d) {
+            return '• ' + d.app.applicantName + ' (' + d.app.applicationNumber + '):\n  Missing/Pending: ' +
+              d.openAllItems.map(function (it) { return '[' + it.itemCode + '] ' + it.label + ' (' + it.status + ')'; }).join('; ');
+          }).join('\n\n') || 'All post-offer and melt items are currently verified.';
+        }
+
+        if (q.indexOf('visa') !== -1 || q.indexOf('i-20') !== -1 || q.indexOf('f-1') !== -1) {
+          return dossiers.filter(function (d) { return d.isVisaTrack; }).map(function (d) {
+            return '• ' + d.app.applicantName + ' (' + (d.prog ? d.prog.code : '') + '): ' +
+              d.condItems.map(function (it) { return it.itemCode + '=' + it.status; }).join(', ') +
+              ' | Offer Conditions Cleared: ' + (d.dec && d.dec.conditionsCleared ? 'Yes' : 'No');
+          }).join('\n');
+        }
+
+        return dossiers.map(function (d) {
+          return '• ' + d.app.applicantName + ' (' + d.app.applicationNumber + ') — Severity: ' + d.severity.toUpperCase() +
+            ' | Verified: ' + d.verifiedCount + '/' + d.totalCount +
+            ' | Contract: ' + (d.ctr ? d.ctr.status + ' (' + d.ctr.depositStatus + ')' : 'None');
+        }).join('\n');
+      }
+
+      function bindEvents() {
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('itemStatusFilter').addEventListener('change', function (e) {
+          state.filters.itemStatus = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('chkIncludeCleared').addEventListener('change', function (e) {
+          state.filters.includeCleared = e.target.checked;
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('nudgeTargetSelect').addEventListener('change', refreshNudgeDraftContent);
+        document.getElementById('nudgeChannelSelect').addEventListener('change', refreshNudgeDraftContent);
+        document.getElementById('nudgeLocaleSelect').addEventListener('change', refreshNudgeDraftContent);
+        document.getElementById('nudgeBodyTextarea').addEventListener('input', updateNudgeCounter);
+
+        document.getElementById('milestoneForm').addEventListener('submit', saveMilestoneForm);
+
+        document.getElementById('aiPromptForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = document.getElementById('aiPromptInput').value.trim();
+          if (!val) return;
+          document.getElementById('aiResponseBox').textContent = computeAiAnswer(val);
+        });
+
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var btn = document.getElementById('rapiderConfirmOkBtn');
+          var origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Processing...';
+          try {
+            if (typeof state.confirmHandler === 'function') {
+              await state.confirmHandler();
+            }
+          } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          var aiChip = e.target.closest('[data-ai-prompt]');
+          if (aiChip) {
+            var p = aiChip.getAttribute('data-ai-prompt');
+            document.getElementById('aiPromptInput').value = p;
+            document.getElementById('aiResponseBox').textContent = computeAiAnswer(p);
+            return;
+          }
+
+          var btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+
+          if (action === 'menu') {
+            document.getElementById('suiteSidebar').classList.add('open');
+            document.getElementById('sidebarShade').classList.add('open');
+          } else if (action === 'close-menu') {
+            document.getElementById('suiteSidebar').classList.remove('open');
+            document.getElementById('sidebarShade').classList.remove('open');
+          } else if (action === 'go-pulse') {
+            navigateTo('admissions-pulse');
+          } else if (action === 'set-mode') {
+            state.filters.mode = btn.getAttribute('data-mode') || 'ALL_RISK';
+            persistFilters();
+            renderAll();
+          } else if (action === 'toggle-mode') {
+            var m = btn.getAttribute('data-mode');
+            state.filters.mode = state.filters.mode === m ? 'ALL_RISK' : m;
+            persistFilters();
+            renderAll();
+          } else if (action === 'remove-filter') {
+            var fk = btn.getAttribute('data-filter-key');
+            if (fk === 'mode') state.filters.mode = 'ALL_RISK';
+            if (fk === 'itemStatus') state.filters.itemStatus = 'ALL';
+            if (fk === 'includeCleared') state.filters.includeCleared = false;
+            if (fk === 'search') state.filters.search = '';
+            persistFilters();
+            syncToolbarControls();
+            renderAll();
+          } else if (action === 'clear-all-filters' || action === 'reset-filters') {
+            state.filters = { mode: 'ALL_RISK', itemStatus: 'ALL', includeCleared: false, search: '' };
+            persistFilters();
+            syncToolbarControls();
+            renderAll();
+          } else if (action === 'show-cleared') {
+            state.filters.mode = 'ALL_RISK';
+            state.filters.itemStatus = 'ALL';
+            state.filters.includeCleared = true;
+            state.filters.search = '';
+            persistFilters();
+            syncToolbarControls();
+            renderAll();
+          } else if (action === 'toggle-collapse') {
+            var appId = btn.getAttribute('data-app-id');
+            state.collapsedCards[appId] = !state.collapsedCards[appId];
+            renderAll();
+          } else if (action === 'verify-item') {
+            verifyChecklistItemById(btn.getAttribute('data-item-id'), 'VERIFIED');
+          } else if (action === 'reject-item') {
+            var rejId = btn.getAttribute('data-item-id');
+            openConfirmModal({
+              title: 'Request Document Re-Upload',
+              message: 'Flag this checklist item as REJECTED_REUPLOAD so the applicant receives a re-upload prompt?',
+              okText: 'Request Re-Upload',
+              isDanger: true,
+              onConfirm: async function () {
+                await verifyChecklistItemById(rejId, 'REJECTED_REUPLOAD');
+                closeConfirmModal();
+              }
+            });
+          } else if (action === 'waive-item') {
+            var waiveId = btn.getAttribute('data-item-id');
+            openConfirmModal({
+              title: 'Waive Post-Offer Milestone',
+              message: 'Waive this requirement on behalf of the Admissions & Onboarding Office?',
+              okText: 'Waive Requirement',
+              onConfirm: async function () {
+                await verifyChecklistItemById(waiveId, 'WAIVED');
+                closeConfirmModal();
+              }
+            });
+          } else if (action === 'edit-item') {
+            openMilestoneModal(btn.getAttribute('data-item-id'), null);
+          } else if (action === 'delete-item') {
+            var delId = btn.getAttribute('data-item-id');
+            var delItem = state.checklistItems.find(function (it) { return it.id === delId; });
+            openConfirmModal({
+              title: 'Delete Milestone',
+              message: 'Are you sure you want to remove "' + (delItem ? delItem.label : 'this milestone') + '" from the checklist?',
+              okText: 'Delete Milestone',
+              isDanger: true,
+              onConfirm: async function () {
+                if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function' && state.isLiveApi) {
+                  await window.rapiderApi.deleteById('EduApplicationChecklistItem', delId);
+                  purgeSwrCache();
+                }
+                state.checklistItems = state.checklistItems.filter(function (it) { return it.id !== delId; });
+                closeConfirmModal();
+                renderAll();
+                toast('Milestone deleted.', 'success');
+              }
+            });
+          } else if (action === 'preview-drive') {
+            openDrivePreview(btn.getAttribute('data-item-id'));
+          } else if (action === 'close-drive-modal') {
+            document.getElementById('driveModalBackdrop').classList.remove('open');
+          } else if (action === 'drive-verify') {
+            var dvId = btn.getAttribute('data-item-id');
+            document.getElementById('driveModalBackdrop').classList.remove('open');
+            verifyChecklistItemById(dvId, 'VERIFIED');
+          } else if (action === 'drive-reject') {
+            var drId = btn.getAttribute('data-item-id');
+            document.getElementById('driveModalBackdrop').classList.remove('open');
+            verifyChecklistItemById(drId, 'REJECTED_REUPLOAD');
+          } else if (action === 'clear-conditions') {
+            handleClearOfferConditions(btn.getAttribute('data-app-id'));
+          } else if (action === 'promote-sis') {
+            handlePromoteToSis(btn.getAttribute('data-app-id'));
+          } else if (action === 'open-bulk-nudge') {
+            populateNudgeModal('ALL_AT_RISK');
+          } else if (action === 'draft-student-nudge') {
+            populateNudgeModal(btn.getAttribute('data-app-id'));
+          } else if (action === 'close-nudge-modal') {
+            document.getElementById('nudgeModalBackdrop').classList.remove('open');
+          } else if (action === 'regenerate-nudge') {
+            refreshNudgeDraftContent();
+            toast('Citations refreshed from EduApplicationChecklistItem.', 'info');
+          } else if (action === 'dispatch-nudge') {
+            handleDispatchNudge();
+          } else if (action === 'open-milestone-modal') {
+            openMilestoneModal(null, null);
+          } else if (action === 'add-item-for-app') {
+            openMilestoneModal(null, btn.getAttribute('data-app-id'));
+          } else if (action === 'close-milestone-modal') {
+            document.getElementById('milestoneModalBackdrop').classList.remove('open');
+          } else if (action === 'open-ai') {
+            document.getElementById('aiModalBackdrop').classList.add('open');
+          } else if (action === 'close-ai-modal') {
+            document.getElementById('aiModalBackdrop').classList.remove('open');
+          } else if (action === 'cancel-confirm') {
+            closeConfirmModal();
+          } else if (action === 'run-melt-workflow') {
+            handleRunMeltWorkflow();
+          } else if (action === 'dismiss-wf-banner') {
+            document.getElementById('workflowBanner').classList.remove('visible');
+          }
+        });
+      }
+
+      if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+        window.rapiderApi.on('EDU_CHECKLIST_UPDATED', function () { loadAllData(); });
+        window.rapiderApi.on('EDU_DECISION_CONTRACT_UPDATED', function () { loadAllData(); });
+      }
+
+      loadPersistedFilters();
+      bindEvents();
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
