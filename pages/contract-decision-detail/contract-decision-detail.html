@@ -1,0 +1,3533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision Letter &amp; Contract View — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-hover: #a63547;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    html.dark, .dark {
+      --bg: #111522;
+      --paper: #191f30;
+      --ink: #eef2fb;
+      --muted: #98a3ba;
+      --line: #283047;
+      --soft-line: #22293e;
+      --primary-soft: rgba(104, 84, 223, 0.18);
+      --primary-ink: #c7befa;
+      --ok-bg: rgba(31, 138, 104, 0.18);
+      --warn-bg: rgba(179, 107, 20, 0.2);
+      --danger-bg: rgba(192, 67, 86, 0.2);
+      --info-bg: rgba(46, 109, 180, 0.2);
+      --neutral-bg: rgba(88, 99, 122, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mr-1 { margin-right: 4px; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    html.dark .nav-link, .dark .nav-link { color: var(--muted); }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: var(--soft-line); color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page {
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 22px 28px 52px;
+      box-sizing: border-box;
+    }
+
+    /* Top Utility & Switcher Bar */
+    .utility-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .switcher-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 0 10px;
+      height: 34px;
+    }
+    .switcher-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .switcher-select {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      max-width: 290px;
+    }
+    .restore-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .perspective-toggle {
+      display: inline-flex;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .perspective-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .perspective-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--soft-line); border-color: #d6dce9; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-danger, .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn-danger:hover, .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff !important;
+    }
+    .btn-sm { height: 32px; padding: 0 11px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { height: 27px; padding: 0 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn-icon {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon:hover { background: var(--soft-line); color: var(--ink); }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Dark Governance Hero */
+    .audit-hero {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 420px;
+    }
+    .record-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      background: rgba(104, 84, 223, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c7befa;
+      margin-bottom: 4px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .hero-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+      font-size: 12.5px;
+      color: var(--hero-muted);
+    }
+    .hero-meta-dot { opacity: 0.45; }
+    .hero-dossier-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #c7befa;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .hero-dossier-link:hover { color: #ffffff; }
+    .hero-flags {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .hero-pill.ok { background: rgba(31, 138, 104, 0.34); border-color: rgba(110, 231, 183, 0.35); color: #d1fae5; }
+    .hero-pill.warn { background: rgba(179, 107, 20, 0.36); border-color: rgba(253, 211, 138, 0.4); color: #fef3c7; }
+    .hero-pill.danger { background: rgba(192, 67, 86, 0.38); border-color: rgba(252, 165, 165, 0.4); color: #fee2e2; }
+
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      flex: 1 1 500px;
+      max-width: 680px;
+    }
+    .telemetry-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hero-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .telemetry-label {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hero-muted);
+      margin-bottom: 4px;
+    }
+    .telemetry-val {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+    .telemetry-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--hero-muted);
+      margin-top: 2px;
+    }
+
+    /* Asymmetric 2-Column Editorial Workspace */
+    .detail-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .paper-column, .audit-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .audit-rail {
+      position: sticky;
+      top: 18px;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.2px;
+    }
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Embargo Banner */
+    .embargo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 12.8px;
+    }
+    .embargo-banner.released {
+      background: var(--ok-bg);
+      border-color: rgba(31, 138, 104, 0.3);
+      color: var(--ok);
+    }
+    .embargo-banner.scheduled {
+      background: var(--info-bg);
+      border-color: rgba(46, 109, 180, 0.3);
+      color: var(--info);
+    }
+    .embargo-banner.staged {
+      background: var(--warn-bg);
+      border-color: rgba(179, 107, 20, 0.35);
+      color: var(--warn);
+    }
+    .embargo-banner-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+    .embargo-banner-left strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+
+    /* Applicant Portal Embargo Shield */
+    .embargo-lock-sheet {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 46px 34px;
+      text-align: center;
+    }
+    .embargo-lock-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin: 0 auto 14px;
+    }
+
+    /* Editorial Paper Document Sheet */
+    .paper-sheet {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 30px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .paper-top-rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--hero) 0%, var(--primary) 100%);
+    }
+    .letterhead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--soft-line);
+      margin-bottom: 20px;
+    }
+    .crest-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .crest-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--hero);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .inst-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+    .inst-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .letter-ref-block {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .letter-ref-block strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .addressee-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      margin-bottom: 20px;
+      font-size: 12.5px;
+    }
+    .addressee-cell span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .addressee-cell strong { color: var(--ink); font-weight: 600; }
+
+    .outcome-callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      margin-bottom: 18px;
+    }
+    .outcome-callout.admit { background: var(--ok-bg); border-color: rgba(31, 138, 104, 0.3); }
+    .outcome-callout.conditional { background: var(--info-bg); border-color: rgba(46, 109, 180, 0.3); }
+    .outcome-callout.waitlist { background: var(--warn-bg); border-color: rgba(179, 107, 20, 0.32); }
+    .outcome-callout.deny { background: var(--neutral-bg); border-color: var(--line); }
+    .outcome-heading {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      color: var(--ink);
+    }
+
+    .letter-prose {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+    .letter-prose p { margin: 0 0 12px; }
+    .letter-prose p:last-child { margin-bottom: 0; }
+
+    /* Conditions Box */
+    .conditions-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      margin-bottom: 20px;
+    }
+    .conditions-box.pending {
+      background: var(--warn-bg);
+      border-color: rgba(179, 107, 20, 0.35);
+    }
+    .conditions-box.cleared {
+      background: var(--ok-bg);
+      border-color: rgba(31, 138, 104, 0.28);
+    }
+    .conditions-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    /* Decimal128 Net-Tuition Ledger */
+    .tuition-statement {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .tuition-statement-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--soft-line);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--soft-line);
+      font-size: 13.5px;
+    }
+    .ledger-row:last-child { border-bottom: 0; }
+    .ledger-row.credit strong { color: var(--ok); }
+    .ledger-row.net-total {
+      background: var(--primary-soft);
+      border-top: 1px solid rgba(104, 84, 223, 0.28);
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+    .ledger-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .budget-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      margin-bottom: 20px;
+      font-size: 12.5px;
+    }
+    .meter-track {
+      width: 160px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .dean-sig-block {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .sig-cursive {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Digital Contract & E-Sign Seal Panel */
+    .installment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .inst-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+    }
+    .inst-box span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .inst-box strong {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .esign-seal {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 138, 104, 0.34);
+      background: var(--ok-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .esign-seal.awaiting {
+      border-color: rgba(179, 107, 20, 0.35);
+      background: var(--warn-bg);
+    }
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ok);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .esign-seal.awaiting .seal-badge { color: var(--warn); }
+
+    .esign-form-box {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .field input:not([type="checkbox"]),
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .checkbox-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.2px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .checkbox-line input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Right Rail Cards */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.8px;
+    }
+    .kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--soft-line);
+    }
+    .kv-row:last-child { border-bottom: 0; }
+    .kv-label { color: var(--muted); }
+    .kv-val { font-weight: 600; color: var(--ink); text-align: right; }
+
+    .sub-block {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+    }
+    .sub-block-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .gate-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      font-size: 12.5px;
+    }
+    .gate-item.pass { border-color: rgba(31, 138, 104, 0.3); background: var(--ok-bg); }
+    .gate-item.fail { border-color: rgba(179, 107, 20, 0.32); background: var(--warn-bg); }
+
+    .sis-profile-card {
+      padding: 13px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(31, 138, 104, 0.32);
+      background: var(--ok-bg);
+      margin-bottom: 12px;
+    }
+
+    .checklist-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      font-size: 12.5px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .tl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--primary);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .tl-dot.ok { background: var(--ok); }
+    .tl-dot.warn { background: var(--warn); }
+
+    /* Empty State */
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .empty-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 75;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 580px;
+      max-width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(17, 21, 34, 0.25);
+    }
+    .modal-card.compact { width: 460px; }
+    .modal-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-head-bar h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-body { display: flex; flex-direction: column; gap: 12px; }
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+    }
+    .modal-tab {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .modal-tab.active {
+      background: var(--primary-soft);
+      border-color: rgba(104, 84, 223, 0.35);
+      color: var(--primary-ink);
+    }
+    .confirm-meta {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.44);
+      z-index: 70;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 470px;
+      max-width: 100%;
+      height: 100%;
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .drawer-body {
+      padding: 16px 20px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .drawer-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .ai-chip-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .ai-chip-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-ink); }
+    .ai-output {
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(23, 33, 55, 0.22);
+    }
+
+    @media (max-width: 1120px) {
+      .detail-workspace { grid-template-columns: minmax(0, 1fr); }
+      .audit-rail { position: static; }
+      .hero-telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      aside.sidebar {
+        position: fixed;
+        left: -240px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; }
+      .shade.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 16px 14px 36px; }
+      .paper-sheet { padding: 20px 18px; }
+      .addressee-grid, .installment-grid, .form-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media print {
+      aside.sidebar, .shade, .utility-bar, .audit-hero, .audit-rail, .embargo-banner, .modal-backdrop, .drawer-backdrop, .toast-region {
+        display: none !important;
+      }
+      .shell { display: block !important; }
+      .page { padding: 0 !important; max-width: 100% !important; }
+      .detail-workspace { display: block !important; }
+      .paper-sheet { border: 0 !important; padding: 0 !important; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link" href="#/admissions-pulse" data-route="admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link" href="#/inquiries-prospects" data-route="inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews" data-route="visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link" href="#/applications-board" data-route="applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link" href="#/holistic-reader" data-route="holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link" href="#/decisions-aid" data-route="decisions-aid" id="navDecisionsLink">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link active" href="#/contracts-deposits" data-route="contracts-deposits" id="navContractsLink">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link" href="#/melt-onboarding" data-route="melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link" href="#/yield-analytics" data-route="yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        FERPA Isolated · #161 SIS Linked
+      </div>
+    </aside>
+
+    <div class="shade" id="sidebarShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Top Utility & Record Switcher Bar -->
+        <div class="utility-bar">
+          <div class="utility-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <button type="button" class="btn btn-sm" id="btnBackToList" data-action="back-to-list">
+              <i class="fas fa-arrow-left"></i>
+              <span id="backToListLabel">Back to list</span>
+            </button>
+            <span class="restore-pill" id="savedFilterPill" style="display:none;">
+              <i class="fas fa-filter"></i>
+              <span id="savedFilterPillText">Filters saved</span>
+            </span>
+            <div class="switcher-wrap">
+              <span class="switcher-label">Record</span>
+              <select class="switcher-select" id="recordSwitcherSelect" aria-label="Switch decision or contract record"></select>
+            </div>
+          </div>
+
+          <div class="utility-right">
+            <div class="perspective-toggle" id="viewModeToggle" role="group" aria-label="View Perspective">
+              <button type="button" class="perspective-btn active" data-perspective="staff">
+                <i class="fas fa-user-tie"></i><span>Staff Audit View</span>
+              </button>
+              <button type="button" class="perspective-btn" data-perspective="applicant">
+                <i class="fas fa-user-graduate"></i><span>Applicant Portal View</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnAskRapider" data-action="open-ai">
+              <i class="fas fa-wand-magic-sparkles" style="color: var(--primary);"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn btn-sm" id="btnPrintLetter" data-action="print-letter">
+              <i class="fas fa-print"></i>
+              <span>Print / Export Letter</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnEditPackage" data-action="open-package-modal" style="color: #ffffff !important;">
+              <i class="fas fa-sliders-h"></i>
+              <span>Edit Package / Issue Contract</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dark Record Governance Hero -->
+        <section class="audit-hero" id="auditHeroSection" aria-label="Decision and Contract Governance Summary">
+          <div class="hero-top">
+            <div class="hero-identity">
+              <div class="record-avatar" id="heroAvatar">LG</div>
+              <div style="min-width:0;">
+                <div class="hero-eyebrow">
+                  <i class="fas fa-file-signature"></i>
+                  <span id="heroEyebrowText">NORTHBRIDGE EDUCATION · DECISION LETTER &amp; CONTRACT AUDIT</span>
+                </div>
+                <h1 class="page-title" id="heroRecordTitle">Loading Decision &amp; Contract...</h1>
+                <div class="hero-meta-line" id="heroMetaLine"></div>
+                <div class="hero-flags" id="heroFlagsRow"></div>
+              </div>
+            </div>
+            <div class="hero-telemetry" id="heroTelemetryGrid"></div>
+          </div>
+        </section>
+
+        <!-- Empty / Not Found Fallback -->
+        <section class="empty-state" id="emptyRecordState" style="display:none;">
+          <div class="empty-icon"><i class="fas fa-file-contract"></i></div>
+          <h2 style="margin:0 0 6px;font-size:17px;">Decision or contract record not found</h2>
+          <p style="margin:0 0 16px;color:var(--muted);font-size:13px;">Select a record from the switcher above or return to Contracts &amp; Deposits or Decisions &amp; Merit Scholarships.</p>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <a href="#/contracts-deposits" class="btn btn-primary" style="color: #ffffff !important;">
+              <i class="fas fa-file-signature"></i>
+              <span>Back to Contracts</span>
+            </a>
+            <a href="#/decisions-aid" class="btn">
+              <i class="fas fa-award"></i>
+              <span>Back to Decisions &amp; Aid</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Asymmetric 2-Column Workspace: Editorial Paper Document (Left) + FIN / #161 SIS Audit Rail (Right) -->
+        <section class="detail-workspace" id="detailWorkspace" aria-label="Decision Letter and Cross-Suite Audit Rail">
+          <!-- LEFT COLUMN: Embargo Control + Editorial Paper Sheet + E-Sign Contract -->
+          <div class="paper-column" id="paperColumn">
+            <div id="embargoBannerContainer"></div>
+            <div id="paperLetterContainer"></div>
+            <div id="contractPanelContainer"></div>
+          </div>
+
+          <!-- RIGHT COLUMN: Sticky FIN Receivables + #161 SIS Matriculation + Conditions/Melt + Audit Timeline -->
+          <aside class="audit-rail" id="auditRail" aria-label="Cross-Suite Finance and SIS Audit Rail">
+            <div class="panel" id="finAuditCard"></div>
+            <div class="panel" id="sisMatriculationCard"></div>
+            <div class="panel" id="conditionsMeltCard"></div>
+            <div class="panel" id="auditTimelineCard"></div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Package / Issue Contract Modal -->
+  <div class="modal-backdrop" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="packageModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="packageModalTitle">Edit Aid Package / Issue Contract</h3>
+        <button type="button" class="btn-icon" id="btnClosePackageModal" data-close-modal="packageModal" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-pkg-tab="decision" id="tabPkgDecision">Aid &amp; Decision Package</button>
+        <button type="button" class="modal-tab" data-pkg-tab="contract" id="tabPkgContract">Enrollment Contract</button>
+      </div>
+
+      <form id="packageDecisionForm">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pkgOutcome">Decision Outcome</label>
+              <select id="pkgOutcome">
+                <option value="ADMIT_UNCONDITIONAL">ADMIT_UNCONDITIONAL</option>
+                <option value="ADMIT_CONDITIONAL">ADMIT_CONDITIONAL</option>
+                <option value="WAITLIST">WAITLIST</option>
+                <option value="DEFER">DEFER</option>
+                <option value="DENY">DENY</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pkgBudget">FinBudget Envelope</label>
+              <select id="pkgBudget"></select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pkgGross">Gross Tuition (USD)</label>
+              <input type="number" id="pkgGross" step="0.01" min="0" required />
+            </div>
+            <div class="field">
+              <label for="pkgMerit">Merit Scholarship (USD)</label>
+              <input type="number" id="pkgMerit" step="0.01" min="0" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pkgNeed">Institutional Need Grant (USD)</label>
+              <input type="number" id="pkgNeed" step="0.01" min="0" required />
+            </div>
+            <div class="field">
+              <label for="pkgEmbargo">Embargo Status</label>
+              <select id="pkgEmbargo">
+                <option value="STAGED_EMBARGOED">STAGED_EMBARGOED</option>
+                <option value="APPROVED_SCHEDULED">APPROVED_SCHEDULED</option>
+                <option value="RELEASED_TO_APPLICANT">RELEASED_TO_APPLICANT</option>
+              </select>
+            </div>
+          </div>
+          <div class="sub-block" id="pkgLiveCalcBox" style="margin-top:0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+              <span>Computed Net Annual Tuition (Decimal128):</span>
+              <strong class="tabular" id="pkgNetPreview" style="font-size:16px;color:var(--primary-ink);">$0.00</strong>
+            </div>
+            <div id="pkgOverCapNote" style="display:none;margin-top:6px;font-size:11.5px;color:var(--warn);">
+              <i class="fas fa-triangle-exclamation mr-1"></i>Merit scholarship exceeds $12,500.00 threshold — requires Dean Home WorkItem sign-off.
+            </div>
+          </div>
+          <div class="field">
+            <label for="pkgConditions">Offer Conditions Summary</label>
+            <textarea id="pkgConditions" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-sm" data-close-modal="packageModal">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="btnSaveDecisionPkg" style="color: #ffffff !important;">
+            <i class="fas fa-save"></i><span>Save Decision &amp; Aid</span>
+          </button>
+        </div>
+      </form>
+
+      <form id="packageContractForm" style="display:none;">
+        <div class="modal-body">
+          <div id="contractImmutableNotice" class="conditions-box cleared" style="display:none;margin-bottom:0;">
+            <strong style="font-size:12.5px;"><i class="fas fa-lock mr-1"></i>Contract Immutability Active (ADM-016)</strong>
+            <div style="font-size:12px;margin-top:2px;">Signed <code>ACTIVE_EXECUTED</code> financial and signature fields are locked. You may inspect terms or trigger a new contract amendment if declined.</div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="ctrType">Contract Track</label>
+              <select id="ctrType">
+                <option value="NEW_ENROLLMENT">NEW_ENROLLMENT</option>
+                <option value="ANNUAL_RE_ENROLLMENT">ANNUAL_RE_ENROLLMENT</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ctrPlan">Payment Plan Choice</label>
+              <select id="ctrPlan">
+                <option value="TEN_MONTH_INSTALLMENT">TEN_MONTH_INSTALLMENT</option>
+                <option value="SEMI_ANNUAL">SEMI_ANNUAL</option>
+                <option value="ANNUAL_FULL">ANNUAL_FULL</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="ctrNetAmount">Net Contract Amount (USD)</label>
+              <input type="number" id="ctrNetAmount" step="0.01" min="0" required />
+            </div>
+            <div class="field">
+              <label for="ctrDepositAmount">Required Deposit (USD)</label>
+              <input type="number" id="ctrDepositAmount" step="0.01" min="0" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="ctrContact">Billing Guardian / Signer (CrmContact)</label>
+              <select id="ctrContact"></select>
+            </div>
+            <div class="field">
+              <label for="ctrDepositStatus">FIN Deposit Status</label>
+              <select id="ctrDepositStatus">
+                <option value="UNPAID">UNPAID</option>
+                <option value="PAID">PAID</option>
+                <option value="WAIVED">WAIVED</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-sm" data-close-modal="packageModal">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="btnSaveContractPkg" style="color: #ffffff !important;">
+            <i class="fas fa-file-signature"></i><span>Save Contract Terms</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ask Rapider Contextual Audit Drawer -->
+  <div class="drawer-backdrop" id="askRapiderDrawer" role="dialog" aria-modal="true" aria-labelledby="askRapiderTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="askRapiderTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right: 7px;"></i>Ask Rapider · Letter &amp; Contract Audit</h2>
+        <button type="button" class="btn-icon" id="btnCloseAiDrawer" data-action="close-ai" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <button type="button" class="ai-chip-btn" data-ai-prompt="Verify net tuition arithmetic, deposit settlement status, and #161 SIS matriculation readiness for this record.">
+          <i class="fas fa-calculator" style="color: var(--primary); margin-right: 6px;"></i>Verify net tuition arithmetic, deposit settlement &amp; #161 SIS readiness
+        </button>
+        <button type="button" class="ai-chip-btn" data-ai-prompt="Audit embargo release compliance and dual-control Dean sign-off.">
+          <i class="fas fa-lock" style="color: var(--primary); margin-right: 6px;"></i>Audit embargo release compliance &amp; Dean sign-off
+        </button>
+        <button type="button" class="ai-chip-btn" data-ai-prompt="Inspect FIN invoice, payment intent, and tuition subscription reconciliation.">
+          <i class="fas fa-receipt" style="color: var(--primary); margin-right: 6px;"></i>Inspect FIN invoice, payment intent &amp; subscription
+        </button>
+        <button type="button" class="ai-chip-btn" data-ai-prompt="Check post-offer conditions, I-20 status, and summer-melt blockers.">
+          <i class="fas fa-shield-alt" style="color: var(--primary); margin-right: 6px;"></i>Check post-offer conditions, I-20 &amp; melt blockers
+        </button>
+
+        <form id="aiQueryForm" data-ai-form="true" style="display:flex;gap:8px;">
+          <input type="text" id="aiQueryInput" placeholder="Ask about aid arithmetic, FIN settlement, or #161 SIS..." style="flex:1;height:36px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;" />
+          <button type="submit" class="btn btn-primary btn-sm" id="btnRunAiQuery" style="height:36px;color:#ffffff !important;">Ask</button>
+        </form>
+
+        <div class="ai-output" id="aiResponseBox">
+          Select a prompt above or enter a question to audit the active decision letter, financial aid package, digital contract, and #161 SIS matriculation state.
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-sm" data-action="close-ai">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Rapider Confirmation Modal (Zero Native alert/confirm/prompt) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="rapiderConfirmTitle">
+    <div class="modal-card compact">
+      <div class="modal-head-bar" style="margin-bottom:8px;">
+        <h3 id="rapiderConfirmTitle">Confirm Action</h3>
+        <button type="button" class="btn-icon" id="rapiderConfirmCloseBtn" aria-label="Close confirmation">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <p id="rapiderConfirmMessage" style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5;"></p>
+      <div class="confirm-meta" id="rapiderConfirmMeta"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-sm" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-sm btn-primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var MERIT_CAP_THRESHOLD = 12500;
+
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        var kind = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: kind, message: message });
+          } catch (_) {}
+        }
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        var icon = kind === 'success' ? 'fa-check-circle' : kind === 'error' ? 'fa-circle-exclamation' : kind === 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-info';
+        el.innerHTML = '<i class="fas ' + icon + '"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 4000);
+      }
+      window.toast = toast;
+
+      function fmtMoney(val) {
+        var n = Number(val);
+        if (!isFinite(n)) n = 0;
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return 'Pending';
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return String(iso);
+          return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        } catch (_) {
+          return String(iso);
+        }
+      }
+
+      function fmtDateTime(iso) {
+        if (!iso) return 'Not scheduled';
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return String(iso);
+          return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+        } catch (_) {
+          return String(iso);
+        }
+      }
+
+      function initials(name) {
+        var parts = String(name || 'NA').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return 'NA';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function navigateTo(route, id) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (id) {
+            window.rapiderApi.navigate([route, id]);
+          } else {
+            window.rapiderApi.navigate(['/' + route]);
+          }
+          return;
+        }
+        window.location.hash = id ? '#/' + route + '/' + encodeURIComponent(id) : '#/' + route;
+      }
+
+      function purgeSwrCache() {
+        if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+          try { window.rapiderApi.clearCache(); } catch (_) {}
+        }
+        try {
+          var rm = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) rm.push(k);
+          }
+          rm.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function resolveRequestedEntityId() {
+        if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+          try {
+            var pId = window.rapiderApi.getRouteParam('id');
+            if (pId) return String(pId);
+          } catch (_) {}
+        }
+        var hash = window.location.hash || '';
+        var hashMatch = hash.match(/#\/contract-decision-detail\/([^/?#]+)/i);
+        if (hashMatch && hashMatch[1]) {
+          try { return decodeURIComponent(hashMatch[1]); } catch (_) { return hashMatch[1]; }
+        }
+        var pathMatch = (window.location.pathname || '').match(/\/contract-decision-detail\/([^/?#]+)/i);
+        if (pathMatch && pathMatch[1]) {
+          try { return decodeURIComponent(pathMatch[1]); } catch (_) { return pathMatch[1]; }
+        }
+        try {
+          var qs = new URLSearchParams(window.location.search);
+          if (qs.get('id')) return qs.get('id');
+        } catch (_) {}
+        return '';
+      }
+
+      function detectBackTarget(ctx) {
+        var hash = window.location.hash || '';
+        var fromMatch = hash.match(/[?&]from=([a-z0-9-]+)/i);
+        if (fromMatch && fromMatch[1]) {
+          return { route: fromMatch[1], hasFilters: true };
+        }
+        try {
+          if (sessionStorage.getItem('rapider_edu_contracts_filters_v1')) {
+            return { route: 'contracts-deposits', hasFilters: true };
+          }
+          if (sessionStorage.getItem('edu_decisions_aid_filters_v1')) {
+            return { route: 'decisions-aid', hasFilters: true };
+          }
+        } catch (_) {}
+        if (ctx && ctx.contract) return { route: 'contracts-deposits', hasFilters: false };
+        if (ctx && ctx.decision) return { route: 'decisions-aid', hasFilters: false };
+        return { route: 'contracts-deposits', hasFilters: false };
+      }
+
+      var PREVIEW_SEED = {
+        EduAcademicProgram: [
+          { id: 'prog-bscs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 120, projectedYieldRate: 0.42, grossTuition: 42500 } },
+          { id: 'prog-bsbio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 85, projectedYieldRate: 0.45, grossTuition: 44000 } },
+          { id: 'prog-baecon', code: 'BA-ECON', title: 'B.A. Economics & Public Policy', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 100, projectedYieldRate: 0.39, grossTuition: 41000 } },
+          { id: 'prog-msds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE', requirementGroupsJson: { seatTarget: 60, projectedYieldRate: 0.56, grossTuition: 48500 } },
+          { id: 'prog-k12up', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER', requirementGroupsJson: { seatTarget: 90, projectedYieldRate: 0.78, grossTuition: 24000 } },
+          { id: 'prog-k12lo', code: 'K12-LOWER', title: 'Lower & Middle School (Grades K-8)', level: 'K12_LOWER', requirementGroupsJson: { seatTarget: 75, projectedYieldRate: 0.82, grossTuition: 21500 } }
+        ],
+        EduAcademicTerm: [
+          { id: 'term-fall26', code: 'FALL-2026', name: 'Fall 2026 Intake', academicYear: '2026-2027' },
+          { id: 'term-spring27', code: 'SPRING-2027', name: 'Spring 2027 Intake', academicYear: '2026-2027' },
+          { id: 'term-ay2627', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year', academicYear: '2026-2027' },
+          { id: 'term-fall25', code: 'FALL-2025', name: 'Fall 2025 Historical Cohort', academicYear: '2025-2026' }
+        ],
+        HrEmployee: [
+          { id: 'emp-elena', employeeNumber: 'EMP-ADM-001', preferredName: 'Dr. Elena Vance', jobTitle: 'Dean of Admissions & Enrollment', email: 'elena.vance@northbridge.edu' },
+          { id: 'emp-marcus', employeeNumber: 'EMP-ADM-002', preferredName: 'Marcus Thorne', jobTitle: 'Associate Director — Northeast & STEM Reader', email: 'marcus.thorne@northbridge.edu' },
+          { id: 'emp-priya', employeeNumber: 'EMP-ADM-003', preferredName: 'Priya Nair', jobTitle: 'Senior Admissions Counselor — West Coast', email: 'priya.nair@northbridge.edu' },
+          { id: 'emp-daniel', employeeNumber: 'EMP-ADM-004', preferredName: 'Daniel Kowalski', jobTitle: 'Assistant Director — Mid-Atlantic & Reader', email: 'daniel.kowalski@northbridge.edu' },
+          { id: 'emp-rachel', employeeNumber: 'EMP-ADM-005', preferredName: 'Rachel Osei', jobTitle: 'K-12 Enrollment & Financial Aid Manager', email: 'rachel.osei@northbridge.edu' }
+        ],
+        CrmContact: [
+          { id: 'con-meiling', fullName: 'Mei-Ling Lin', email: 'meiling.lin@linfamily.org', phoneE164: '+16175550142', title: 'Parent / Legal Guardian' },
+          { id: 'con-rajesh', fullName: 'Rajesh Patel', email: 'rajesh.patel@patelventures.com', phoneE164: '+14155550188', title: 'Alumni Parent (Class of 2004)' },
+          { id: 'con-sofia', fullName: 'Sofia Morales', email: 'sofia.morales@moralesdesign.co', phoneE164: '+12125550174', title: 'Parent / Principal Architect' },
+          { id: 'con-chinedu', fullName: 'Chinedu Okafor', email: 'chinedu.okafor@okafor-eng.ng', phoneE164: '+442079460821', title: 'Financial Sponsor & Father' },
+          { id: 'con-claire', fullName: 'Claire Gallagher', email: 'claire.gallagher@bostoncivic.org', phoneE164: '+16175550199', title: 'Mother / K-12 Custodial Guardian' },
+          { id: 'con-hannah', fullName: 'Hannah Brooks', email: 'hannah.brooks@northbridge-alum.org', phoneE164: '+16175550165', title: 'Alumni Guardian (Class of 2001)' },
+          { id: 'con-kenji', fullName: 'Kenji Takahashi', email: 'k.takahashi@tokyo-robotics.jp', phoneE164: '+81355550132', title: 'Father / Financial Sponsor' },
+          { id: 'con-samuel', fullName: 'Samuel Ortiz', email: 's.ortiz@northbridge.edu', phoneE164: '+16175550118', title: 'Professor of Computer Science (Staff Parent)' }
+        ],
+        FinBudget: [
+          { id: 'bud-merit-2026', code: 'BUD-MERIT-2026', name: 'FY2026-27 Undergrad Merit Scholarship Pool', fiscalYear: 'FY2026-27', totalAmount: 2400000, committedAmount: 1485000, status: 'ACTIVE' },
+          { id: 'bud-need-2026', code: 'BUD-NEED-2026', name: 'FY2026-27 Institutional Need-Grant Fund', fiscalYear: 'FY2026-27', totalAmount: 1850000, committedAmount: 1120000, status: 'ACTIVE' },
+          { id: 'bud-k12-2026', code: 'BUD-K12-2026', name: 'FY2026-27 K-12 Sibling & Aid Envelope', fiscalYear: 'FY2026-27', totalAmount: 640000, committedAmount: 318000, status: 'ACTIVE' },
+          { id: 'bud-grad-2026', code: 'BUD-GRAD-2026', name: 'FY2026-27 Graduate STEM Fellowship Pool', fiscalYear: 'FY2026-27', totalAmount: 720000, committedAmount: 280000, status: 'ACTIVE' }
+        ],
+        EduStudentProfile: [
+          { id: 'stu-ethan', studentNumber: 'STU-2025-4410', firstName: 'Ethan', lastName: 'Lin', gradeLevelOrYear: 'Grade 11', enrollmentStatus: 'ACTIVE', ferpaDirectoryOptOut: false, academicStanding: 'DEANS_LIST', specialProgramCodes: ['HONORS_STEM', 'ROBOTICS'] },
+          { id: 'stu-noah', studentNumber: 'STU-2025-4418', firstName: 'Noah', lastName: 'Gallagher', gradeLevelOrYear: 'Grade 8', enrollmentStatus: 'ACTIVE', ferpaDirectoryOptOut: false, academicStanding: 'GOOD_STANDING', specialProgramCodes: ['STRING_ORCHESTRA'] },
+          { id: 'stu-priya', studentNumber: 'STU-2025-4429', firstName: 'Priya', lastName: 'Patel', gradeLevelOrYear: 'Grade 10', enrollmentStatus: 'ACTIVE', ferpaDirectoryOptOut: true, academicStanding: 'DEANS_LIST', specialProgramCodes: ['AP_SCHOLAR', 'DEBATE'] },
+          { id: 'stu-lucas', studentNumber: 'STU-2025-4435', firstName: 'Lucas', lastName: 'Morales', gradeLevelOrYear: 'Grade 7', enrollmentStatus: 'ACTIVE', ferpaDirectoryOptOut: false, academicStanding: 'GOOD_STANDING', specialProgramCodes: ['BILINGUAL_HUMANITIES'] },
+          { id: 'stu-chloe', studentNumber: 'STU-2026-8841', firstName: 'Chloe', lastName: 'Brooks', gradeLevelOrYear: 'Freshman (BS-BIO)', enrollmentStatus: 'MATRICULATED_INCOMING', ferpaDirectoryOptOut: false, academicStanding: 'GOOD_STANDING', specialProgramCodes: ['HONORS_BIO', 'ALUMNI_LEGACY'] }
+        ],
+        EduGuardianLink: [
+          { id: 'gl-ethan', studentId: 'stu-ethan', relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+16175550142', email: 'meiling.lin@linfamily.org', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, feeSplitPercent: 100 },
+          { id: 'gl-noah', studentId: 'stu-noah', relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+16175550199', email: 'claire.gallagher@bostoncivic.org', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, feeSplitPercent: 100 },
+          { id: 'gl-priya', studentId: 'stu-priya', relationshipType: 'FATHER', householdTier: 'PRIMARY', phoneE164: '+14155550188', email: 'rajesh.patel@patelventures.com', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, feeSplitPercent: 100 },
+          { id: 'gl-lucas', studentId: 'stu-lucas', relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+12125550174', email: 'sofia.morales@moralesdesign.co', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, feeSplitPercent: 100 },
+          { id: 'gl-chloe', studentId: 'stu-chloe', relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+16175550165', email: 'hannah.brooks@northbridge-alum.org', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, feeSplitPercent: 100 }
+        ],
+        EduAdmissionsInquiry: [
+          { id: 'inq-maya', fullName: 'Maya Lin', guardianContactId: 'con-meiling', counselorEmployeeId: 'emp-marcus', email: 'maya.lin@student-mail.org', priorityFlags: ['SIBLING'] },
+          { id: 'inq-aarav', fullName: 'Aarav Patel', guardianContactId: 'con-rajesh', counselorEmployeeId: 'emp-priya', email: 'aarav.patel@harker-alum.org', priorityFlags: ['ALUMNI_LEGACY', 'SIBLING'] },
+          { id: 'inq-amara', fullName: 'Amara Okafor', guardianContactId: 'con-chinedu', counselorEmployeeId: 'emp-elena', email: 'amara.okafor@ibscholar.org', priorityFlags: [] },
+          { id: 'inq-liam', fullName: 'Liam Gallagher', guardianContactId: 'con-claire', counselorEmployeeId: 'emp-rachel', email: 'liam.gallagher@brookline-fam.org', priorityFlags: ['SIBLING'] },
+          { id: 'inq-chloe', fullName: 'Chloe Brooks', guardianContactId: 'con-hannah', counselorEmployeeId: 'emp-marcus', email: 'chloe.brooks@brookline-prep.edu', priorityFlags: ['ALUMNI_LEGACY'] },
+          { id: 'inq-sora', fullName: 'Sora Takahashi', guardianContactId: 'con-kenji', counselorEmployeeId: 'emp-elena', email: 'sora.takahashi@waseda-alum.jp', priorityFlags: [] },
+          { id: 'inq-zayd', fullName: 'Zayd Al-Mansoor', guardianContactId: 'con-chinedu', counselorEmployeeId: 'emp-daniel', email: 'zayd.mansoor@oakridge-acad.org', priorityFlags: [] }
+        ],
+        EduApplication: [
+          { id: 'app-maya', inquiryId: 'inq-maya', targetTermId: 'term-fall26', targetProgramId: 'prog-bscs', applicationNumber: 'APP-2026-04182', applicantName: 'Maya Lin', roundType: 'EARLY_ACTION', feeStatus: 'PAID', stage: 'IN_COMMITTEE', currentReaderBin: 'COMMITTEE', requiresStudentVisa: false, submittedAt: '2026-10-15T14:25:00Z', matriculatedStudentId: null, version: 4 },
+          { id: 'app-aarav', inquiryId: 'inq-aarav', targetTermId: 'term-fall26', targetProgramId: 'prog-bsbio', applicationNumber: 'APP-2026-04189', applicantName: 'Aarav Patel', roundType: 'EARLY_DECISION', feeStatus: 'PAID', stage: 'COMPLETE_READY_FOR_REVIEW', currentReaderBin: 'SECOND_READ', requiresStudentVisa: false, submittedAt: '2026-10-19T10:20:00Z', matriculatedStudentId: null, version: 3 },
+          { id: 'app-amara', inquiryId: 'inq-amara', targetTermId: 'term-fall26', targetProgramId: 'prog-bscs', applicationNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', roundType: 'EARLY_ACTION', feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true, submittedAt: '2026-10-22T09:45:00Z', matriculatedStudentId: null, version: 5 },
+          { id: 'app-liam', inquiryId: 'inq-liam', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12up', applicationNumber: 'APP-2026-04211', applicantName: 'Liam Gallagher', roundType: 'K12_STANDARD', feeStatus: 'PAID', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-10-10T11:00:00Z', matriculatedStudentId: 'stu-noah', version: 6 },
+          { id: 'app-chloe', inquiryId: 'inq-chloe', targetTermId: 'term-fall26', targetProgramId: 'prog-bsbio', applicationNumber: 'APP-2026-04170', applicantName: 'Chloe Brooks', roundType: 'EARLY_DECISION', feeStatus: 'WAIVED', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-10-08T15:10:00Z', matriculatedStudentId: 'stu-chloe', version: 6 },
+          { id: 'app-sora', inquiryId: 'inq-sora', targetTermId: 'term-fall26', targetProgramId: 'prog-msds', applicationNumber: 'APP-2026-04225', applicantName: 'Sora Takahashi', roundType: 'ROLLING', feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true, submittedAt: '2026-10-28T06:30:00Z', matriculatedStudentId: null, version: 5 },
+          { id: 'app-zayd', inquiryId: 'inq-zayd', targetTermId: 'term-fall26', targetProgramId: 'prog-baecon', applicationNumber: 'APP-2026-04238', applicantName: 'Zayd Al-Mansoor', roundType: 'REGULAR_DECISION', feeStatus: 'PAID', stage: 'DECISION_STAGED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-11-08T18:10:00Z', matriculatedStudentId: null, version: 4 }
+        ],
+        EduApplicationChecklistItem: [
+          { id: 'chk-amara-ib', applicationId: 'app-amara', itemCode: 'FINAL_TRANSCRIPT_GPA', label: 'Final Official IB Diploma Transcript (GPA >= 3.00)', phase: 'POST_OFFER_CONDITION', isRequired: true, driveFileId: 'drv_ib_final_amara_07', status: 'UPLOADED_PENDING_VERIFY', verifiedAt: null },
+          { id: 'chk-amara-i20', applicationId: 'app-amara', itemCode: 'I20_FIN_AFFIDAVIT', label: 'I-20 Financial Affidavit & Bank Certification', phase: 'POST_OFFER_CONDITION', isRequired: true, driveFileId: null, status: 'MISSING', verifiedAt: null },
+          { id: 'chk-amara-ielts', applicationId: 'app-amara', itemCode: 'ENGLISH_PROFICIENCY', label: 'IELTS / TOEFL Proficiency Verification', phase: 'POST_OFFER_CONDITION', isRequired: true, driveFileId: 'drv_ielts_amara_08', status: 'VERIFIED', verifiedAt: '2026-11-26T10:30:00Z' },
+          { id: 'chk-sora-i20', applicationId: 'app-sora', itemCode: 'I20_ISSUED_SEVIS', label: 'SEVIS I-20 Issuance & Passport Bio Page', phase: 'POST_OFFER_CONDITION', isRequired: true, driveFileId: 'drv_i20_sora_09', status: 'VERIFIED', verifiedAt: '2026-12-02T09:00:00Z' },
+          { id: 'chk-sora-imm', applicationId: 'app-sora', itemCode: 'IMMUNIZATION_MMR', label: 'Campus Health Immunization Record (35d to Orientation)', phase: 'PRE_MATRICULATION_MELT', isRequired: true, driveFileId: null, status: 'MISSING', verifiedAt: null },
+          { id: 'chk-sora-ori', applicationId: 'app-sora', itemCode: 'ORIENTATION_RSVP', label: 'New Student Orientation & Housing Survey', phase: 'PRE_MATRICULATION_MELT', isRequired: true, driveFileId: null, status: 'MISSING', verifiedAt: null }
+        ],
+        FinInvoice: [
+          { id: 'inv-dep-001', invoiceNumber: 'INV-DEP-2026-001', type: 'ENROLLMENT_DEPOSIT', partnerName: 'Claire Gallagher (Liam Gallagher)', customerName: 'Claire Gallagher', subscriptionId: 'sub-001', totalAmount: 1500, openAmount: 0, currency: 'USD', status: 'PAID', eInvoiceClearanceStatus: 'CLEARED', dueDate: '2026-12-15' },
+          { id: 'inv-dep-002', invoiceNumber: 'INV-DEP-2026-002', type: 'ENROLLMENT_DEPOSIT', partnerName: 'Hannah Brooks (Chloe Brooks)', customerName: 'Hannah Brooks', subscriptionId: 'sub-002', totalAmount: 500, openAmount: 0, currency: 'USD', status: 'PAID', eInvoiceClearanceStatus: 'CLEARED', dueDate: '2026-12-01' },
+          { id: 'inv-dep-003', invoiceNumber: 'INV-DEP-2026-003', type: 'ENROLLMENT_DEPOSIT', partnerName: 'Kenji Takahashi (Sora Takahashi)', customerName: 'Kenji Takahashi', subscriptionId: 'sub-005', totalAmount: 750, openAmount: 0, currency: 'USD', status: 'PAID', eInvoiceClearanceStatus: 'CLEARED', dueDate: '2026-12-20' },
+          { id: 'inv-dep-004', invoiceNumber: 'INV-DEP-2026-004', type: 'RE_ENROLLMENT_DEPOSIT', partnerName: 'Claire Gallagher (Noah Gallagher)', customerName: 'Claire Gallagher', subscriptionId: 'sub-003', totalAmount: 1000, openAmount: 0, currency: 'USD', status: 'PAID', eInvoiceClearanceStatus: 'CLEARED', dueDate: '2026-03-01' },
+          { id: 'inv-dep-005', invoiceNumber: 'INV-DEP-2026-005', type: 'RE_ENROLLMENT_DEPOSIT', partnerName: 'Rajesh Patel (Priya Patel)', customerName: 'Rajesh Patel', subscriptionId: 'sub-004', totalAmount: 1000, openAmount: 1000, currency: 'USD', status: 'ISSUED', eInvoiceClearanceStatus: 'NOT_REQUIRED', dueDate: '2026-03-10' }
+        ],
+        FinPaymentIntent: [
+          { id: 'pi-dep-001', sourceDocumentId: 'inv-dep-001', amount: 1500, currency: 'USD', status: 'SETTLED', payeeAccount: 'ESCROW-K12-02', providerRef: 'pi_3Qy1Liam1500', idempotencyKey: 'pay-dep-2026-001' },
+          { id: 'pi-dep-002', sourceDocumentId: 'inv-dep-002', amount: 500, currency: 'USD', status: 'SETTLED', payeeAccount: 'ESCROW-UG-01', providerRef: 'pi_3Qy2Chloe500', idempotencyKey: 'pay-dep-2026-002' },
+          { id: 'pi-dep-003', sourceDocumentId: 'inv-dep-003', amount: 750, currency: 'USD', status: 'SETTLED', payeeAccount: 'ESCROW-GR-01', providerRef: 'pi_3Qy3Sora750', idempotencyKey: 'pay-dep-2026-003' },
+          { id: 'pi-dep-005', sourceDocumentId: 'inv-dep-005', amount: 1000, currency: 'USD', status: 'PENDING', payeeAccount: 'ESCROW-K12-02', providerRef: 'pi_3Qy4Priya1000', idempotencyKey: 'pay-dep-2026-005' }
+        ],
+        FinSubscription: [
+          { id: 'sub-001', subscriptionNumber: 'SUB-TUI-2026-001', planName: 'K-12 Upper School 10-Month Tuition Plan', billingInterval: 'MONTHLY', monthlyRate: 1950, arrAmount: 19500, status: 'ACTIVE', startDate: '2026-08-01T00:00:00Z', endDate: '2027-05-31T23:59:59Z' },
+          { id: 'sub-002', subscriptionNumber: 'SUB-TUI-2026-002', planName: 'Undergraduate Annual Full Tuition Plan', billingInterval: 'ANNUAL', monthlyRate: 2458.33, arrAmount: 29500, status: 'ACTIVE', startDate: '2026-09-01T00:00:00Z', endDate: '2027-05-31T23:59:59Z' },
+          { id: 'sub-003', subscriptionNumber: 'SUB-TUI-2026-003', planName: 'K-12 Returning Student 10-Month Re-Enrollment', billingInterval: 'MONTHLY', monthlyRate: 1850, arrAmount: 18500, status: 'ACTIVE', startDate: '2026-08-01T00:00:00Z', endDate: '2027-05-31T23:59:59Z' },
+          { id: 'sub-004', subscriptionNumber: 'SUB-TUI-2026-004', planName: 'K-12 Returning Student Semi-Annual Plan', billingInterval: 'ANNUAL', monthlyRate: 1916.67, arrAmount: 23000, status: 'SCHEDULED', startDate: '2026-08-01T00:00:00Z', endDate: '2027-05-31T23:59:59Z' },
+          { id: 'sub-005', subscriptionNumber: 'SUB-TUI-2026-005', planName: 'Graduate MS-DS 10-Month Installment Plan', billingInterval: 'MONTHLY', monthlyRate: 3800, arrAmount: 38000, status: 'ACTIVE', startDate: '2026-09-01T00:00:00Z', endDate: '2027-06-30T23:59:59Z' }
+        ],
+        EduAdmissionDecision: [
+          { id: 'dec-liam', applicationId: 'app-liam', aidBudgetId: 'bud-k12-2026', approvedByEmployeeId: 'emp-elena', decisionOutcome: 'ADMIT_UNCONDITIONAL', conditionsSummary: 'None — unconditional K-12 Upper School seat offer.', conditionsCleared: true, waitlistRank: null, grossTuitionAmount: 24000, meritScholarshipAmount: 3000, needGrantAmount: 0, netTuitionAmount: 21000, currency: 'USD', embargoStatus: 'RELEASED_TO_APPLICANT', portalReleaseAt: '2026-11-25T21:00:00Z', replyDeadlineAt: '2026-12-15T23:59:00Z', version: 2, status: 'RELEASED' },
+          { id: 'dec-chloe', applicationId: 'app-chloe', aidBudgetId: 'bud-merit-2026', approvedByEmployeeId: 'emp-elena', decisionOutcome: 'ADMIT_UNCONDITIONAL', conditionsSummary: 'None — Early Decision Alumni Scholar admit.', conditionsCleared: true, waitlistRank: null, grossTuitionAmount: 44000, meritScholarshipAmount: 10000, needGrantAmount: 4500, netTuitionAmount: 29500, currency: 'USD', embargoStatus: 'RELEASED_TO_APPLICANT', portalReleaseAt: '2026-11-12T22:00:00Z', replyDeadlineAt: '2026-12-01T23:59:00Z', version: 2, status: 'RELEASED' },
+          { id: 'dec-amara', applicationId: 'app-amara', aidBudgetId: 'bud-merit-2026', approvedByEmployeeId: 'emp-elena', decisionOutcome: 'ADMIT_CONDITIONAL', conditionsSummary: 'Maintain final IB transcript GPA >= 3.00 and submit I-20 financial affidavit.', conditionsCleared: false, waitlistRank: null, grossTuitionAmount: 42500, meritScholarshipAmount: 15000, needGrantAmount: 5000, netTuitionAmount: 22500, currency: 'USD', embargoStatus: 'RELEASED_TO_APPLICANT', portalReleaseAt: '2026-11-20T22:00:00Z', replyDeadlineAt: '2027-01-15T23:59:00Z', version: 2, status: 'RELEASED' },
+          { id: 'dec-sora', applicationId: 'app-sora', aidBudgetId: 'bud-grad-2026', approvedByEmployeeId: 'emp-elena', decisionOutcome: 'ADMIT_CONDITIONAL', conditionsSummary: 'SEVIS I-20 cleared; complete pre-matriculation immunization & orientation RSVP.', conditionsCleared: true, waitlistRank: null, grossTuitionAmount: 48500, meritScholarshipAmount: 10500, needGrantAmount: 0, netTuitionAmount: 38000, currency: 'USD', embargoStatus: 'RELEASED_TO_APPLICANT', portalReleaseAt: '2026-11-24T22:00:00Z', replyDeadlineAt: '2026-12-20T23:59:00Z', version: 2, status: 'RELEASED' },
+          { id: 'dec-zayd', applicationId: 'app-zayd', aidBudgetId: 'bud-need-2026', approvedByEmployeeId: null, decisionOutcome: 'WAITLIST', conditionsSummary: 'Ranked #1 on BA-ECON waitlist; eligible for 72-hour May offer wave.', conditionsCleared: false, waitlistRank: 1, grossTuitionAmount: 41000, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 41000, currency: 'USD', embargoStatus: 'STAGED_EMBARGOED', portalReleaseAt: '2027-03-25T21:00:00Z', replyDeadlineAt: '2027-05-01T23:59:00Z', version: 1, status: 'STAGED' },
+          { id: 'dec-aarav', applicationId: 'app-aarav', aidBudgetId: 'bud-merit-2026', approvedByEmployeeId: 'emp-elena', decisionOutcome: 'DEFER', conditionsSummary: 'Deferred to Regular Decision pending Fall senior mid-year BioMed grades.', conditionsCleared: false, waitlistRank: null, grossTuitionAmount: 44000, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 44000, currency: 'USD', embargoStatus: 'APPROVED_SCHEDULED', portalReleaseAt: '2026-12-18T22:00:00Z', replyDeadlineAt: '2027-02-01T23:59:00Z', version: 1, status: 'SCHEDULED' },
+          { id: 'dec-maya', applicationId: 'app-maya', aidBudgetId: 'bud-merit-2026', approvedByEmployeeId: null, decisionOutcome: 'DENY', conditionsSummary: 'Draft committee placeholder pending final Dean tie-breaker review.', conditionsCleared: false, waitlistRank: null, grossTuitionAmount: 42500, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 42500, currency: 'USD', embargoStatus: 'STAGED_EMBARGOED', portalReleaseAt: '2027-03-25T21:00:00Z', replyDeadlineAt: '2027-05-01T23:59:00Z', version: 1, status: 'STAGED' }
+        ],
+        EduEnrollmentContract: [
+          { id: 'ctr-liam-001', applicationId: 'app-liam', returningStudentId: null, billingContactId: 'con-claire', depositInvoiceId: 'inv-dep-001', tuitionSubscriptionId: 'sub-001', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 21000, requiredDepositAmount: 1500, currency: 'USD', signedGuardianOrStudentName: 'Claire Gallagher', signedAt: '2026-11-28T14:00:00Z', depositStatus: 'PAID', status: 'ACTIVE_EXECUTED', version: 2 },
+          { id: 'ctr-chloe-002', applicationId: 'app-chloe', returningStudentId: null, billingContactId: 'con-hannah', depositInvoiceId: 'inv-dep-002', tuitionSubscriptionId: 'sub-002', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'ANNUAL_FULL', netContractAmount: 29500, requiredDepositAmount: 500, currency: 'USD', signedGuardianOrStudentName: 'Hannah Brooks', signedAt: '2026-11-15T11:25:00Z', depositStatus: 'PAID', status: 'ACTIVE_EXECUTED', version: 2 },
+          { id: 'ctr-sora-003', applicationId: 'app-sora', returningStudentId: null, billingContactId: 'con-kenji', depositInvoiceId: 'inv-dep-003', tuitionSubscriptionId: 'sub-005', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 38000, requiredDepositAmount: 750, currency: 'USD', signedGuardianOrStudentName: 'Sora Takahashi', signedAt: '2026-11-30T08:40:00Z', depositStatus: 'PAID', status: 'ACTIVE_EXECUTED', version: 2 },
+          { id: 'ctr-amara-004', applicationId: 'app-amara', returningStudentId: null, billingContactId: 'con-chinedu', depositInvoiceId: null, tuitionSubscriptionId: null, contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'SEMI_ANNUAL', netContractAmount: 22500, requiredDepositAmount: 500, currency: 'USD', signedGuardianOrStudentName: null, signedAt: null, depositStatus: 'UNPAID', status: 'ISSUED', version: 1 },
+          { id: 'ctr-noah-005', applicationId: null, returningStudentId: 'stu-noah', billingContactId: 'con-claire', depositInvoiceId: 'inv-dep-004', tuitionSubscriptionId: 'sub-003', contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 19500, requiredDepositAmount: 1000, currency: 'USD', signedGuardianOrStudentName: 'Claire Gallagher', signedAt: '2026-02-12T09:55:00Z', depositStatus: 'PAID', status: 'ACTIVE_EXECUTED', version: 2 },
+          { id: 'ctr-priya-006', applicationId: null, returningStudentId: 'stu-priya', billingContactId: 'con-rajesh', depositInvoiceId: 'inv-dep-005', tuitionSubscriptionId: 'sub-004', contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'SEMI_ANNUAL', netContractAmount: 24000, requiredDepositAmount: 1000, currency: 'USD', signedGuardianOrStudentName: 'Rajesh Patel', signedAt: '2026-02-18T16:10:00Z', depositStatus: 'UNPAID', status: 'SIGNED_AWAITING_DEPOSIT', version: 1 },
+          { id: 'ctr-lucas-007', applicationId: null, returningStudentId: 'stu-lucas', billingContactId: 'con-sofia', depositInvoiceId: null, tuitionSubscriptionId: null, contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'ANNUAL_FULL', netContractAmount: 21500, requiredDepositAmount: 1000, currency: 'USD', signedGuardianOrStudentName: null, signedAt: null, depositStatus: 'WAIVED', status: 'DECLINED_EXPIRED', version: 1 }
+        ]
+      };
+
+      var state = {
+        decisions: [],
+        contracts: [],
+        applications: [],
+        inquiries: [],
+        programs: [],
+        terms: [],
+        budgets: [],
+        invoices: [],
+        paymentIntents: [],
+        subscriptions: [],
+        students: [],
+        guardianLinks: [],
+        contacts: [],
+        employees: [],
+        checklists: [],
+        maps: {},
+        selectedKey: '',
+        viewPerspective: 'staff',
+        pkgTab: 'decision',
+        pendingConfirmFn: null,
+        hasLiveSdk: false
+      };
+
+      function cleanList(arr) {
+        return Array.isArray(arr) ? arr.filter(function (x) { return x && x.isDeleted !== true; }) : [];
+      }
+
+      function mapById(list) {
+        var m = {};
+        (list || []).forEach(function (item) {
+          if (item && item.id) m[item.id] = item;
+        });
+        return m;
+      }
+
+      function rebuildMaps() {
+        state.maps = {
+          decById: mapById(state.decisions),
+          ctrById: mapById(state.contracts),
+          appById: mapById(state.applications),
+          inqById: mapById(state.inquiries),
+          progById: mapById(state.programs),
+          termById: mapById(state.terms),
+          budgetById: mapById(state.budgets),
+          invById: mapById(state.invoices),
+          subById: mapById(state.subscriptions),
+          stuById: mapById(state.students),
+          conById: mapById(state.contacts),
+          empById: mapById(state.employees)
+        };
+      }
+
+      function hydratePreviewSeed() {
+        Object.keys(PREVIEW_SEED).forEach(function (key) {
+          var targetMap = {
+            EduAcademicProgram: 'programs',
+            EduAcademicTerm: 'terms',
+            HrEmployee: 'employees',
+            CrmContact: 'contacts',
+            FinBudget: 'budgets',
+            EduStudentProfile: 'students',
+            EduGuardianLink: 'guardianLinks',
+            EduAdmissionsInquiry: 'inquiries',
+            EduApplication: 'applications',
+            EduApplicationChecklistItem: 'checklists',
+            FinInvoice: 'invoices',
+            FinPaymentIntent: 'paymentIntents',
+            FinSubscription: 'subscriptions',
+            EduAdmissionDecision: 'decisions',
+            EduEnrollmentContract: 'contracts'
+          };
+          var prop = targetMap[key];
+          if (prop) state[prop] = JSON.parse(JSON.stringify(PREVIEW_SEED[key]));
+        });
+      }
+
+      async function fetchAllData() {
+        state.hasLiveSdk = Boolean(window.rapiderApi && typeof window.rapiderApi.findSWR === 'function');
+        if (state.hasLiveSdk) {
+          try {
+            var res = await Promise.all([
+              window.rapiderApi.findSWR('EduAdmissionDecision', {}),
+              window.rapiderApi.findSWR('EduEnrollmentContract', {}),
+              window.rapiderApi.findSWR('EduApplication', {}),
+              window.rapiderApi.findSWR('EduAdmissionsInquiry', {}),
+              window.rapiderApi.findSWR('EduAcademicProgram', {}),
+              window.rapiderApi.findSWR('EduAcademicTerm', {}),
+              window.rapiderApi.findSWR('FinBudget', {}),
+              window.rapiderApi.findSWR('FinInvoice', {}),
+              window.rapiderApi.findSWR('FinPaymentIntent', {}),
+              window.rapiderApi.findSWR('FinSubscription', {}),
+              window.rapiderApi.findSWR('EduStudentProfile', {}),
+              window.rapiderApi.findSWR('EduGuardianLink', {}),
+              window.rapiderApi.findSWR('CrmContact', {}),
+              window.rapiderApi.findSWR('HrEmployee', {}),
+              window.rapiderApi.findSWR('EduApplicationChecklistItem', {})
+            ]);
+            state.decisions = cleanList(res[0]);
+            state.contracts = cleanList(res[1]);
+            state.applications = cleanList(res[2]);
+            state.inquiries = cleanList(res[3]);
+            state.programs = cleanList(res[4]);
+            state.terms = cleanList(res[5]);
+            state.budgets = cleanList(res[6]);
+            state.invoices = cleanList(res[7]);
+            state.paymentIntents = cleanList(res[8]);
+            state.subscriptions = cleanList(res[9]);
+            state.students = cleanList(res[10]);
+            state.guardianLinks = cleanList(res[11]);
+            state.contacts = cleanList(res[12]);
+            state.employees = cleanList(res[13]);
+            state.checklists = cleanList(res[14]);
+          } catch (_) {
+            hydratePreviewSeed();
+          }
+        } else {
+          hydratePreviewSeed();
+        }
+        rebuildMaps();
+
+        var requestedId = resolveRequestedEntityId();
+        if (requestedId) {
+          if (state.maps.ctrById[requestedId]) {
+            state.selectedKey = 'ctr:' + requestedId;
+          } else if (state.maps.decById[requestedId]) {
+            var dec = state.maps.decById[requestedId];
+            var linkedCtr = state.contracts.find(function (c) { return c.applicationId && c.applicationId === dec.applicationId; });
+            state.selectedKey = linkedCtr ? 'ctr:' + linkedCtr.id : 'dec:' + dec.id;
+          } else if (state.maps.appById[requestedId]) {
+            var appCtr = state.contracts.find(function (c) { return c.applicationId === requestedId; });
+            var appDec = state.decisions.find(function (d) { return d.applicationId === requestedId; });
+            if (appCtr) state.selectedKey = 'ctr:' + appCtr.id;
+            else if (appDec) state.selectedKey = 'dec:' + appDec.id;
+            else state.selectedKey = 'missing';
+          } else {
+            state.selectedKey = 'missing';
+          }
+        }
+
+        if (!state.selectedKey) {
+          if (state.contracts.length > 0) {
+            state.selectedKey = 'ctr:' + state.contracts[0].id;
+          } else if (state.decisions.length > 0) {
+            state.selectedKey = 'dec:' + state.decisions[0].id;
+          } else {
+            state.selectedKey = 'missing';
+          }
+        }
+      }
+
+      function buildSwitcherEntries() {
+        var entries = [];
+        var seenApps = {};
+
+        state.contracts.forEach(function (c) {
+          var app = c.applicationId ? state.maps.appById[c.applicationId] : null;
+          var stu = c.returningStudentId ? state.maps.stuById[c.returningStudentId] : null;
+          var label = '';
+          var group = c.contractType === 'ANNUAL_RE_ENROLLMENT' ? 'K-12 Re-Enrollment Wave' : 'Enrollment Contracts & Offers';
+          if (app) {
+            seenApps[app.id] = true;
+            label = app.applicantName + ' · ' + app.applicationNumber + ' (' + c.status + ')';
+          } else if (stu) {
+            label = stu.firstName + ' ' + stu.lastName + ' · ' + stu.studentNumber + ' (' + c.status + ')';
+          } else {
+            label = (c.signedGuardianOrStudentName || 'Enrollment Contract') + ' (' + c.status + ')';
+          }
+          entries.push({ key: 'ctr:' + c.id, group: group, label: label });
+        });
+
+        state.decisions.forEach(function (d) {
+          if (d.applicationId && seenApps[d.applicationId]) return;
+          var app = d.applicationId ? state.maps.appById[d.applicationId] : null;
+          var label = app
+            ? app.applicantName + ' · ' + app.applicationNumber + ' (' + d.decisionOutcome + ' · ' + d.embargoStatus + ')'
+            : 'Admission Decision (' + d.decisionOutcome + ')';
+          entries.push({ key: 'dec:' + d.id, group: 'Decisions Without Contract', label: label });
+        });
+
+        return entries;
+      }
+
+      function resolveActiveContext() {
+        if (!state.selectedKey || state.selectedKey === 'missing') return null;
+        var parts = state.selectedKey.split(':');
+        var kind = parts[0];
+        var id = parts.slice(1).join(':');
+        var contract = null;
+        var decision = null;
+        var app = null;
+        var returningStudent = null;
+
+        if (kind === 'ctr') {
+          contract = state.maps.ctrById[id] || null;
+          if (!contract) return null;
+          if (contract.applicationId) {
+            app = state.maps.appById[contract.applicationId] || null;
+            decision = state.decisions.find(function (d) { return d.applicationId === contract.applicationId; }) || null;
+          }
+          if (contract.returningStudentId) {
+            returningStudent = state.maps.stuById[contract.returningStudentId] || null;
+          }
+        } else if (kind === 'dec') {
+          decision = state.maps.decById[id] || null;
+          if (!decision) return null;
+          if (decision.applicationId) {
+            app = state.maps.appById[decision.applicationId] || null;
+            contract = state.contracts.find(function (c) { return c.applicationId === decision.applicationId; }) || null;
+          }
+        }
+
+        var inq = app && app.inquiryId ? state.maps.inqById[app.inquiryId] : null;
+        var prog = app && app.targetProgramId ? state.maps.progById[app.targetProgramId] : null;
+        var term = app && app.targetTermId ? state.maps.termById[app.targetTermId] : null;
+        var budget = decision && decision.aidBudgetId ? state.maps.budgetById[decision.aidBudgetId] : null;
+        var approver = decision && decision.approvedByEmployeeId ? state.maps.empById[decision.approvedByEmployeeId] : null;
+        var billingContact = contract && contract.billingContactId ? state.maps.conById[contract.billingContactId] : (inq && inq.guardianContactId ? state.maps.conById[inq.guardianContactId] : null);
+        var invoice = contract && contract.depositInvoiceId ? state.maps.invById[contract.depositInvoiceId] : null;
+        var paymentIntent = invoice ? (state.paymentIntents.find(function (p) { return p.sourceDocumentId === invoice.id; }) || null) : null;
+        var subscription = contract && contract.tuitionSubscriptionId ? state.maps.subById[contract.tuitionSubscriptionId] : null;
+        var matriculatedProfile = app && app.matriculatedStudentId ? state.maps.stuById[app.matriculatedStudentId] : null;
+        var activeStudentProfile = returningStudent || matriculatedProfile || null;
+        var guardianLink = activeStudentProfile ? (state.guardianLinks.find(function (g) { return g.studentId === activeStudentProfile.id; }) || null) : null;
+        var checklists = app ? state.checklists.filter(function (ch) { return ch.applicationId === app.id && ch.phase !== 'PRE_DECISION'; }) : [];
+
+        var personName = app
+          ? app.applicantName
+          : (returningStudent ? (returningStudent.firstName + ' ' + returningStudent.lastName) : (contract && contract.signedGuardianOrStudentName ? contract.signedGuardianOrStudentName : 'Applicant'));
+        var refCode = app ? app.applicationNumber : (returningStudent ? returningStudent.studentNumber : 'RE-ENROLL-2026');
+        var isReEnrollment = Boolean(contract && contract.contractType === 'ANNUAL_RE_ENROLLMENT');
+
+        var conditionsCleared = decision ? Boolean(decision.conditionsCleared) : true;
+        var depositCleared = contract ? (contract.depositStatus === 'PAID' || contract.depositStatus === 'WAIVED') : false;
+        var contractExecuted = contract ? contract.status === 'ACTIVE_EXECUTED' : false;
+        var alreadyMatriculated = Boolean(app && app.matriculatedStudentId);
+        var canPromoteToSis = Boolean(!isReEnrollment && contract && contractExecuted && depositCleared && conditionsCleared && !alreadyMatriculated);
+
+        return {
+          contract: contract,
+          decision: decision,
+          app: app,
+          inq: inq,
+          prog: prog,
+          term: term,
+          budget: budget,
+          approver: approver,
+          billingContact: billingContact,
+          invoice: invoice,
+          paymentIntent: paymentIntent,
+          subscription: subscription,
+          returningStudent: returningStudent,
+          matriculatedProfile: matriculatedProfile,
+          activeStudentProfile: activeStudentProfile,
+          guardianLink: guardianLink,
+          checklists: checklists,
+          personName: personName,
+          refCode: refCode,
+          isReEnrollment: isReEnrollment,
+          conditionsCleared: conditionsCleared,
+          depositCleared: depositCleared,
+          contractExecuted: contractExecuted,
+          alreadyMatriculated: alreadyMatriculated,
+          canPromoteToSis: canPromoteToSis
+        };
+      }
+
+      function computeAuditDigest(ctx) {
+        var raw = [
+          ctx.refCode,
+          ctx.contract ? ctx.contract.status : 'NO_CTR',
+          ctx.contract ? ctx.contract.signedAt || 'UNSIGNED' : 'NONE',
+          ctx.contract ? ctx.contract.netContractAmount : 0,
+          ctx.decision ? ctx.decision.decisionOutcome : 'RE_ENROLL'
+        ].join('|');
+        var hash = 2166136261;
+        for (var i = 0; i < raw.length; i++) {
+          hash ^= raw.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return 'NBR-SEAL-' + (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+      }
+
+      function planLabel(plan) {
+        if (plan === 'TEN_MONTH_INSTALLMENT') return '10-Month Installment Plan';
+        if (plan === 'SEMI_ANNUAL') return 'Semi-Annual (2-Payment) Plan';
+        if (plan === 'ANNUAL_FULL') return 'Annual Full Payment';
+        return plan || 'Standard Payment Plan';
+      }
+
+      function outcomeLabel(outcome) {
+        if (outcome === 'ADMIT_UNCONDITIONAL') return 'Unconditional Admission Offer';
+        if (outcome === 'ADMIT_CONDITIONAL') return 'Conditional Admission Offer';
+        if (outcome === 'WAITLIST') return 'Waitlist Placement';
+        if (outcome === 'DEFER') return 'Deferred to Regular Decision';
+        if (outcome === 'DENY') return 'Admission Not Offered';
+        return outcome || 'Admission Update';
+      }
+
+      function embargoTagHtml(status) {
+        if (status === 'RELEASED_TO_APPLICANT') return '<span class="tag tag-ok"><i class="fas fa-unlock"></i> RELEASED_TO_APPLICANT</span>';
+        if (status === 'APPROVED_SCHEDULED') return '<span class="tag tag-info"><i class="fas fa-clock"></i> APPROVED_SCHEDULED</span>';
+        return '<span class="tag tag-warn"><i class="fas fa-lock"></i> STAGED_EMBARGOED</span>';
+      }
+
+      function contractStatusTagHtml(status) {
+        if (status === 'ACTIVE_EXECUTED') return '<span class="tag tag-ok"><i class="fas fa-lock"></i> ACTIVE_EXECUTED</span>';
+        if (status === 'SIGNED_AWAITING_DEPOSIT') return '<span class="tag tag-warn"><i class="fas fa-clock"></i> SIGNED_AWAITING_DEPOSIT</span>';
+        if (status === 'ISSUED') return '<span class="tag tag-info"><i class="fas fa-paper-plane"></i> ISSUED</span>';
+        if (status === 'DECLINED_EXPIRED') return '<span class="tag tag-danger"><i class="fas fa-ban"></i> DECLINED_EXPIRED</span>';
+        return '<span class="tag tag-neutral">' + esc(status) + '</span>';
+      }
+
+      function renderSwitcher(ctx) {
+        var sel = document.getElementById('recordSwitcherSelect');
+        if (!sel) return;
+        var entries = buildSwitcherEntries();
+        var groups = {};
+        entries.forEach(function (e) {
+          if (!groups[e.group]) groups[e.group] = [];
+          groups[e.group].push(e);
+        });
+        var html = '';
+        Object.keys(groups).forEach(function (grp) {
+          html += '<optgroup label="' + esc(grp) + '">';
+          groups[grp].forEach(function (e) {
+            html += '<option value="' + esc(e.key) + '"' + (e.key === state.selectedKey ? ' selected' : '') + '>' + esc(e.label) + '</option>';
+          });
+          html += '</optgroup>';
+        });
+        sel.innerHTML = html;
+
+        var backInfo = detectBackTarget(ctx);
+        var backLabel = backInfo.route === 'decisions-aid' ? 'Back to Decisions & Aid' : 'Back to Contracts';
+        document.getElementById('backToListLabel').textContent = backLabel;
+        var pill = document.getElementById('savedFilterPill');
+        if (backInfo.hasFilters) {
+          pill.style.display = 'inline-flex';
+          document.getElementById('savedFilterPillText').textContent = backInfo.route === 'decisions-aid' ? 'Decisions filters active' : 'Contract filters active';
+        } else {
+          pill.style.display = 'none';
+        }
+
+        document.getElementById('navContractsLink').classList.toggle('active', backInfo.route === 'contracts-deposits');
+        document.getElementById('navDecisionsLink').classList.toggle('active', backInfo.route === 'decisions-aid');
+      }
+
+      function renderHero(ctx) {
+        document.getElementById('heroAvatar').textContent = initials(ctx.personName);
+        document.getElementById('heroEyebrowText').textContent = ctx.isReEnrollment
+          ? 'NORTHBRIDGE K-12 · ANNUAL RE-ENROLLMENT CONTRACT AUDIT · FERPA_STUDENT_ISOLATED'
+          : 'NORTHBRIDGE EDUCATION · DECISION LETTER & CONTRACT AUDIT · FERPA_STUDENT_ISOLATED';
+        document.getElementById('heroRecordTitle').textContent = ctx.personName + ' · ' + ctx.refCode;
+
+        var metaParts = [];
+        if (ctx.prog) metaParts.push(esc(ctx.prog.code + ' — ' + ctx.prog.title));
+        else if (ctx.returningStudent) metaParts.push(esc('Returning K-12 Student (' + ctx.returningStudent.gradeLevelOrYear + ')'));
+
+        if (ctx.term) metaParts.push(esc(ctx.term.code));
+        else if (ctx.isReEnrollment) metaParts.push('AY-2026-27');
+
+        if (ctx.app) metaParts.push(esc(ctx.app.roundType));
+        if (ctx.billingContact) metaParts.push('Guardian/Signer: ' + esc(ctx.billingContact.fullName));
+
+        var metaHtml = metaParts.join('<span class="hero-meta-dot">•</span>');
+        if (ctx.app) {
+          metaHtml += '<span class="hero-meta-dot">•</span>' +
+            '<a class="hero-dossier-link" href="#/application-reader-detail/' + encodeURIComponent(ctx.app.id) + '">' +
+              '<span>Open Split-Screen Dossier</span><i class="fas fa-arrow-right"></i>' +
+            '</a>';
+        }
+        document.getElementById('heroMetaLine').innerHTML = metaHtml;
+
+        var flagsHtml = '';
+        if (ctx.inq && Array.isArray(ctx.inq.priorityFlags)) {
+          ctx.inq.priorityFlags.forEach(function (f) {
+            flagsHtml += '<span class="hero-pill"><i class="fas fa-star"></i> ' + esc(f) + '</span>';
+          });
+        }
+        if (ctx.app && ctx.app.requiresStudentVisa) {
+          flagsHtml += '<span class="hero-pill warn"><i class="fas fa-passport"></i> F-1 Visa / I-20 Track</span>';
+        }
+        if (ctx.decision) {
+          var embCls = ctx.decision.embargoStatus === 'RELEASED_TO_APPLICANT' ? 'ok' : (ctx.decision.embargoStatus === 'APPROVED_SCHEDULED' ? '' : 'warn');
+          flagsHtml += '<span class="hero-pill ' + embCls + '"><i class="fas fa-shield-halved"></i> ' + esc(ctx.decision.embargoStatus) + '</span>';
+        }
+        if (ctx.contract) {
+          var ctrCls = ctx.contract.status === 'ACTIVE_EXECUTED' ? 'ok' : (ctx.contract.status === 'DECLINED_EXPIRED' ? 'danger' : 'warn');
+          flagsHtml += '<span class="hero-pill ' + ctrCls + '"><i class="fas fa-file-signature"></i> ' + esc(ctx.contract.status) + '</span>';
+        }
+        if (ctx.activeStudentProfile && ctx.activeStudentProfile.ferpaDirectoryOptOut) {
+          flagsHtml += '<span class="hero-pill warn"><i class="fas fa-user-secret"></i> FERPA Directory Opt-Out</span>';
+        }
+        document.getElementById('heroFlagsRow').innerHTML = flagsHtml;
+
+        var netVal = ctx.contract ? Number(ctx.contract.netContractAmount || 0) : (ctx.decision ? Number(ctx.decision.netTuitionAmount || 0) : 0);
+        var grossVal = ctx.decision ? Number(ctx.decision.grossTuitionAmount || 0) : netVal;
+        var aidVal = ctx.decision ? (Number(ctx.decision.meritScholarshipAmount || 0) + Number(ctx.decision.needGrantAmount || 0)) : 0;
+        var discPct = grossVal > 0 ? ((aidVal / grossVal) * 100).toFixed(1) : '0.0';
+
+        var t1Val = ctx.decision ? ctx.decision.decisionOutcome : (ctx.contract ? ctx.contract.contractType : 'N/A');
+        var t1Sub = ctx.decision && ctx.decision.waitlistRank ? ('Waitlist Rank #' + ctx.decision.waitlistRank) : (ctx.contract ? planLabel(ctx.contract.paymentPlanChoice) : 'Decision only');
+        var t2Val = fmtMoney(netVal);
+        var t2Sub = ctx.decision ? (discPct + '% aid discount (' + fmtMoney(aidVal) + ' aid)') : 'Annual tuition renewal';
+        var t3Val = ctx.contract ? ctx.contract.depositStatus : 'NO CONTRACT';
+        var t3Sub = ctx.contract
+          ? (fmtMoney(ctx.contract.requiredDepositAmount) + (ctx.invoice ? ' · ' + ctx.invoice.invoiceNumber : ''))
+          : 'Awaiting contract issuance';
+        var t4Val = ctx.alreadyMatriculated && ctx.matriculatedProfile
+          ? ctx.matriculatedProfile.studentNumber
+          : (ctx.isReEnrollment && ctx.returningStudent ? ctx.returningStudent.studentNumber : (ctx.canPromoteToSis ? 'READY' : 'PENDING'));
+        var t4Sub = ctx.alreadyMatriculated
+          ? 'Matriculated in #161 SIS'
+          : (ctx.isReEnrollment ? 'Returning #161 Household' : (ctx.canPromoteToSis ? 'Eligible for #161 push' : 'Gates incomplete'));
+
+        document.getElementById('heroTelemetryGrid').innerHTML =
+          '<div class="telemetry-box"><span class="telemetry-label">Outcome / Track</span><span class="telemetry-val" style="font-size:14.5px;">' + esc(t1Val) + '</span><span class="telemetry-sub">' + esc(t1Sub) + '</span></div>' +
+          '<div class="telemetry-box"><span class="telemetry-label">Net Tuition / Contract</span><span class="telemetry-val tabular">' + esc(t2Val) + '</span><span class="telemetry-sub tabular">' + esc(t2Sub) + '</span></div>' +
+          '<div class="telemetry-box"><span class="telemetry-label">FIN Deposit</span><span class="telemetry-val">' + esc(t3Val) + '</span><span class="telemetry-sub tabular">' + esc(t3Sub) + '</span></div>' +
+          '<div class="telemetry-box"><span class="telemetry-label">#161 SIS Status</span><span class="telemetry-val tabular">' + esc(t4Val) + '</span><span class="telemetry-sub">' + esc(t4Sub) + '</span></div>';
+      }
+
+      function renderEmbargoBanner(ctx) {
+        var el = document.getElementById('embargoBannerContainer');
+        if (!ctx.decision) {
+          el.innerHTML = '<div class="embargo-banner released">' +
+            '<div class="embargo-banner-left">' +
+              '<i class="fas fa-sync-alt" style="margin-top:2px;"></i>' +
+              '<div><strong>K-12 Annual Re-Enrollment Track (ADM-016 · Journey 5)</strong>' +
+              '<span>Issued directly to returning #161 SIS household (' + esc(ctx.refCode) + ') — not subject to new-admit Decision Day embargo.</span></div>' +
+            '</div>' +
+            '<span class="tag tag-ok">HOUSEHOLD ACTIVE</span>' +
+          '</div>';
+          return;
+        }
+        var d = ctx.decision;
+        if (d.embargoStatus === 'RELEASED_TO_APPLICANT') {
+          el.innerHTML = '<div class="embargo-banner released">' +
+            '<div class="embargo-banner-left">' +
+              '<i class="fas fa-check-circle" style="margin-top:2px;"></i>' +
+              '<div><strong>Decision &amp; Aid Letter Released to Applicant Portal</strong>' +
+              '<span>Released ' + esc(fmtDateTime(d.portalReleaseAt)) + ' · Reply deadline ' + esc(fmtDate(d.replyDeadlineAt)) + ' · Approved by ' + esc(ctx.approver ? ctx.approver.preferredName : 'Dean of Admissions') + '</span></div>' +
+            '</div>' +
+            embargoTagHtml(d.embargoStatus) +
+          '</div>';
+        } else if (d.embargoStatus === 'APPROVED_SCHEDULED') {
+          el.innerHTML = '<div class="embargo-banner scheduled">' +
+            '<div class="embargo-banner-left">' +
+              '<i class="fas fa-clock" style="margin-top:2px;"></i>' +
+              '<div><strong>Embargo Armed — Simultaneous Portal Drop Scheduled</strong>' +
+              '<span>Hidden from applicant portal until ' + esc(fmtDateTime(d.portalReleaseAt)) + '. Dual-control sign-off completed by ' + esc(ctx.approver ? ctx.approver.preferredName : 'Dr. Elena Vance') + '.</span></div>' +
+            '</div>' +
+            embargoTagHtml(d.embargoStatus) +
+          '</div>';
+        } else {
+          el.innerHTML = '<div class="embargo-banner staged">' +
+            '<div class="embargo-banner-left">' +
+              '<i class="fas fa-lock" style="margin-top:2px;"></i>' +
+              '<div><strong>Strict Embargo Active (STAGED_EMBARGOED)</strong>' +
+              '<span>Zero decision or scholarship fields are exposed to the applicant portal until Dean dual-control Home WorkItem sign-off and ' + esc(fmtDateTime(d.portalReleaseAt)) + '.</span></div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-xs" id="btnSubmitReleaseWorkItem" style="color: #ffffff !important;">' +
+              '<i class="fas fa-paper-plane"></i><span>Submit Dean Release WorkItem</span>' +
+            '</button>' +
+          '</div>';
+        }
+      }
+
+      function renderPaperLetter(ctx) {
+        var el = document.getElementById('paperLetterContainer');
+
+        // Enforce ADM-014 Embargo Gate when previewing in Applicant Portal View
+        if (state.viewPerspective === 'applicant' && ctx.decision && ctx.decision.embargoStatus !== 'RELEASED_TO_APPLICANT') {
+          el.innerHTML = '<div class="embargo-lock-sheet">' +
+            '<div class="embargo-lock-icon"><i class="fas fa-lock"></i></div>' +
+            '<h2 style="margin:0 0 8px;font-size:20px;letter-spacing:-0.3px;">Decision Status Embargoed Until Official Release</h2>' +
+            '<p style="margin:0 auto 14px;max-width:480px;color:var(--muted);font-size:13.5px;line-height:1.55;">' +
+              'Per <strong>ADM-014</strong>, applicant-facing API serializers return zero outcome or financial-aid fields while <code>embargoStatus</code> is <strong>' + esc(ctx.decision.embargoStatus) + '</strong>. ' +
+              'Scheduled portal release: <strong>' + esc(fmtDateTime(ctx.decision.portalReleaseAt)) + '</strong>.' +
+            '</p>' +
+            '<button type="button" class="btn btn-sm btn-primary" data-switch-staff style="color: #ffffff !important;">Return to Staff Audit View</button>' +
+          '</div>';
+          return;
+        }
+
+        if (ctx.isReEnrollment && !ctx.decision) {
+          var stu = ctx.returningStudent;
+          var gl = ctx.guardianLink;
+          el.innerHTML = '<article class="paper-sheet">' +
+            '<div class="paper-top-rule"></div>' +
+            '<header class="letterhead">' +
+              '<div class="crest-row">' +
+                '<div class="crest-badge"><i class="fas fa-university"></i></div>' +
+                '<div>' +
+                  '<div class="inst-name">Northbridge Academy &amp; University</div>' +
+                  '<div class="inst-sub">Office of K-12 Enrollment &amp; Student Billing · Boston, MA</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="letter-ref-block">' +
+                '<strong>' + esc(ctx.refCode) + ' · AY-2026-27</strong>' +
+                '<span>Annual Re-Enrollment Wave</span>' +
+              '</div>' +
+            '</header>' +
+            '<div class="addressee-grid">' +
+              '<div class="addressee-cell"><span>Returning #161 Student</span><strong>' + esc(ctx.personName) + ' (' + esc(stu ? stu.gradeLevelOrYear : 'K-12') + ')</strong></div>' +
+              '<div class="addressee-cell"><span>Custodial Billing Guardian</span><strong>' + esc(ctx.billingContact ? ctx.billingContact.fullName : 'Household Guardian') + '</strong></div>' +
+              '<div class="addressee-cell"><span>#161 Academic Standing</span><strong>' + esc(stu ? stu.academicStanding : 'GOOD_STANDING') + '</strong></div>' +
+              '<div class="addressee-cell"><span>FERPA &amp; Guardian Custody</span><strong>' + esc(gl ? (gl.relationshipType + ' · ' + gl.feeSplitPercent + '% Billing Split') : 'Primary Household') + '</strong></div>' +
+            '</div>' +
+            '<div class="outcome-callout admit">' +
+              '<div>' +
+                '<span class="tag tag-primary" style="margin-bottom:4px;">K-12 ANNUAL RE-ENROLLMENT AGREEMENT</span>' +
+                '<h2 class="outcome-heading">Seat Renewal &amp; Tuition Statement (2026–2027)</h2>' +
+              '</div>' +
+              contractStatusTagHtml(ctx.contract.status) +
+            '</div>' +
+            '<div class="letter-prose">' +
+              '<p>Dear ' + esc(ctx.billingContact ? ctx.billingContact.fullName : 'Northbridge Family') + ',</p>' +
+              '<p>We are pleased to invite <strong>' + esc(ctx.personName) + '</strong> (' + esc(ctx.refCode) + ') to continue in the Northbridge K-12 community for the <strong>2026–2027 Academic Year</strong>. Execution of this digital re-enrollment contract and settlement of the seat reservation deposit secures class placement and provisions your selected tuition payment schedule in Rapider Finance.</p>' +
+            '</div>' +
+            '<div class="tuition-statement">' +
+              '<div class="tuition-statement-head"><span>Annual Re-Enrollment Financial Summary (Decimal128)</span><span>Currency: USD</span></div>' +
+              '<div class="ledger-row"><span>Annual Net Re-Enrollment Tuition<span class="ledger-sub">2026–2027 returning student tuition rate</span></span><strong class="tabular">' + esc(fmtMoney(ctx.contract.netContractAmount)) + '</strong></div>' +
+              '<div class="ledger-row"><span>Required Seat Reservation Deposit<span class="ledger-sub">Credited toward total annual contract obligation</span></span><strong class="tabular">' + esc(fmtMoney(ctx.contract.requiredDepositAmount)) + ' (' + esc(ctx.contract.depositStatus) + ')</strong></div>' +
+              '<div class="ledger-row net-total"><span>Remaining Tuition Balance on ' + esc(planLabel(ctx.contract.paymentPlanChoice)) + '</span><strong class="tabular">' + esc(fmtMoney(Math.max(0, Number(ctx.contract.netContractAmount || 0) - Number(ctx.contract.requiredDepositAmount || 0)))) + '</strong></div>' +
+            '</div>' +
+            '<footer class="dean-sig-block">' +
+              '<div>' +
+                '<div class="sig-cursive">Rachel Osei</div>' +
+                '<div style="font-size:12px;color:var(--muted);">Rachel Osei · K-12 Enrollment &amp; Financial Aid Manager</div>' +
+              '</div>' +
+              '<span class="tag tag-neutral"><i class="fas fa-shield-check"></i> Linked to #161 SIS ' + esc(ctx.refCode) + '</span>' +
+            '</footer>' +
+          '</article>';
+          return;
+        }
+
+        // New Admissions Official Decision Letter + Decimal128 Net-Tuition Package
+        var d = ctx.decision;
+        if (!d) {
+          el.innerHTML = '';
+          return;
+        }
+        var gross = Number(d.grossTuitionAmount || 0);
+        var merit = Number(d.meritScholarshipAmount || 0);
+        var need = Number(d.needGrantAmount || 0);
+        var net = Number(d.netTuitionAmount || 0);
+        var totalAid = merit + need;
+        var discPct = gross > 0 ? ((totalAid / gross) * 100).toFixed(1) : '0.0';
+        var arithmeticOk = Math.abs((gross - merit - need) - net) < 0.01 && net >= 0;
+
+        var calloutCls = d.decisionOutcome === 'ADMIT_UNCONDITIONAL' ? 'admit' : (d.decisionOutcome === 'ADMIT_CONDITIONAL' ? 'conditional' : (d.decisionOutcome === 'WAITLIST' || d.decisionOutcome === 'DEFER' ? 'waitlist' : 'deny'));
+        var bodyCopy = '';
+        if (d.decisionOutcome === 'ADMIT_UNCONDITIONAL') {
+          bodyCopy = '<p>Dear ' + esc(ctx.personName) + ',</p>' +
+            '<p>On behalf of the Admissions Committee at Northbridge Academy &amp; University, it is my distinct pleasure to offer you <strong>Unconditional Admission</strong> to <strong>' + esc(ctx.prog ? ctx.prog.title : 'your selected program') + '</strong> for <strong>' + esc(ctx.term ? ctx.term.name : 'the upcoming intake') + '</strong> (' + esc(ctx.app ? ctx.app.roundType : 'ADMISSIONS') + ').</p>' +
+            '<p>Your intellectual curiosity, academic preparation, and personal contributions stood out throughout our holistic faculty and committee review. Below is your official financial aid and net-tuition award statement.</p>';
+        } else if (d.decisionOutcome === 'ADMIT_CONDITIONAL') {
+          bodyCopy = '<p>Dear ' + esc(ctx.personName) + ',</p>' +
+            '<p>Congratulations! The Admissions Committee is delighted to offer you <strong>Conditional Admission</strong> to <strong>' + esc(ctx.prog ? ctx.prog.title : 'your selected program') + '</strong> for <strong>' + esc(ctx.term ? ctx.term.name : 'Fall 2026') + '</strong>.</p>' +
+            '<p>Please review the required post-offer conditions below. Matriculation into the Student Information System (#161 SIS) will unlock automatically once your enrollment contract, deposit, and stated conditions are verified.</p>';
+        } else if (d.decisionOutcome === 'WAITLIST') {
+          bodyCopy = '<p>Dear ' + esc(ctx.personName) + ',</p>' +
+            '<p>Thank you for your strong application to <strong>' + esc(ctx.prog ? ctx.prog.title : 'Northbridge') + '</strong>. While our initial entering-class seats are filled, the Committee has placed your candidacy on our active <strong>Priority Waitlist (Rank #' + esc(d.waitlistRank || 1) + ')</strong>.</p>' +
+            '<p>Should space open during our May cohort-balancing waves, you will receive a 72-hour priority offer notification.</p>';
+        } else if (d.decisionOutcome === 'DEFER') {
+          bodyCopy = '<p>Dear ' + esc(ctx.personName) + ',</p>' +
+            '<p>The Early Decision Committee has completed an initial review of your file and elected to <strong>Defer</strong> your application to our Regular Decision pool so we may evaluate your mid-year academic transcript alongside the full cohort.</p>';
+        } else {
+          bodyCopy = '<p>Dear ' + esc(ctx.personName) + ',</p>' +
+            '<p>After thorough holistic consideration by our multi-reader committee, we regret that we are unable to offer admission to <strong>' + esc(ctx.prog ? ctx.prog.title : 'this program') + '</strong> for the current cycle.</p>';
+        }
+
+        var condBoxHtml = '';
+        if (d.decisionOutcome === 'ADMIT_CONDITIONAL' || d.conditionsSummary) {
+          var isCondPending = d.decisionOutcome === 'ADMIT_CONDITIONAL' && !d.conditionsCleared;
+          condBoxHtml = '<div class="conditions-box ' + (d.conditionsCleared ? 'cleared' : (isCondPending ? 'pending' : '')) + '">' +
+            '<div class="conditions-head">' +
+              '<strong style="font-size:13px;"><i class="fas ' + (d.conditionsCleared ? 'fa-check-circle' : 'fa-clipboard-check') + ' mr-1"></i>Offer Conditions &amp; Clearance (ADM-017)</strong>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                (d.conditionsCleared
+                  ? '<span class="tag tag-ok">CONDITIONS CLEARED</span>'
+                  : '<span class="tag tag-warn">CLEARANCE REQUIRED</span>') +
+                (isCondPending && state.viewPerspective === 'staff'
+                  ? '<button type="button" class="btn btn-primary btn-xs" id="btnClearConditions" style="color: #ffffff !important;"><i class="fas fa-check"></i><span>Mark Conditions Cleared</span></button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="font-size:12.8px;">' + esc(d.conditionsSummary || 'Standard academic good standing.') + '</div>' +
+          '</div>';
+        }
+
+        var budgetHtml = '';
+        if (ctx.budget) {
+          var bTotal = Number(ctx.budget.totalAmount || 0);
+          var bComm = Number(ctx.budget.committedAmount || 0);
+          var bPct = bTotal > 0 ? Math.min(100, Math.round((bComm / bTotal) * 100)) : 0;
+          budgetHtml = '<div class="budget-strip">' +
+            '<div>' +
+              '<strong>FinBudget Aid Pool: ' + esc(ctx.budget.code) + '</strong>' +
+              '<div style="font-size:11.5px;color:var(--muted);">' + esc(ctx.budget.name) + ' · ' + esc(ctx.budget.fiscalYear) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:10px;">' +
+              '<span class="tabular" style="font-size:12px;color:var(--muted);">' + esc(fmtMoney(bComm)) + ' / ' + esc(fmtMoney(bTotal)) + ' (' + bPct + '%)</span>' +
+              '<div class="meter-track"><div class="meter-fill" style="width:' + bPct + '%;"></div></div>' +
+            '</div>' +
+          '</div>';
+        }
+
+        el.innerHTML = '<article class="paper-sheet">' +
+          '<div class="paper-top-rule"></div>' +
+          '<header class="letterhead">' +
+            '<div class="crest-row">' +
+              '<div class="crest-badge"><i class="fas fa-graduation-cap"></i></div>' +
+              '<div>' +
+                '<div class="inst-name">Northbridge Academy &amp; University</div>' +
+                '<div class="inst-sub">Office of Admissions &amp; Financial Aid · Boston, Massachusetts</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="letter-ref-block">' +
+              '<strong>' + esc(ctx.refCode) + '</strong>' +
+              '<span>Release: ' + esc(fmtDate(d.portalReleaseAt)) + ' · Reply By: ' + esc(fmtDate(d.replyDeadlineAt)) + '</span>' +
+            '</div>' +
+          '</header>' +
+
+          '<div class="addressee-grid">' +
+            '<div class="addressee-cell"><span>Applicant</span><strong>' + esc(ctx.personName) + '</strong></div>' +
+            '<div class="addressee-cell"><span>Target Program &amp; Term</span><strong>' + esc(ctx.prog ? (ctx.prog.code + ' — ' + ctx.prog.title) : 'Program') + ' · ' + esc(ctx.term ? ctx.term.code : 'FALL-2026') + '</strong></div>' +
+            '<div class="addressee-cell"><span>Admissions Round</span><strong>' + esc(ctx.app ? ctx.app.roundType : 'STANDARD') + '</strong></div>' +
+            '<div class="addressee-cell"><span>Parent / Billing Guardian</span><strong>' + esc(ctx.billingContact ? ctx.billingContact.fullName + ' (' + ctx.billingContact.email + ')' : 'Applicant Direct') + '</strong></div>' +
+          '</div>' +
+
+          '<div class="outcome-callout ' + calloutCls + '">' +
+            '<div>' +
+              '<span class="tag tag-primary" style="margin-bottom:4px;">OFFICIAL ADMISSIONS DETERMINATION</span>' +
+              '<h2 class="outcome-heading">' + esc(outcomeLabel(d.decisionOutcome)) + (d.waitlistRank ? ' (Rank #' + esc(d.waitlistRank) + ')' : '') + '</h2>' +
+            '</div>' +
+            embargoTagHtml(d.embargoStatus) +
+          '</div>' +
+
+          '<div class="letter-prose">' + bodyCopy + '</div>' +
+          condBoxHtml +
+
+          '<div class="tuition-statement">' +
+            '<div class="tuition-statement-head">' +
+              '<span>Decimal128 Net-Tuition &amp; Financial Aid Statement</span>' +
+              '<span class="tag ' + (arithmeticOk ? 'tag-ok' : 'tag-danger') + '">' + (arithmeticOk ? 'gross − merit − need === net Verified' : 'Arithmetic Check Failed') + '</span>' +
+            '</div>' +
+            '<div class="ledger-row"><span>Annual Gross Program Tuition<span class="ledger-sub">' + esc(ctx.prog ? ctx.prog.title : 'Published catalog rate') + '</span></span><strong class="tabular">' + esc(fmtMoney(gross)) + '</strong></div>' +
+            '<div class="ledger-row credit"><span>Less: Merit Scholarship Award<span class="ledger-sub">' + (merit > MERIT_CAP_THRESHOLD ? 'Over-cap award (> $12,500.00) · Dean WorkItem approved' : 'Renewable institutional merit recognition') + '</span></span><strong class="tabular">− ' + esc(fmtMoney(merit)) + '</strong></div>' +
+            '<div class="ledger-row credit"><span>Less: Institutional Need-Based Grant<span class="ledger-sub">Reviewed by Enrollment Financial Aid Office</span></span><strong class="tabular">− ' + esc(fmtMoney(need)) + '</strong></div>' +
+            '<div class="ledger-row net-total"><span>Net Annual Tuition Payable (' + esc(discPct) + '% Aid Discount)</span><strong class="tabular">' + esc(fmtMoney(net)) + '</strong></div>' +
+          '</div>' +
+
+          budgetHtml +
+
+          '<footer class="dean-sig-block">' +
+            '<div>' +
+              '<div class="sig-cursive">' + esc(ctx.approver ? ctx.approver.preferredName : 'Pending Dean Sign-Off') + '</div>' +
+              '<div style="font-size:12px;color:var(--muted);">' + esc(ctx.approver ? (ctx.approver.preferredName + ' · ' + ctx.approver.jobTitle) : 'Awaiting Dual-Control Home WorkItem Approval') + '</div>' +
+            '</div>' +
+            '<span class="tag tag-neutral"><i class="fas fa-scale-balanced"></i> Version ' + esc(d.version || 1) + '</span>' +
+          '</footer>' +
+        '</article>';
+      }
+
+      function renderContractPanel(ctx) {
+        var el = document.getElementById('contractPanelContainer');
+        if (state.viewPerspective === 'applicant' && ctx.decision && ctx.decision.embargoStatus !== 'RELEASED_TO_APPLICANT') {
+          el.innerHTML = '';
+          return;
+        }
+
+        var c = ctx.contract;
+        if (!c) {
+          var canIssue = ctx.decision && (ctx.decision.decisionOutcome === 'ADMIT_UNCONDITIONAL' || ctx.decision.decisionOutcome === 'ADMIT_CONDITIONAL');
+          el.innerHTML = '<div class="panel">' +
+            '<div class="panel-head">' +
+              '<div>' +
+                '<h2 class="panel-title"><i class="fas fa-file-signature" style="color:var(--primary);"></i><span>Digital Enrollment Contract (ADM-016)</span></h2>' +
+                '<p class="panel-sub">No EduEnrollmentContract has been issued for this decision yet.</p>' +
+              '</div>' +
+              '<span class="tag tag-neutral">NOT ISSUED</span>' +
+            '</div>' +
+            '<p style="margin:0 0 12px;font-size:13px;color:var(--muted);">' +
+              (canIssue
+                ? 'This admitted applicant is ready for digital contract issuance and FIN deposit invoice generation.'
+                : 'Enrollment contracts are issued only after an unconditional or conditional admission offer is approved.') +
+            '</p>' +
+            (canIssue
+              ? '<button type="button" class="btn btn-primary btn-sm" id="btnIssueContractNow" style="color: #ffffff !important;"><i class="fas fa-plus"></i><span>Issue Enrollment Contract</span></button>'
+              : '') +
+          '</div>';
+          return;
+        }
+
+        var net = Number(c.netContractAmount || 0);
+        var dep = Number(c.requiredDepositAmount || 0);
+        var bal = Math.max(0, net - dep);
+        var installments = c.paymentPlanChoice === 'TEN_MONTH_INSTALLMENT' ? 10 : (c.paymentPlanChoice === 'SEMI_ANNUAL' ? 2 : 1);
+        var perInstallment = installments > 0 ? (bal / installments) : bal;
+        var digest = computeAuditDigest(ctx);
+
+        var bodyHtml = '';
+        if (c.status === 'ACTIVE_EXECUTED') {
+          bodyHtml = '<div class="esign-seal">' +
+            '<div>' +
+              '<div class="seal-badge"><i class="fas fa-certificate"></i><span>Cryptographic E-Signature Executed · Immutable Record</span></div>' +
+              '<div class="sig-cursive" style="margin-top:6px;">' + esc(c.signedGuardianOrStudentName || 'Authorized Signer') + '</div>' +
+              '<div style="font-size:12px;color:var(--ink);margin-top:3px;">Signed on <strong>' + esc(fmtDateTime(c.signedAt)) + '</strong> · Billing Contact: ' + esc(ctx.billingContact ? ctx.billingContact.fullName : 'Guardian') + '</div>' +
+            '</div>' +
+            '<div style="text-align:right;">' +
+              '<span class="tag tag-ok tabular">' + esc(digest) + '</span>' +
+              '<div style="font-size:11px;color:var(--ok);margin-top:4px;">Terms locked per ADM-016</div>' +
+            '</div>' +
+          '</div>';
+        } else if (c.status === 'SIGNED_AWAITING_DEPOSIT') {
+          bodyHtml = '<div class="esign-seal awaiting">' +
+            '<div>' +
+              '<div class="seal-badge"><i class="fas fa-clock"></i><span>E-Signed · Awaiting FIN Deposit Settlement</span></div>' +
+              '<div class="sig-cursive" style="margin-top:6px;">' + esc(c.signedGuardianOrStudentName || 'Authorized Signer') + '</div>' +
+              '<div style="font-size:12px;color:var(--ink);margin-top:3px;">Signed ' + esc(fmtDateTime(c.signedAt)) + ' · Deposit due: <strong class="tabular">' + esc(fmtMoney(dep)) + '</strong></div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btnSettleDepositInline" style="color: #ffffff !important;">' +
+              '<i class="fas fa-credit-card"></i><span>Record FIN Deposit Settlement</span>' +
+            '</button>' +
+          '</div>';
+        } else if (c.status === 'ISSUED') {
+          var defaultSigner = ctx.billingContact ? ctx.billingContact.fullName : ctx.personName;
+          bodyHtml = '<form class="esign-form-box" id="inlineEsignForm">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+              '<strong style="font-size:13.5px;"><i class="fas fa-pen-nib mr-1" style="color:var(--primary);"></i>Execute Digital E-Signature (ADM-016)</strong>' +
+              '<span class="tag tag-info">Awaiting Signature</span>' +
+            '</div>' +
+            '<div class="form-grid-2">' +
+              '<div class="field">' +
+                '<label for="esignNameInput">Typed Legal Signature (Guardian / Student)</label>' +
+                '<input type="text" id="esignNameInput" value="' + esc(defaultSigner) + '" required />' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="esignPlanSelect">Confirm Payment Plan</label>' +
+                '<select id="esignPlanSelect">' +
+                  '<option value="TEN_MONTH_INSTALLMENT"' + (c.paymentPlanChoice === 'TEN_MONTH_INSTALLMENT' ? ' selected' : '') + '>10-Month Installment</option>' +
+                  '<option value="SEMI_ANNUAL"' + (c.paymentPlanChoice === 'SEMI_ANNUAL' ? ' selected' : '') + '>Semi-Annual</option>' +
+                  '<option value="ANNUAL_FULL"' + (c.paymentPlanChoice === 'ANNUAL_FULL' ? ' selected' : '') + '>Annual Full Pay</option>' +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+            '<label class="checkbox-line">' +
+              '<input type="checkbox" id="esignAttestCheck" required />' +
+              '<span>I affirm legal authority to bind tuition payment for <strong>' + esc(ctx.personName) + '</strong> (' + esc(fmtMoney(net)) + ' net contract, ' + esc(fmtMoney(dep)) + ' deposit).</span>' +
+            '</label>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              '<button type="submit" class="btn btn-primary btn-sm" id="btnExecuteEsign" style="color: #ffffff !important;">' +
+                '<i class="fas fa-file-signature"></i><span>Execute Digital Signature</span>' +
+              '</button>' +
+            '</div>' +
+          '</form>';
+        } else {
+          bodyHtml = '<div class="conditions-box" style="margin-bottom:0;">' +
+            '<div class="conditions-head">' +
+              '<strong style="font-size:13px;color:var(--danger);"><i class="fas fa-ban mr-1"></i>Contract Declined or Expired</strong>' +
+              '<button type="button" class="btn btn-sm" id="btnReissueContract"><i class="fas fa-rotate-right"></i><span>Re-Issue Contract</span></button>' +
+            '</div>' +
+            '<div style="font-size:12.5px;color:var(--muted);">This agreement is archived as <code>DECLINED_EXPIRED</code>. Re-issue a fresh contract if the family requests reinstatement.</div>' +
+          '</div>';
+        }
+
+        el.innerHTML = '<div class="panel">' +
+          '<div class="panel-head">' +
+            '<div>' +
+              '<h2 class="panel-title"><i class="fas fa-file-signature" style="color:var(--primary);"></i><span>Digital Enrollment Contract &amp; E-Signature Seal</span></h2>' +
+              '<p class="panel-sub">' + esc(c.contractType) + ' · ' + esc(planLabel(c.paymentPlanChoice)) + ' · Version ' + esc(c.version || 1) + '</p>' +
+            '</div>' +
+            contractStatusTagHtml(c.status) +
+          '</div>' +
+
+          '<div class="installment-grid">' +
+            '<div class="inst-box"><span>Net Contract Value</span><strong class="tabular">' + esc(fmtMoney(net)) + '</strong></div>' +
+            '<div class="inst-box"><span>Required Deposit (' + esc(c.depositStatus) + ')</span><strong class="tabular">' + esc(fmtMoney(dep)) + '</strong></div>' +
+            '<div class="inst-box"><span>' + esc(installments) + 'x Installment Schedule</span><strong class="tabular">' + esc(fmtMoney(perInstallment)) + (installments > 1 ? '/pmt' : '') + '</strong></div>' +
+          '</div>' +
+
+          bodyHtml +
+        '</div>';
+      }
+
+      function renderFinAuditCard(ctx) {
+        var el = document.getElementById('finAuditCard');
+        var inv = ctx.invoice;
+        var pi = ctx.paymentIntent;
+        var sub = ctx.subscription;
+        var c = ctx.contract;
+
+        var invTag = inv
+          ? '<span class="tag ' + (inv.status === 'PAID' ? 'tag-ok' : 'tag-warn') + '">' + esc(inv.status) + '</span>'
+          : '<span class="tag tag-neutral">NO INVOICE</span>';
+
+        var html = '<div class="panel-head">' +
+          '<div>' +
+            '<h2 class="panel-title"><i class="fas fa-receipt" style="color:var(--primary);"></i><span>FIN Receivables &amp; Escrow</span></h2>' +
+            '<p class="panel-sub">Canonical FinInvoice, FinPaymentIntent &amp; FinSubscription (zero shadow GL)</p>' +
+          '</div>' +
+          invTag +
+        '</div>';
+
+        if (!inv && !sub) {
+          html += '<div style="font-size:12.5px;color:var(--muted);">No deposit <code>FinInvoice</code> or tuition <code>FinSubscription</code> has been provisioned yet. Executing the contract creates canonical FIN billing records.</div>';
+          el.innerHTML = html;
+          return;
+        }
+
+        html += '<div class="kv-list">';
+        if (inv) {
+          html += '<div class="kv-row"><span class="kv-label">Deposit Invoice</span><span class="kv-val tabular">' + esc(inv.invoiceNumber) + ' (' + esc(fmtMoney(inv.totalAmount)) + ')</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Open Balance</span><span class="kv-val tabular">' + esc(fmtMoney(inv.openAmount)) + ' · Due ' + esc(fmtDate(inv.dueDate)) + '</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Clearance Status</span><span class="kv-val">' + esc(inv.eInvoiceClearanceStatus || 'NOT_REQUIRED') + '</span></div>';
+        }
+        if (pi) {
+          html += '<div class="kv-row"><span class="kv-label">Payment Intent</span><span class="kv-val tabular">' + esc(pi.providerRef) + ' · ' + esc(pi.status) + '</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Escrow Account</span><span class="kv-val">' + esc(pi.payeeAccount) + '</span></div>';
+        }
+        html += '</div>';
+
+        if (sub) {
+          html += '<div class="sub-block">' +
+            '<div class="sub-block-title"><span><i class="fas fa-repeat mr-1"></i>' + esc(sub.subscriptionNumber) + '</span><span class="tag ' + (sub.status === 'ACTIVE' ? 'tag-ok' : 'tag-info') + '">' + esc(sub.status) + '</span></div>' +
+            '<div style="font-weight:600;font-size:12.5px;margin-bottom:4px;">' + esc(sub.planName) + '</div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">' +
+              '<span>Interval: ' + esc(sub.billingInterval) + '</span>' +
+              '<span class="tabular">' + esc(fmtMoney(sub.monthlyRate)) + '/mo · ARR ' + esc(fmtMoney(sub.arrAmount)) + '</span>' +
+            '</div>' +
+          '</div>';
+        }
+
+        if (c && c.status === 'SIGNED_AWAITING_DEPOSIT' && c.depositStatus === 'UNPAID') {
+          html += '<div style="margin-top:12px;">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btnSettleFinRail" style="width:100%;color: #ffffff !important;">' +
+              '<i class="fas fa-check-double"></i><span>Settle FIN Deposit (' + esc(fmtMoney(c.requiredDepositAmount)) + ')</span>' +
+            '</button>' +
+          '</div>';
+        }
+
+        el.innerHTML = html;
+      }
+
+      function renderSisCard(ctx) {
+        var el = document.getElementById('sisMatriculationCard');
+        var stu = ctx.activeStudentProfile;
+        var gl = ctx.guardianLink;
+
+        var badgeHtml = ctx.alreadyMatriculated
+          ? '<span class="tag tag-ok"><i class="fas fa-check"></i> Matriculated</span>'
+          : (ctx.isReEnrollment
+              ? '<span class="tag tag-primary">Returning #161</span>'
+              : (ctx.canPromoteToSis ? '<span class="tag tag-ok">Ready for Push</span>' : '<span class="tag tag-warn">Gates Pending</span>'));
+
+        var html = '<div class="panel-head">' +
+          '<div>' +
+            '<h2 class="panel-title"><i class="fas fa-id-card" style="color:var(--ok);"></i><span>#161 SIS Matriculation &amp; Guardian</span></h2>' +
+            '<p class="panel-sub">Idempotent event: <code>edu.admissions.matriculated.v1</code></p>' +
+          '</div>' +
+          badgeHtml +
+        '</div>';
+
+        if (!ctx.isReEnrollment) {
+          var g1 = ctx.contractExecuted;
+          var g2 = ctx.depositCleared;
+          var g3 = ctx.conditionsCleared;
+          var g4 = ctx.alreadyMatriculated;
+          html += '<div class="gate-list">' +
+            '<div class="gate-item ' + (g1 ? 'pass' : 'fail') + '"><span>1. Contract ACTIVE_EXECUTED</span><span class="tag ' + (g1 ? 'tag-ok' : 'tag-warn') + '">' + (g1 ? 'PASS' : 'PENDING') + '</span></div>' +
+            '<div class="gate-item ' + (g2 ? 'pass' : 'fail') + '"><span>2. Deposit PAID / WAIVED</span><span class="tag ' + (g2 ? 'tag-ok' : 'tag-warn') + '">' + (g2 ? 'PASS' : 'UNPAID') + '</span></div>' +
+            '<div class="gate-item ' + (g3 ? 'pass' : 'fail') + '"><span>3. Offer Conditions Cleared</span><span class="tag ' + (g3 ? 'tag-ok' : 'tag-warn') + '">' + (g3 ? 'CLEARED' : 'BLOCKED') + '</span></div>' +
+            '<div class="gate-item ' + (g4 ? 'pass' : '') + '"><span>4. #161 SIS Profile Provisioned</span><span class="tag ' + (g4 ? 'tag-ok' : 'tag-neutral') + '">' + (g4 && ctx.matriculatedProfile ? esc(ctx.matriculatedProfile.studentNumber) : 'NOT YET') + '</span></div>' +
+          '</div>';
+        }
+
+        if (stu) {
+          html += '<div class="sis-profile-card">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+              '<strong style="font-size:13.5px;color:var(--ink);">' + esc(stu.firstName + ' ' + stu.lastName) + ' · ' + esc(stu.studentNumber) + '</strong>' +
+              '<span class="tag tag-ok">' + esc(stu.enrollmentStatus) + '</span>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--ink);">Level: <strong>' + esc(stu.gradeLevelOrYear) + '</strong> · Standing: <strong>' + esc(stu.academicStanding) + '</strong></div>' +
+            (Array.isArray(stu.specialProgramCodes) && stu.specialProgramCodes.length > 0
+              ? '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;">' + stu.specialProgramCodes.map(function (code) { return '<span class="tag tag-primary">' + esc(code) + '</span>'; }).join('') + '</div>'
+              : '') +
+          '</div>';
+        }
+
+        if (gl) {
+          html += '<div class="sub-block" style="margin-top:0;margin-bottom:12px;">' +
+            '<div class="sub-block-title"><span>EduGuardianLink (' + esc(gl.relationshipType) + ' · ' + esc(gl.householdTier) + ')</span><span class="tag tag-ok">' + esc(gl.feeSplitPercent) + '% Split</span></div>' +
+            '<div style="font-size:12px;color:var(--ink);">' + esc(gl.email) + ' · ' + esc(gl.phoneE164) + '</div>' +
+            '<div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Custody: ' + (gl.hasCustody ? 'Yes' : 'No') + ' · Pickup Auth: ' + (gl.pickupAuthorized ? 'Yes' : 'No') + ' · Non-Contact Restriction: ' + (gl.nonContactRestriction ? 'YES' : 'None') + '</div>' +
+          '</div>';
+        }
+
+        if (!ctx.isReEnrollment && !ctx.alreadyMatriculated) {
+          html += '<button type="button" class="btn btn-primary btn-sm" id="btnPromoteToSis" ' + (ctx.canPromoteToSis ? '' : 'disabled') + ' style="width:100%;color: #ffffff !important;">' +
+            '<i class="fas fa-user-check"></i><span>' + (ctx.canPromoteToSis ? 'Promote to #161 SIS' : 'Blocked — Complete Gates Above') + '</span>' +
+          '</button>';
+        }
+
+        el.innerHTML = html;
+      }
+
+      function renderConditionsMeltCard(ctx) {
+        var el = document.getElementById('conditionsMeltCard');
+        var items = ctx.checklists || [];
+        var missingCount = items.filter(function (i) { return i.status !== 'VERIFIED' && i.status !== 'WAIVED'; }).length;
+
+        var html = '<div class="panel-head">' +
+          '<div>' +
+            '<h2 class="panel-title"><i class="fas fa-shield-alt" style="color:var(--warn);"></i><span>Post-Offer &amp; Melt Milestones</span></h2>' +
+            '<p class="panel-sub">ADM-017 Visa/Conditions &amp; ADM-020 Summer-Melt Radar</p>' +
+          '</div>' +
+          '<span class="tag ' + (missingCount === 0 ? 'tag-ok' : 'tag-warn') + '">' + (missingCount === 0 ? 'All Clear' : missingCount + ' Pending') + '</span>' +
+        '</div>';
+
+        if (items.length === 0) {
+          html += '<div style="font-size:12.5px;color:var(--muted);">No outstanding post-offer conditions or melt onboarding tasks recorded for this record.</div>';
+        } else {
+          html += '<div class="checklist-mini">' + items.map(function (it) {
+            var tagCls = it.status === 'VERIFIED' || it.status === 'WAIVED' ? 'tag-ok' : (it.status === 'UPLOADED_PENDING_VERIFY' ? 'tag-info' : 'tag-warn');
+            return '<div class="chk-row">' +
+              '<div style="min-width:0;">' +
+                '<div style="font-weight:600;color:var(--ink);">' + esc(it.label) + '</div>' +
+                '<div style="font-size:11px;color:var(--muted);">' + esc(it.phase) + ' · ' + esc(it.itemCode) + '</div>' +
+              '</div>' +
+              '<span class="tag ' + tagCls + '">' + esc(it.status) + '</span>' +
+            '</div>';
+          }).join('') + '</div>';
+        }
+
+        html += '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<a class="btn btn-xs" href="#/melt-onboarding"><i class="fas fa-radar"></i><span>Melt &amp; Visa Radar</span></a>' +
+          (ctx.app ? '<a class="btn btn-xs" href="#/application-reader-detail/' + encodeURIComponent(ctx.app.id) + '"><i class="fas fa-folder-open"></i><span>Reader Dossier</span></a>' : '') +
+        '</div>';
+
+        el.innerHTML = html;
+      }
+
+      function renderTimelineCard(ctx) {
+        var el = document.getElementById('auditTimelineCard');
+        var events = [];
+        if (ctx.app && ctx.app.submittedAt) {
+          events.push({ title: 'Application Submitted (' + ctx.app.applicationNumber + ')', time: fmtDateTime(ctx.app.submittedAt), cls: '' });
+        }
+        if (ctx.decision) {
+          events.push({
+            title: 'Decision ' + ctx.decision.decisionOutcome + ' (' + ctx.decision.embargoStatus + ')',
+            time: ctx.decision.portalReleaseAt ? ('Portal target: ' + fmtDateTime(ctx.decision.portalReleaseAt)) : 'Staged',
+            cls: ctx.decision.embargoStatus === 'RELEASED_TO_APPLICANT' ? 'ok' : 'warn'
+          });
+        }
+        if (ctx.contract && ctx.contract.signedAt) {
+          events.push({ title: 'Contract Signed by ' + (ctx.contract.signedGuardianOrStudentName || 'Guardian'), time: fmtDateTime(ctx.contract.signedAt), cls: 'ok' });
+        } else if (ctx.contract) {
+          events.push({ title: 'Contract Status: ' + ctx.contract.status, time: 'Version ' + (ctx.contract.version || 1), cls: 'warn' });
+        }
+        if (ctx.invoice) {
+          events.push({ title: 'FIN Invoice ' + ctx.invoice.invoiceNumber + ' (' + ctx.invoice.status + ')', time: fmtMoney(ctx.invoice.totalAmount) + ' · Due ' + fmtDate(ctx.invoice.dueDate), cls: ctx.invoice.status === 'PAID' ? 'ok' : 'warn' });
+        }
+        if (ctx.alreadyMatriculated && ctx.matriculatedProfile) {
+          events.push({ title: 'Promoted to #161 SIS (' + ctx.matriculatedProfile.studentNumber + ')', time: 'Event: edu.admissions.matriculated.v1', cls: 'ok' });
+        }
+
+        el.innerHTML = '<div class="panel-head">' +
+          '<div>' +
+            '<h2 class="panel-title"><i class="fas fa-clock-rotate-left" style="color:var(--primary);"></i><span>Lifecycle Audit Trail</span></h2>' +
+            '<p class="panel-sub">Idempotent command &amp; cross-suite milestones</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="timeline">' + events.map(function (ev) {
+          return '<div class="tl-item"><span class="tl-dot ' + esc(ev.cls) + '"></span><div><strong style="display:block;color:var(--ink);">' + esc(ev.title) + '</strong><span style="font-size:11.5px;color:var(--muted);">' + esc(ev.time) + '</span></div></div>';
+        }).join('') + '</div>';
+      }
+
+      function renderAll() {
+        var ctx = resolveActiveContext();
+        renderSwitcher(ctx);
+        var hasRecord = Boolean(ctx);
+        document.getElementById('emptyRecordState').style.display = hasRecord ? 'none' : 'block';
+        document.getElementById('auditHeroSection').style.display = hasRecord ? 'block' : 'none';
+        document.getElementById('detailWorkspace').style.display = hasRecord ? 'grid' : 'none';
+        if (!ctx) return;
+
+        renderHero(ctx);
+        renderEmbargoBanner(ctx);
+        renderPaperLetter(ctx);
+        renderContractPanel(ctx);
+        renderFinAuditCard(ctx);
+        renderSisCard(ctx);
+        renderConditionsMeltCard(ctx);
+        renderTimelineCard(ctx);
+        bindDynamicActionButtons(ctx);
+      }
+
+      function openConfirmModal(opts) {
+        document.getElementById('rapiderConfirmTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('rapiderConfirmMessage').textContent = opts.message || '';
+        document.getElementById('rapiderConfirmMeta').textContent = opts.meta || '';
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = opts.isDanger ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-primary';
+        okBtn.style.cssText = 'color: #ffffff !important;';
+        state.pendingConfirmFn = opts.onConfirm;
+        document.getElementById('rapiderConfirmModal').classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('rapiderConfirmModal').classList.remove('open');
+        state.pendingConfirmFn = null;
+      }
+
+      function openPackageModal(ctx, initialTab) {
+        var tab = initialTab || (ctx.decision ? 'decision' : 'contract');
+        switchPackageTab(tab);
+
+        var budSel = document.getElementById('pkgBudget');
+        budSel.innerHTML = state.budgets.map(function (b) {
+          return '<option value="' + esc(b.id) + '">' + esc(b.code + ' — ' + b.name) + '</option>';
+        }).join('');
+
+        var conSel = document.getElementById('ctrContact');
+        conSel.innerHTML = state.contacts.map(function (co) {
+          return '<option value="' + esc(co.id) + '">' + esc(co.fullName + ' (' + co.email + ')') + '</option>';
+        }).join('');
+
+        if (ctx.decision) {
+          document.getElementById('pkgOutcome').value = ctx.decision.decisionOutcome;
+          document.getElementById('pkgBudget').value = ctx.decision.aidBudgetId || (state.budgets[0] ? state.budgets[0].id : '');
+          document.getElementById('pkgGross').value = Number(ctx.decision.grossTuitionAmount || 0).toFixed(2);
+          document.getElementById('pkgMerit').value = Number(ctx.decision.meritScholarshipAmount || 0).toFixed(2);
+          document.getElementById('pkgNeed').value = Number(ctx.decision.needGrantAmount || 0).toFixed(2);
+          document.getElementById('pkgEmbargo').value = ctx.decision.embargoStatus;
+          document.getElementById('pkgConditions').value = ctx.decision.conditionsSummary || '';
+        } else {
+          var defaultGross = ctx.prog && ctx.prog.requirementGroupsJson ? Number(ctx.prog.requirementGroupsJson.grossTuition || 24000) : 24000;
+          document.getElementById('pkgOutcome').value = 'ADMIT_UNCONDITIONAL';
+          document.getElementById('pkgGross').value = defaultGross.toFixed(2);
+          document.getElementById('pkgMerit').value = '0.00';
+          document.getElementById('pkgNeed').value = '0.00';
+          document.getElementById('pkgEmbargo').value = 'STAGED_EMBARGOED';
+          document.getElementById('pkgConditions').value = '';
+        }
+        updateLiveAidCalc();
+
+        var c = ctx.contract;
+        var isLocked = Boolean(c && c.status === 'ACTIVE_EXECUTED');
+        document.getElementById('contractImmutableNotice').style.display = isLocked ? 'block' : 'none';
+        document.getElementById('btnSaveContractPkg').disabled = isLocked;
+        if (c) {
+          document.getElementById('ctrType').value = c.contractType;
+          document.getElementById('ctrPlan').value = c.paymentPlanChoice;
+          document.getElementById('ctrNetAmount').value = Number(c.netContractAmount || 0).toFixed(2);
+          document.getElementById('ctrDepositAmount').value = Number(c.requiredDepositAmount || 0).toFixed(2);
+          document.getElementById('ctrContact').value = c.billingContactId || (state.contacts[0] ? state.contacts[0].id : '');
+          document.getElementById('ctrDepositStatus').value = c.depositStatus || 'UNPAID';
+        } else {
+          document.getElementById('ctrType').value = 'NEW_ENROLLMENT';
+          document.getElementById('ctrPlan').value = 'TEN_MONTH_INSTALLMENT';
+          document.getElementById('ctrNetAmount').value = ctx.decision ? Number(ctx.decision.netTuitionAmount || 0).toFixed(2) : '24000.00';
+          document.getElementById('ctrDepositAmount').value = '750.00';
+          document.getElementById('ctrContact').value = (ctx.billingContact && ctx.billingContact.id) || (state.contacts[0] ? state.contacts[0].id : '');
+          document.getElementById('ctrDepositStatus').value = 'UNPAID';
+        }
+
+        document.getElementById('packageModal').classList.add('open');
+      }
+
+      function switchPackageTab(tab) {
+        state.pkgTab = tab;
+        document.getElementById('tabPkgDecision').classList.toggle('active', tab === 'decision');
+        document.getElementById('tabPkgContract').classList.toggle('active', tab === 'contract');
+        document.getElementById('packageDecisionForm').style.display = tab === 'decision' ? 'block' : 'none';
+        document.getElementById('packageContractForm').style.display = tab === 'contract' ? 'block' : 'none';
+      }
+
+      function updateLiveAidCalc() {
+        var gross = Number(document.getElementById('pkgGross').value || 0);
+        var merit = Number(document.getElementById('pkgMerit').value || 0);
+        var need = Number(document.getElementById('pkgNeed').value || 0);
+        var net = gross - merit - need;
+        var netEl = document.getElementById('pkgNetPreview');
+        netEl.textContent = fmtMoney(net);
+        netEl.style.color = net < 0 ? 'var(--danger)' : 'var(--primary-ink)';
+        document.getElementById('pkgOverCapNote').style.display = merit > MERIT_CAP_THRESHOLD ? 'block' : 'none';
+        return net;
+      }
+
+      async function persistEntityUpdate(entityName, id, patch) {
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          await window.rapiderApi.updateById(entityName, id, patch);
+          purgeSwrCache();
+          if (typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('EDU_DECISION_CONTRACT_UPDATED', { entityName: entityName, id: id });
+          }
+        }
+      }
+
+      function bindDynamicActionButtons(ctx) {
+        var staffBtn = document.querySelector('[data-switch-staff]');
+        if (staffBtn) {
+          staffBtn.addEventListener('click', function () {
+            state.viewPerspective = 'staff';
+            document.querySelectorAll('.perspective-btn').forEach(function (b) {
+              b.classList.toggle('active', b.getAttribute('data-perspective') === 'staff');
+            });
+            renderAll();
+          });
+        }
+
+        var relBtn = document.getElementById('btnSubmitReleaseWorkItem');
+        if (relBtn && ctx.decision) {
+          relBtn.addEventListener('click', function () {
+            openConfirmModal({
+              title: 'Submit Dean Embargo Release WorkItem',
+              message: 'Arm "' + ctx.personName + ' (' + ctx.refCode + ')" for simultaneous portal release at ' + fmtDateTime(ctx.decision.portalReleaseAt) + '? Applicant portals remain locked until that timestamp.',
+              meta: 'Command: edu.admissions.approveDecisionBatchRelease · expectedVersion: ' + (ctx.decision.version || 1) + ' · WorkItem: Dean Dual-Control',
+              okText: 'Approve & Schedule Release',
+              onConfirm: async function () {
+                ctx.decision.embargoStatus = 'APPROVED_SCHEDULED';
+                ctx.decision.status = 'SCHEDULED';
+                ctx.decision.approvedByEmployeeId = 'emp-elena';
+                ctx.decision.version = (ctx.decision.version || 1) + 1;
+                await persistEntityUpdate('EduAdmissionDecision', ctx.decision.id, {
+                  embargoStatus: 'APPROVED_SCHEDULED',
+                  status: 'SCHEDULED',
+                  approvedByEmployeeId: ctx.decision.approvedByEmployeeId,
+                  version: ctx.decision.version
+                });
+                toast('Embargo release WorkItem approved and scheduled.', 'success');
+                renderAll();
+              }
+            });
+          });
+        }
+
+        var clearBtn = document.getElementById('btnClearConditions');
+        if (clearBtn && ctx.decision) {
+          clearBtn.addEventListener('click', function () {
+            openConfirmModal({
+              title: 'Mark Post-Offer Conditions Cleared',
+              message: 'Confirm all conditional admission requirements ("' + (ctx.decision.conditionsSummary || 'Final transcript & I-20') + '") are verified for ' + ctx.personName + '?',
+              meta: 'Updates EduAdmissionDecision.conditionsCleared = true · expectedVersion: ' + (ctx.decision.version || 1),
+              okText: 'Mark Cleared',
+              onConfirm: async function () {
+                ctx.decision.conditionsCleared = true;
+                ctx.decision.version = (ctx.decision.version || 1) + 1;
+                await persistEntityUpdate('EduAdmissionDecision', ctx.decision.id, {
+                  conditionsCleared: true,
+                  version: ctx.decision.version
+                });
+                toast('Offer conditions marked cleared.', 'success');
+                renderAll();
+              }
+            });
+          });
+        }
+
+        var issueBtn = document.getElementById('btnIssueContractNow');
+        if (issueBtn) {
+          issueBtn.addEventListener('click', function () {
+            openPackageModal(ctx, 'contract');
+          });
+        }
+
+        var esignForm = document.getElementById('inlineEsignForm');
+        if (esignForm && ctx.contract) {
+          esignForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var signerName = document.getElementById('esignNameInput').value.trim();
+            var chosenPlan = document.getElementById('esignPlanSelect').value;
+            if (!signerName) return;
+            openConfirmModal({
+              title: 'Execute Digital Enrollment Signature',
+              message: 'Seal binding e-signature from "' + signerName + '" for ' + fmtMoney(ctx.contract.netContractAmount) + ' (' + planLabel(chosenPlan) + ') and issue the ' + fmtMoney(ctx.contract.requiredDepositAmount) + ' FIN deposit invoice?',
+              meta: 'Command: edu.admissions.executeEnrollmentContract · idempotencyKey: sign-' + ctx.refCode,
+              okText: 'Execute Signature',
+              onConfirm: async function () {
+                var nowIso = new Date().toISOString();
+                ctx.contract.signedGuardianOrStudentName = signerName;
+                ctx.contract.signedAt = nowIso;
+                ctx.contract.paymentPlanChoice = chosenPlan;
+                ctx.contract.status = 'SIGNED_AWAITING_DEPOSIT';
+                ctx.contract.version = (ctx.contract.version || 1) + 1;
+                if (!ctx.contract.depositInvoiceId) {
+                  var newInvId = 'inv-dep-' + (state.invoices.length + 10);
+                  var newInv = {
+                    id: newInvId,
+                    invoiceNumber: 'INV-DEP-2026-00' + (state.invoices.length + 1),
+                    type: 'ENROLLMENT_DEPOSIT',
+                    partnerName: signerName + ' (' + ctx.personName + ')',
+                    customerName: signerName,
+                    totalAmount: ctx.contract.requiredDepositAmount,
+                    openAmount: ctx.contract.requiredDepositAmount,
+                    currency: 'USD',
+                    status: 'ISSUED',
+                    eInvoiceClearanceStatus: 'NOT_REQUIRED',
+                    dueDate: '2027-01-15'
+                  };
+                  state.invoices.push(newInv);
+                  ctx.contract.depositInvoiceId = newInvId;
+                  rebuildMaps();
+                }
+                await persistEntityUpdate('EduEnrollmentContract', ctx.contract.id, {
+                  signedGuardianOrStudentName: signerName,
+                  signedAt: nowIso,
+                  paymentPlanChoice: chosenPlan,
+                  status: 'SIGNED_AWAITING_DEPOSIT',
+                  version: ctx.contract.version
+                });
+                toast('Digital contract signed. Deposit invoice ready for settlement.', 'success');
+                renderAll();
+              }
+            });
+          });
+        }
+
+        function handleSettleDeposit() {
+          if (!ctx.contract) return;
+          openConfirmModal({
+            title: 'Record FIN Deposit Settlement',
+            message: 'Mark ' + fmtMoney(ctx.contract.requiredDepositAmount) + ' enrollment deposit as PAID for ' + ctx.personName + ' and activate the ' + planLabel(ctx.contract.paymentPlanChoice) + '?',
+            meta: 'Event: fin.invoice.settled.v1 -> transitions EduEnrollmentContract to ACTIVE_EXECUTED',
+            okText: 'Confirm Deposit Paid',
+            onConfirm: async function () {
+              ctx.contract.depositStatus = 'PAID';
+              ctx.contract.status = 'ACTIVE_EXECUTED';
+              ctx.contract.version = (ctx.contract.version || 1) + 1;
+              if (ctx.invoice) {
+                ctx.invoice.status = 'PAID';
+                ctx.invoice.openAmount = 0;
+                ctx.invoice.eInvoiceClearanceStatus = 'CLEARED';
+                await persistEntityUpdate('FinInvoice', ctx.invoice.id, { status: 'PAID', openAmount: 0 });
+              }
+              if (ctx.paymentIntent) {
+                ctx.paymentIntent.status = 'SETTLED';
+              }
+              if (ctx.subscription) {
+                ctx.subscription.status = 'ACTIVE';
+              }
+              await persistEntityUpdate('EduEnrollmentContract', ctx.contract.id, {
+                depositStatus: 'PAID',
+                status: 'ACTIVE_EXECUTED',
+                version: ctx.contract.version
+              });
+              toast('Deposit settled in FIN; contract is now ACTIVE_EXECUTED.', 'success');
+              renderAll();
+            }
+          });
+        }
+
+        var depInline = document.getElementById('btnSettleDepositInline');
+        if (depInline) depInline.addEventListener('click', handleSettleDeposit);
+        var depRail = document.getElementById('btnSettleFinRail');
+        if (depRail) depRail.addEventListener('click', handleSettleDeposit);
+
+        var reissueBtn = document.getElementById('btnReissueContract');
+        if (reissueBtn && ctx.contract) {
+          reissueBtn.addEventListener('click', function () {
+            openConfirmModal({
+              title: 'Re-Issue Declined Contract',
+              message: 'Reset ' + ctx.personName + ' contract status from DECLINED_EXPIRED back to ISSUED for family review?',
+              meta: 'Updates EduEnrollmentContract.status = ISSUED · expectedVersion: ' + (ctx.contract.version || 1),
+              okText: 'Re-Issue Contract',
+              onConfirm: async function () {
+                ctx.contract.status = 'ISSUED';
+                ctx.contract.version = (ctx.contract.version || 1) + 1;
+                await persistEntityUpdate('EduEnrollmentContract', ctx.contract.id, { status: 'ISSUED', version: ctx.contract.version });
+                toast('Contract re-issued to household.', 'success');
+                renderAll();
+              }
+            });
+          });
+        }
+
+        var promoteBtn = document.getElementById('btnPromoteToSis');
+        if (promoteBtn && ctx.canPromoteToSis) {
+          promoteBtn.addEventListener('click', function () {
+            var newStuNum = 'STU-2026-' + String(8850 + state.students.length);
+            openConfirmModal({
+              title: 'Promote to #161 SIS (Idempotent Matriculation)',
+              message: 'Emit edu.admissions.matriculated.v1 for ' + ctx.personName + ' (' + ctx.refCode + ')? This provisions canonical EduStudentProfile (' + newStuNum + ') and EduGuardianLink with zero re-keying.',
+              meta: 'Command: edu.admissions.matriculateToSis · idempotencyKey: sis-' + ctx.refCode + ' · expectedVersion: ' + (ctx.app ? ctx.app.version : 1),
+              okText: 'Promote to #161 SIS',
+              onConfirm: async function () {
+                var newStuId = 'stu-mat-' + Date.now();
+                var nameParts = ctx.personName.split(/\s+/);
+                var newStu = {
+                  id: newStuId,
+                  studentNumber: newStuNum,
+                  firstName: nameParts[0] || ctx.personName,
+                  lastName: nameParts.slice(1).join(' ') || 'Student',
+                  gradeLevelOrYear: 'Incoming (' + (ctx.prog ? ctx.prog.code : 'EDU') + ')',
+                  enrollmentStatus: 'MATRICULATED_INCOMING',
+                  ferpaDirectoryOptOut: false,
+                  academicStanding: 'GOOD_STANDING',
+                  specialProgramCodes: ctx.inq && ctx.inq.priorityFlags ? ctx.inq.priorityFlags : []
+                };
+                if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                  var created = await window.rapiderApi.create('EduStudentProfile', newStu);
+                  if (created && created.id) newStu.id = created.id;
+                }
+                state.students.push(newStu);
+                if (ctx.billingContact) {
+                  state.guardianLinks.push({
+                    id: 'gl-mat-' + Date.now(),
+                    studentId: newStu.id,
+                    relationshipType: 'GUARDIAN',
+                    householdTier: 'PRIMARY',
+                    phoneE164: ctx.billingContact.phoneE164 || '',
+                    email: ctx.billingContact.email || '',
+                    hasCustody: true,
+                    pickupAuthorized: true,
+                    nonContactRestriction: false,
+                    portalAccessEnabled: true,
+                    feeSplitPercent: 100
+                  });
+                }
+                if (ctx.app) {
+                  ctx.app.matriculatedStudentId = newStu.id;
+                  ctx.app.stage = 'MATRICULATED';
+                  ctx.app.version = (ctx.app.version || 1) + 1;
+                  await persistEntityUpdate('EduApplication', ctx.app.id, {
+                    matriculatedStudentId: newStu.id,
+                    stage: 'MATRICULATED',
+                    version: ctx.app.version
+                  });
+                }
+                if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+                  try {
+                    await window.rapiderApi.startWorkflow('enrollmentContractDepositAndSisMatriculationWorkflow', {
+                      applicationId: ctx.app ? ctx.app.id : null,
+                      contractId: ctx.contract ? ctx.contract.id : null,
+                      studentNumber: newStuNum
+                    });
+                  } catch (_) {}
+                }
+                rebuildMaps();
+                toast('Promoted ' + ctx.personName + ' to #161 SIS as ' + newStuNum + '.', 'success');
+                renderAll();
+              }
+            });
+          });
+        }
+      }
+
+      function answerAiPrompt(promptText) {
+        var ctx = resolveActiveContext();
+        var box = document.getElementById('aiResponseBox');
+        if (!ctx) {
+          box.textContent = 'No active decision or contract record selected.';
+          return;
+        }
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              route: 'contract-decision-detail',
+              recordRef: ctx.refCode,
+              prompt: promptText
+            });
+          } catch (_) {}
+        }
+
+        var q = String(promptText || '').toLowerCase();
+        var lines = [];
+        lines.push('<strong>Audit Summary · ' + esc(ctx.personName) + ' (' + esc(ctx.refCode) + ')</strong>');
+
+        if (q.indexOf('embargo') > -1 || q.indexOf('dean') > -1) {
+          if (ctx.decision) {
+            lines.push('• Embargo State: <strong>' + esc(ctx.decision.embargoStatus) + '</strong> (Portal release: ' + esc(fmtDateTime(ctx.decision.portalReleaseAt)) + ').');
+            lines.push('• Approving Authority: <strong>' + esc(ctx.approver ? ctx.approver.preferredName : 'Pending Dean Home WorkItem') + '</strong>.');
+          } else {
+            lines.push('• K-12 Annual Re-Enrollment agreements bypass the new-admit embargo gate and target active #161 households directly.');
+          }
+        } else if (q.indexOf('fin') > -1 || q.indexOf('invoice') > -1 || q.indexOf('subscription') > -1) {
+          lines.push('• Deposit Status: <strong>' + esc(ctx.contract ? ctx.contract.depositStatus : 'NO CONTRACT') + '</strong>' + (ctx.invoice ? (' · Invoice ' + esc(ctx.invoice.invoiceNumber) + ' (' + esc(fmtMoney(ctx.invoice.totalAmount)) + ' ' + esc(ctx.invoice.status) + ')') : '') + '.');
+          lines.push('• Payment Intent: ' + (ctx.paymentIntent ? (esc(ctx.paymentIntent.providerRef) + ' · ' + esc(ctx.paymentIntent.status)) : 'None settled yet') + '.');
+          lines.push('• Tuition Subscription: ' + (ctx.subscription ? (esc(ctx.subscription.subscriptionNumber) + ' (' + esc(ctx.subscription.planName) + ', ' + esc(ctx.subscription.status) + ')') : 'Not provisioned yet') + '.');
+        } else if (q.indexOf('condition') > -1 || q.indexOf('i-20') > -1 || q.indexOf('melt') > -1) {
+          lines.push('• Offer Conditions Cleared: <strong>' + (ctx.conditionsCleared ? 'Yes' : 'No') + '</strong>' + (ctx.decision ? (' (' + esc(ctx.decision.conditionsSummary) + ')') : '') + '.');
+          var pendingItems = ctx.checklists.filter(function (i) { return i.status !== 'VERIFIED' && i.status !== 'WAIVED'; });
+          lines.push('• Pending Post-Offer / Melt Items: <strong>' + pendingItems.length + '</strong>' + (pendingItems.length > 0 ? (' — ' + pendingItems.map(function (i) { return esc(i.itemCode + ' (' + i.status + ')'); }).join(', ')) : ' (all cleared)') + '.');
+        } else {
+          if (ctx.decision) {
+            var gross = Number(ctx.decision.grossTuitionAmount || 0);
+            var merit = Number(ctx.decision.meritScholarshipAmount || 0);
+            var need = Number(ctx.decision.needGrantAmount || 0);
+            var net = Number(ctx.decision.netTuitionAmount || 0);
+            lines.push('• Net Tuition Arithmetic: ' + esc(fmtMoney(gross)) + ' − ' + esc(fmtMoney(merit)) + ' merit − ' + esc(fmtMoney(need)) + ' need = <strong>' + esc(fmtMoney(net)) + '</strong> (' + (Math.abs((gross - merit - need) - net) < 0.01 ? 'Verified Decimal128' : 'Mismatch') + ').');
+          }
+          lines.push('• Contract &amp; Deposit: ' + (ctx.contract ? (esc(ctx.contract.status) + ' · Deposit ' + esc(ctx.contract.depositStatus)) : 'No contract issued') + '.');
+          lines.push('• #161 SIS Readiness: ' + (ctx.alreadyMatriculated ? ('Matriculated as ' + esc(ctx.matriculatedProfile.studentNumber)) : (ctx.canPromoteToSis ? 'All 4 gates satisfied — ready to promote.' : 'Blocked until contract executed, deposit settled, and conditions cleared.')));
+        }
+        box.innerHTML = lines.join('<br/>');
+      }
+
+      function bindStaticEvents() {
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          document.getElementById('suiteSidebar').classList.add('open');
+          document.getElementById('sidebarShade').classList.add('open');
+        });
+        document.getElementById('sidebarShade').addEventListener('click', function () {
+          document.getElementById('suiteSidebar').classList.remove('open');
+          document.getElementById('sidebarShade').classList.remove('open');
+        });
+        document.getElementById('brandHomeBtn').addEventListener('click', function () {
+          navigateTo('admissions-pulse');
+        });
+
+        document.getElementById('btnBackToList').addEventListener('click', function () {
+          var backInfo = detectBackTarget(resolveActiveContext());
+          navigateTo(backInfo.route);
+        });
+
+        document.getElementById('recordSwitcherSelect').addEventListener('change', function (e) {
+          state.selectedKey = e.target.value;
+          renderAll();
+        });
+
+        document.querySelectorAll('.perspective-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.viewPerspective = btn.getAttribute('data-perspective') || 'staff';
+            document.querySelectorAll('.perspective-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderAll();
+          });
+        });
+
+        document.getElementById('btnPrintLetter').addEventListener('click', function () {
+          window.print();
+        });
+
+        document.getElementById('btnEditPackage').addEventListener('click', function () {
+          var ctx = resolveActiveContext();
+          if (!ctx) return;
+          if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+            window.rapiderApi.showPageDrawer({
+              route: 'decision-contract-drawer',
+              title: 'Stage Decision / Issue Contract',
+              payload: {
+                id: ctx.contract ? ctx.contract.id : (ctx.decision ? ctx.decision.id : null),
+                applicationId: ctx.app ? ctx.app.id : null,
+                mode: ctx.contract ? 'contract' : 'decision'
+              }
+            });
+            return;
+          }
+          openPackageModal(ctx, ctx.decision ? 'decision' : 'contract');
+        });
+
+        document.getElementById('tabPkgDecision').addEventListener('click', function () { switchPackageTab('decision'); });
+        document.getElementById('tabPkgContract').addEventListener('click', function () { switchPackageTab('contract'); });
+
+        ['pkgGross', 'pkgMerit', 'pkgNeed'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updateLiveAidCalc);
+        });
+
+        document.getElementById('packageDecisionForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var ctx = resolveActiveContext();
+          if (!ctx) return;
+          var net = updateLiveAidCalc();
+          if (net < 0) {
+            toast('Net tuition cannot be negative (gross - merit - need >= $0.00).', 'error');
+            return;
+          }
+          var saveBtn = document.getElementById('btnSaveDecisionPkg');
+          var origHtml = saveBtn.innerHTML;
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+          try {
+            var patch = {
+              decisionOutcome: document.getElementById('pkgOutcome').value,
+              aidBudgetId: document.getElementById('pkgBudget').value,
+              grossTuitionAmount: Number(document.getElementById('pkgGross').value || 0),
+              meritScholarshipAmount: Number(document.getElementById('pkgMerit').value || 0),
+              needGrantAmount: Number(document.getElementById('pkgNeed').value || 0),
+              netTuitionAmount: net,
+              embargoStatus: document.getElementById('pkgEmbargo').value,
+              conditionsSummary: document.getElementById('pkgConditions').value.trim()
+            };
+            if (ctx.decision) {
+              Object.assign(ctx.decision, patch);
+              ctx.decision.version = (ctx.decision.version || 1) + 1;
+              await persistEntityUpdate('EduAdmissionDecision', ctx.decision.id, patch);
+            } else {
+              var newDec = Object.assign({
+                id: 'dec-' + Date.now(),
+                applicationId: ctx.app ? ctx.app.id : null,
+                approvedByEmployeeId: 'emp-elena',
+                conditionsCleared: patch.decisionOutcome !== 'ADMIT_CONDITIONAL',
+                currency: 'USD',
+                portalReleaseAt: new Date().toISOString(),
+                replyDeadlineAt: '2027-01-15T23:59:00Z',
+                version: 1
+              }, patch);
+              state.decisions.push(newDec);
+              rebuildMaps();
+            }
+            document.getElementById('packageModal').classList.remove('open');
+            toast('Decision & Decimal128 aid package saved.', 'success');
+            renderAll();
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = origHtml;
+          }
+        });
+
+        document.getElementById('packageContractForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var ctx = resolveActiveContext();
+          if (!ctx) return;
+          if (ctx.contract && ctx.contract.status === 'ACTIVE_EXECUTED') {
+            toast('Signed ACTIVE_EXECUTED contracts are immutable.', 'warning');
+            return;
+          }
+          var saveBtn = document.getElementById('btnSaveContractPkg');
+          var origHtml = saveBtn.innerHTML;
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+          try {
+            var patch = {
+              contractType: document.getElementById('ctrType').value,
+              paymentPlanChoice: document.getElementById('ctrPlan').value,
+              netContractAmount: Number(document.getElementById('ctrNetAmount').value || 0),
+              requiredDepositAmount: Number(document.getElementById('ctrDepositAmount').value || 0),
+              billingContactId: document.getElementById('ctrContact').value,
+              depositStatus: document.getElementById('ctrDepositStatus').value
+            };
+            if (ctx.contract) {
+              Object.assign(ctx.contract, patch);
+              ctx.contract.version = (ctx.contract.version || 1) + 1;
+              await persistEntityUpdate('EduEnrollmentContract', ctx.contract.id, patch);
+            } else {
+              var newCtr = Object.assign({
+                id: 'ctr-' + Date.now(),
+                applicationId: ctx.app ? ctx.app.id : null,
+                returningStudentId: null,
+                currency: 'USD',
+                status: 'ISSUED',
+                version: 1
+              }, patch);
+              state.contracts.push(newCtr);
+              rebuildMaps();
+              state.selectedKey = 'ctr:' + newCtr.id;
+            }
+            document.getElementById('packageModal').classList.remove('open');
+            toast('Enrollment contract terms saved.', 'success');
+            renderAll();
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = origHtml;
+          }
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-close-modal');
+            var modal = document.getElementById(targetId);
+            if (modal) modal.classList.remove('open');
+          });
+        });
+
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          document.getElementById('askRapiderDrawer').classList.add('open');
+        });
+        document.querySelectorAll('[data-action="close-ai"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById('askRapiderDrawer').classList.remove('open');
+          });
+        });
+        document.querySelectorAll('.ai-chip-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            answerAiPrompt(btn.getAttribute('data-ai-prompt'));
+          });
+        });
+        document.getElementById('aiQueryForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = document.getElementById('aiQueryInput').value.trim();
+          if (val) answerAiPrompt(val);
+        });
+
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmCloseBtn').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var fn = state.pendingConfirmFn;
+          if (!fn) {
+            closeConfirmModal();
+            return;
+          }
+          var okBtn = document.getElementById('rapiderConfirmOkBtn');
+          okBtn.disabled = true;
+          try {
+            await fn();
+          } finally {
+            okBtn.disabled = false;
+            closeConfirmModal();
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('EDU_DECISION_CONTRACT_UPDATED', function () {
+            fetchAllData().then(renderAll);
+          });
+        }
+      }
+
+      async function init() {
+        bindStaticEvents();
+        await fetchAllData();
+        renderAll();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
