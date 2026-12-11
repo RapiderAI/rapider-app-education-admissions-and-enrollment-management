@@ -1,0 +1,3346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applications &amp; Checklists — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-hover: #a63547;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mr-1 { margin-right: 4px; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: #f6f7fb; color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8f9fc;
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page {
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 26px 30px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .head-left { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8f9fc; border-color: #d6dce9; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-danger, .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn-danger:hover, .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { height: 26px; padding: 0 8px; font-size: 11.5px; border-radius: 6px; }
+    .btn-icon { width: 30px; padding: 0; }
+    .btn-icon-xs { width: 26px; padding: 0; }
+    .btn-danger-outline { color: var(--danger); border-color: #f3cdd3; background: #fff9fa; }
+    .btn-danger-outline:hover { background: var(--danger-bg); border-color: #e6aeb8; }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Dark-Surface Stage Flow Hero */
+    .pipeline-hero {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid #2f3454;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pipeline-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7b1f4;
+      margin-bottom: 4px;
+    }
+    .hero-readiness {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--hero-muted);
+    }
+    .hero-readiness strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .hero-readiness-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--hero-border);
+    }
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-flow-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stage-flow-strip.extended {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .stage-step {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 11px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .stage-step:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(183, 177, 244, 0.45);
+    }
+    .stage-step.active {
+      background: rgba(104, 84, 223, 0.34);
+      border-color: #a99cf6;
+    }
+    .stage-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .stage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .stage-step-count {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .stage-step-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.68);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* NL Cohort Query Bar (ADM-023) */
+    .nl-bar {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nl-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nl-input-wrap {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #d7ddeb;
+      border-radius: 9px;
+      padding: 0 12px;
+      height: 38px;
+      background: #fafbfe;
+    }
+    .nl-input-wrap i { color: var(--primary); font-size: 13px; flex-shrink: 0; }
+    .nl-input-wrap input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+    .nl-presets {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .nl-preset-btn {
+      border: 1px solid var(--line);
+      background: #f8f9fc;
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nl-preset-btn:hover {
+      background: var(--primary-soft);
+      border-color: #d6cefa;
+      color: var(--primary-ink);
+    }
+
+    /* Workbench Panel */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      min-width: 0;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: #f2f4f9;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .view-btn:hover { color: var(--ink); }
+    .view-btn.active {
+      background: var(--paper);
+      color: var(--primary-ink);
+      border-color: var(--line);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .toggle-pill:hover { color: var(--ink); background: #f8f9fc; }
+    .toggle-pill.active {
+      background: var(--info-bg);
+      border-color: #b7d2f2;
+      color: var(--info);
+    }
+
+    .filter-select {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #d7ddeb;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid #d7ddeb;
+      background: var(--paper);
+      min-width: 220px;
+    }
+    .search-box i { color: var(--muted); font-size: 12.5px; flex-shrink: 0; }
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f8f9fc;
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .active-filters-bar.visible { display: flex; }
+    .active-filters-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 2px;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      border: 1px solid #dbd3fa;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary-ink);
+      padding: 0 2px;
+      font-size: 11px;
+      line-height: 1;
+    }
+    .btn-clear-all {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--primary-ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 6px;
+    }
+    .btn-clear-all:hover { text-decoration: underline; }
+
+    /* Kanban Board & Fallback Lanes */
+    .kanban-view-wrap { width: 100%; }
+    rapider-kanban { display: block; width: 100%; }
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(236px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      align-items: start;
+    }
+    .kanban-grid.extended {
+      grid-template-columns: repeat(8, minmax(236px, 1fr));
+    }
+    .kanban-lane {
+      background: #f8f9fc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .kanban-lane.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .kanban-lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .kanban-lane-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .lane-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .lane-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+    .kanban-lane-empty {
+      border: 1px dashed #d3dae8;
+      border-radius: 9px;
+      padding: 18px 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Kanban Card */
+    .app-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+    .app-card:hover { border-color: #c8d0e4; }
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .app-card-code {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      letter-spacing: 0.02em;
+    }
+    .app-card-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+    .app-card-link:hover .app-card-name,
+    .app-card-link:hover .app-card-code {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .app-card-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .app-card-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .checklist-box {
+      background: #fafbfe;
+      border: 1px solid var(--soft-line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .checklist-box:hover { border-color: #d6cefa; background: #f7f5ff; }
+    .checklist-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .checklist-box-head strong { color: var(--ink); }
+    .checklist-track {
+      height: 5px;
+      border-radius: 99px;
+      background: #e5e9f4;
+      overflow: hidden;
+    }
+    .checklist-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+    .checklist-fill.ok { background: var(--ok); }
+    .checklist-fill.warn { background: var(--warn); }
+    .checklist-fill.danger { background: var(--danger); }
+
+    .fee-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--soft-line);
+    }
+    .stage-move-select {
+      height: 26px;
+      max-width: 122px;
+      padding: 0 6px;
+      border: 1px solid #d7ddeb;
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Checklist Table View */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+    table.apps-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 13px;
+    }
+    table.apps-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: #f8f9fc;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    table.apps-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--soft-line);
+      vertical-align: middle;
+    }
+    table.apps-table tbody tr:last-child td { border-bottom: 0; }
+    table.apps-table tbody tr:hover { background: #fafbfe; }
+    .primary-id-link {
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .primary-id-link:hover { color: var(--primary); text-decoration: underline; }
+    .cell-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      border: 1px dashed #d6dce9;
+      border-radius: 12px;
+      background: #fafbfe;
+    }
+    .empty-state.visible { display: block; }
+    .empty-state-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: inline-grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .empty-state h2 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+    .empty-state p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+
+    /* Drawers & Modals */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 540px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(23, 33, 55, 0.14);
+    }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 75;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 640px;
+      max-width: 100%;
+      max-height: 90vh;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 42px rgba(23, 33, 55, 0.22);
+      overflow: hidden;
+    }
+    .modal-card.compact { width: 450px; padding: 20px; }
+    .modal-head-bar {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head-bar h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-danger-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-desc { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d7ddeb;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #fafbfe;
+      cursor: pointer;
+    }
+
+    .checklist-item-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafbfe;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .checklist-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .checklist-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ai-notice {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid #dbd3fa;
+      font-size: 12px;
+      color: var(--primary-ink);
+      line-height: 1.45;
+    }
+    .ai-brief-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fafbfe;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .ai-brief-card ul { margin: 8px 0 0; padding-left: 18px; }
+    .ai-brief-card li { margin-bottom: 5px; }
+
+    .batch-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fafbfe;
+      font-size: 12.5px;
+    }
+
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(23, 33, 55, 0.22);
+    }
+
+    @media (max-width: 1280px) {
+      .stage-flow-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stage-flow-strip.extended { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      aside.sidebar {
+        position: fixed;
+        left: -240px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; }
+      .shade.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px; }
+      .stage-flow-strip, .stage-flow-strip.extended { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link" href="#/admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link" href="#/inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link active" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link" href="#/holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link" href="#/decisions-aid">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link" href="#/contracts-deposits">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link" href="#/melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link" href="#/yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        <span>Fall 2026 &amp; AY 2026–27 · #161 SIS Synced</span>
+      </div>
+    </aside>
+
+    <div class="shade" id="mobileShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="open-menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="eyebrow">
+              <i class="fas fa-clipboard-check"></i>
+              <span>NORTHBRIDGE EDUCATION · REVIEW &amp; DECISIONS</span>
+            </div>
+            <h1 class="page-title">Applications &amp; Checklists</h1>
+            <p class="subtitle">Track multi-round applications across pre-decision checklists, fee waivers, and holistic reader bins.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnImportBatch" data-action="open-import">
+              <i class="fas fa-file-import"></i><span>Import External Batch</span>
+            </button>
+            <button type="button" class="btn" id="btnOpenNudgeModal" data-action="open-nudges">
+              <i class="fas fa-paper-plane"></i><span>Draft Checklist Nudges</span>
+            </button>
+            <button type="button" class="btn" id="btnAskRapider" data-action="open-ai">
+              <i class="fas fa-wand-magic-sparkles"></i><span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnNewApplication" data-action="new-application" style="color: #ffffff !important;">
+              <i class="fas fa-plus"></i><span>New Application</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dark-Surface Stage Flow & Readiness Strip -->
+        <section class="pipeline-hero" aria-label="Application pipeline stage summary">
+          <div class="pipeline-hero-top">
+            <div>
+              <div class="hero-kicker">FALL-2026 &amp; AY-2026-27 · MULTI-ROUND APPLICATION PIPELINE</div>
+              <div class="hero-readiness">
+                <span>Complete &amp; In Review: <strong class="tabular" id="heroCompletionRate">0 / 0 (0.0%)</strong></span>
+                <span class="hero-readiness-sep" aria-hidden="true"></span>
+                <span>Checklist / Fee Blockers: <strong class="tabular" id="heroBlockerCount">0</strong></span>
+                <span class="hero-readiness-sep" aria-hidden="true"></span>
+                <span>International F-1: <strong class="tabular" id="heroVisaCount">0</strong></span>
+              </div>
+            </div>
+            <div class="hero-controls">
+              <button type="button" class="btn btn-hero-ghost btn-sm" id="btnToggleExtendedStages" data-action="toggle-extended-stages" style="color: #ffffff !important;">
+                <i class="fas fa-layer-group"></i><span id="extendedStagesLabel">Show Released / Withdrawn (0)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-flow-strip" id="stageFlowStrip" role="group" aria-label="Pipeline stage filters">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- Natural-Language Cohort Query Bar (ADM-023) -->
+        <section class="nl-bar" id="nlQueryBar" aria-label="Natural language cohort query builder">
+          <form class="nl-form" id="nlQueryForm">
+            <div class="nl-input-wrap">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <input type="text" id="nlQueryInput" placeholder='Ask Rapider Filter — e.g. "Early Action applicants in Committee" or "Blocked awaiting checklist"' aria-label="Natural language filter query" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="btnApplyNlQuery" style="color: #ffffff !important;">
+              <i class="fas fa-filter"></i><span>Translate to Filters</span>
+            </button>
+          </form>
+          <div class="nl-presets">
+            <span>Quick queries:</span>
+            <button type="button" class="nl-preset-btn" data-action="nl-preset" data-query="Early Action applicants in Committee">Early Action in Committee</button>
+            <button type="button" class="nl-preset-btn" data-action="nl-preset" data-query="Blocked awaiting checklist">Blocked awaiting checklist</button>
+            <button type="button" class="nl-preset-btn" data-action="nl-preset" data-query="F-1 Visa required">F-1 Visa required</button>
+            <button type="button" class="nl-preset-btn" data-action="nl-preset" data-query="Unpaid fee waiver needed">Unpaid fee / waiver needed</button>
+          </div>
+        </section>
+
+        <!-- Dual-View Workbench Panel -->
+        <section class="panel workbench-panel" aria-label="Applications Kanban and Checklist Table">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="view-switch" role="group" aria-label="View mode switcher">
+                <button type="button" class="view-btn active" id="btnViewKanban" data-action="set-view" data-view="kanban" aria-pressed="true">
+                  <i class="fas fa-columns"></i><span>Kanban Board</span>
+                </button>
+                <button type="button" class="view-btn" id="btnViewTable" data-action="set-view" data-view="table" aria-pressed="false">
+                  <i class="fas fa-table"></i><span>Checklist Table</span>
+                </button>
+              </div>
+              <button type="button" class="toggle-pill" id="btnVisaToggle" data-action="toggle-visa" aria-pressed="false">
+                <i class="fas fa-passport"></i><span>F-1 Visa Only</span>
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              <select id="filterRound" class="filter-select" aria-label="Filter by round type">
+                <option value="ALL">All Rounds</option>
+                <option value="EARLY_DECISION">Early Decision</option>
+                <option value="EARLY_ACTION">Early Action</option>
+                <option value="REGULAR_DECISION">Regular Decision</option>
+                <option value="ROLLING">Rolling</option>
+                <option value="TRANSFER">Transfer</option>
+                <option value="K12_STANDARD">K-12 Standard</option>
+              </select>
+              <select id="filterBin" class="filter-select" aria-label="Filter by reader bin">
+                <option value="ALL">All Reader Bins</option>
+                <option value="NONE">Unassigned (Pre-Read)</option>
+                <option value="FIRST_READ">First Read</option>
+                <option value="SECOND_READ">Second Read</option>
+                <option value="COMMITTEE">Committee</option>
+                <option value="DEAN_FINAL">Dean Final</option>
+              </select>
+              <select id="filterFee" class="filter-select" aria-label="Filter by fee status">
+                <option value="ALL">All Fee Statuses</option>
+                <option value="PAID">Fee Paid</option>
+                <option value="WAIVED">Fee Waived</option>
+                <option value="UNPAID">Fee Unpaid</option>
+              </select>
+              <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="searchInput" placeholder="Search App #, applicant, program..." aria-label="Search applications" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar -->
+          <div id="activeFilterTagsBar" class="active-filters-bar" aria-live="polite"></div>
+
+          <!-- Kanban Board View -->
+          <div id="kanbanViewContainer" class="kanban-view-wrap">
+            <rapider-kanban
+              id="applicationsKanban"
+              scroll-mode="page"
+              layout-mode="scroll"
+              active-group-by-field="stage"
+              hidden>
+            </rapider-kanban>
+            <div id="kanbanFallbackBoard" class="kanban-grid" aria-label="Applications stage Kanban board"></div>
+          </div>
+
+          <!-- Checklist Table View -->
+          <div id="tableViewContainer" hidden>
+            <div class="table-wrap">
+              <table class="apps-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Application &amp; Applicant</th>
+                    <th scope="col">Program, Term &amp; Round</th>
+                    <th scope="col">Pre-Decision Checklist</th>
+                    <th scope="col">Fee &amp; FIN Invoice</th>
+                    <th scope="col">Stage &amp; Reader Bin</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applicationsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyStateBox" class="empty-state" aria-live="polite">
+            <div class="empty-state-icon"><i class="fas fa-folder-open"></i></div>
+            <h2 id="emptyStateTitle">No applications match the active round, bin, or checklist filter</h2>
+            <p id="emptyStateDesc">Adjust filters or clear active tags to inspect all applications across the cycle.</p>
+            <button type="button" class="btn btn-primary" id="btnEmptyClear" data-action="clear-all-filters" style="color: #ffffff !important;">
+              <i class="fas fa-rotate-left"></i><span>Clear all filters</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Checklist Inspector & Document Verification Drawer (ADM-006 & ADM-007) -->
+  <div class="drawer-backdrop" id="checklistDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="checklistDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="checklistDrawerTitle">Pre-Decision Checklist</h2>
+          <div id="checklistDrawerSub" style="font-size:12px;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-icon" id="btnCloseChecklistDrawer" data-action="close-checklist-drawer" aria-label="Close checklist drawer">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="drawer-body" id="checklistDrawerBody"></div>
+      <div class="drawer-foot">
+        <a class="btn btn-sm" id="checklistDrawerDossierLink" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Open Split-Screen Dossier</span>
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" id="btnChecklistDone" data-action="close-checklist-drawer" style="color: #ffffff !important;">
+          <span>Done</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Application Drawer -->
+  <div class="drawer-backdrop" id="applicationDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="appDrawerTitle">
+      <div class="drawer-head">
+        <h2 id="appDrawerTitle">New Application Record</h2>
+        <button type="button" class="btn btn-sm btn-icon" id="btnCloseAppDrawer" data-action="close-app-drawer" aria-label="Close application drawer">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="applicationForm" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="drawer-body">
+          <div class="field">
+            <label for="appInquirySelect">Prospective Applicant (EduAdmissionsInquiry)</label>
+            <select id="appInquirySelect" required></select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="appProgramSelect">Academic Program</label>
+              <select id="appProgramSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="appTermSelect">Intake Term</label>
+              <select id="appTermSelect" required></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="appRoundSelect">Admission Round</label>
+              <select id="appRoundSelect" required>
+                <option value="EARLY_DECISION">EARLY_DECISION</option>
+                <option value="EARLY_ACTION">EARLY_ACTION</option>
+                <option value="REGULAR_DECISION">REGULAR_DECISION</option>
+                <option value="ROLLING">ROLLING</option>
+                <option value="TRANSFER">TRANSFER</option>
+                <option value="K12_STANDARD">K12_STANDARD</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="appFeeStatusSelect">Application Fee ($75.00)</label>
+              <select id="appFeeStatusSelect" required>
+                <option value="UNPAID">UNPAID</option>
+                <option value="PAID">PAID</option>
+                <option value="WAIVED">WAIVED</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="appStageSelect">Pipeline Stage</label>
+              <select id="appStageSelect" required>
+                <option value="STARTED">STARTED</option>
+                <option value="AWAITING_CHECKLIST">AWAITING_CHECKLIST</option>
+                <option value="COMPLETE_READY_FOR_REVIEW">COMPLETE_READY_FOR_REVIEW</option>
+                <option value="IN_COMMITTEE">IN_COMMITTEE</option>
+                <option value="DECISION_STAGED">DECISION_STAGED</option>
+                <option value="DECISION_RELEASED">DECISION_RELEASED</option>
+                <option value="MATRICULATED">MATRICULATED</option>
+                <option value="WITHDRAWN">WITHDRAWN</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="appBinSelect">Reader Bin</label>
+              <select id="appBinSelect" required>
+                <option value="NONE">NONE</option>
+                <option value="FIRST_READ">FIRST_READ</option>
+                <option value="SECOND_READ">SECOND_READ</option>
+                <option value="COMMITTEE">COMMITTEE</option>
+                <option value="DEAN_FINAL">DEAN_FINAL</option>
+              </select>
+            </div>
+          </div>
+          <label class="check-pill">
+            <input type="checkbox" id="appVisaCheckbox" />
+            <span>Requires International Student Visa (F-1 / I-20 Tracking)</span>
+          </label>
+          <div class="ai-notice">
+            <i class="fas fa-shield-alt"></i>
+            <strong> Checklist Gate:</strong> Applications cannot enter <code>COMPLETE_READY_FOR_REVIEW</code> until fee status is <code>PAID</code> or <code>WAIVED</code> and all required <code>PRE_DECISION</code> checklist items clear.
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <button type="button" class="btn btn-sm" id="btnCancelAppDrawer" data-action="close-app-drawer">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btnSaveApplication" style="color: #ffffff !important;">
+            <i class="fas fa-check"></i><span>Save Application</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import External Batch Modal (ADM-009) -->
+  <div class="modal-backdrop" id="importBatchModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="importBatchTitle">
+      <div class="modal-head-bar">
+        <h3 id="importBatchTitle"><i class="fas fa-file-import" style="color:var(--primary);margin-right:6px;"></i>Import External Batch (Common App / Test Scores / Transcripts)</h3>
+        <button type="button" class="btn btn-sm btn-icon" id="btnCloseImportModal" data-action="close-import-modal" aria-label="Close import modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="importFeedSelect">External Ingestion Feed</label>
+          <select id="importFeedSelect">
+            <option value="COMMON_APP">Common App 2026–27 SFTP Payload (3 records)</option>
+            <option value="PARCHMENT">Parchment Official Electronic Transcripts (2 records)</option>
+            <option value="COLLEGE_BOARD">College Board SAT / AP Score Roster (2 records)</option>
+          </select>
+        </div>
+        <div class="ai-notice">
+          <i class="fas fa-fingerprint"></i>
+          <strong> Deterministic Matching (ADM-009):</strong> Matches incoming records using normalized <code>email + DOB + full name</code> before creating new <code>EduApplication</code> rows or reconciling missing <code>EduApplicationChecklistItem</code> items.
+        </div>
+        <div id="importPreviewList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-sm" id="btnCancelImportModal" data-action="close-import-modal">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnExecuteImportBatch" data-action="execute-import-batch" style="color: #ffffff !important;">
+          <i class="fas fa-check-double"></i><span>Import &amp; Reconcile Batch</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grounded AI Missing-Item Nudge Drafter Modal (ADM-022) -->
+  <div class="modal-backdrop" id="nudgeDrafterModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nudgeModalTitle">
+      <div class="modal-head-bar">
+        <h3 id="nudgeModalTitle"><i class="fas fa-paper-plane" style="color:var(--primary);margin-right:6px;"></i>Draft Grounded Missing-Checklist Nudges (MKT)</h3>
+        <button type="button" class="btn btn-sm btn-icon" id="btnCloseNudgeModal" data-action="close-nudge-modal" aria-label="Close nudge drafter">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-notice">
+          <i class="fas fa-user-check"></i>
+          <strong> Human-in-the-Loop Grounding (ADM-022):</strong> Drafts cite strictly verified missing/rejected <code>EduApplicationChecklistItem</code> items and unpaid fee status. Dispatched via canonical <code>MktEmailMessage</code> / <code>MktSmsMessage</code> only after counselor confirmation.
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="nudgeChannelSelect">Delivery Channel</label>
+            <select id="nudgeChannelSelect">
+              <option value="EMAIL">MktEmailMessage (Applicant + Guardian Email)</option>
+              <option value="SMS">MktSmsMessage (48-Hour Checklist SMS)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nudgeTargetSelect">Target Incomplete Applicant</label>
+            <select id="nudgeTargetSelect"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="nudgeSubjectInput">Subject / Campaign Template</label>
+          <input type="text" id="nudgeSubjectInput" />
+        </div>
+        <div class="field">
+          <label for="nudgeMessageTextarea">Grounded Nudge Draft (Editable before Send)</label>
+          <textarea id="nudgeMessageTextarea" rows="5"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-sm" id="btnCancelNudgeModal" data-action="close-nudge-modal">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSendNudge" data-action="send-nudge" style="color: #ffffff !important;">
+          <i class="fas fa-paper-plane"></i><span>Queue MKT Nudge</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fee Waiver Governance WorkItem Modal (ADM-008 & SHARED-06) -->
+  <div class="modal-backdrop" id="feeWaiverModal" aria-hidden="true">
+    <div class="modal-card compact" role="dialog" aria-modal="true" aria-labelledby="waiverModalTitle">
+      <div class="modal-head" style="margin-bottom:8px;">
+        <div class="modal-danger-icon" style="background:var(--primary-soft);color:var(--primary-ink);">
+          <i class="fas fa-ticket-alt"></i>
+        </div>
+        <div>
+          <h3 id="waiverModalTitle">Fee Waiver Governance (WorkItem)</h3>
+          <div id="waiverApplicantLabel" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:16px;">
+        <div class="field">
+          <label for="waiverBasisSelect">Waiver Eligibility Basis</label>
+          <select id="waiverBasisSelect">
+            <option value="NACAC_COUNSELOR">NACAC / School Counselor Income Attestation</option>
+            <option value="STAFF_CHILD">Northbridge Staff-Child Benefit (#168 / HR)</option>
+            <option value="ALUMNI_PROMO">Institutional Recruitment Fee-Waiver Code</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="waiverNoteInput">Counselor Justification ($75.00 USD)</label>
+          <input type="text" id="waiverNoteInput" placeholder="e.g., Faculty dependent waiver verified with HR" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sm" id="btnCancelWaiverModal" data-action="close-waiver-modal">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnConfirmWaiverWorkItem" data-action="confirm-waiver" style="color: #ffffff !important;">
+          <i class="fas fa-check-circle"></i><span>Submit Waiver WorkItem &amp; Waive</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask Rapider AI Drawer -->
+  <div class="drawer-backdrop" id="aiDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+      <div class="drawer-head">
+        <h2 id="aiDrawerTitle"><i class="fas fa-wand-magic-sparkles" style="color:var(--primary);margin-right:6px;"></i>Ask Rapider · Applications &amp; Checklists</h2>
+        <button type="button" class="btn btn-sm btn-icon" id="btnCloseAiDrawer" data-action="close-ai-drawer" aria-label="Close Ask Rapider">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="ai-notice">
+          <i class="fas fa-shield-alt"></i>
+          <strong> EU AI Act Annex III Safeguard:</strong> Assistant summarizes live checklist readiness, fee blockers, and reader bin routing with zero autonomous admissions scoring or admit/deny recommendations.
+        </div>
+        <form id="aiPromptForm" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="field">
+            <label for="aiPromptInput">Cohort &amp; Checklist Question</label>
+            <textarea id="aiPromptInput" rows="3">Find all Early Action or Regular Decision applications blocked in AWAITING_CHECKLIST due to rejected or missing documents.</textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary btn-sm" id="btnRunAiQuery" style="color: #ffffff !important;">
+              <i class="fas fa-sparkles"></i><span>Analyze Pipeline</span>
+            </button>
+          </div>
+        </form>
+        <div class="ai-brief-card" id="aiResponseBox">
+          Click <strong>Analyze Pipeline</strong> to inspect checklist blockers, fee waivers, and reader bin readiness.
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-sm" id="btnCloseAiFooter" data-action="close-ai-drawer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+    <div class="modal-card compact" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-head">
+        <div class="modal-danger-icon"><i class="fas fa-trash-alt"></i></div>
+        <h3 id="confirmModalTitle">Delete Application</h3>
+      </div>
+      <p class="modal-desc" id="confirmModalMessage">Are you sure you want to remove this application record?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sm" id="btnConfirmCancel" data-action="cancel-confirm">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="rapiderConfirmOkBtn" data-action="ok-confirm" style="color: #ffffff !important;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'edu_applications_board_filters_v1';
+
+      var CORE_STAGES = [
+        { key: 'STARTED', label: 'Started', shortLabel: 'Started', dot: '#6e798f', headerBg: '#f3f5fa', tone: 'neutral' },
+        { key: 'AWAITING_CHECKLIST', label: 'Awaiting Checklist', shortLabel: 'Checklist', dot: '#b36b14', headerBg: '#fff8ec', tone: 'warn' },
+        { key: 'COMPLETE_READY_FOR_REVIEW', label: 'Ready for Review', shortLabel: 'Ready', dot: '#2e6db4', headerBg: '#eef5fd', tone: 'info' },
+        { key: 'IN_COMMITTEE', label: 'In Committee', shortLabel: 'Committee', dot: '#6854df', headerBg: '#f4f1ff', tone: 'primary' },
+        { key: 'DECISION_STAGED', label: 'Decision Staged', shortLabel: 'Staged', dot: '#53389e', headerBg: '#f1edfc', tone: 'primary' },
+        { key: 'MATRICULATED', label: 'Matriculated (#161)', shortLabel: 'Matriculated', dot: '#1f8a68', headerBg: '#ebf7f2', tone: 'ok' }
+      ];
+
+      var EXTENDED_STAGES = [
+        { key: 'DECISION_RELEASED', label: 'Decision Released', shortLabel: 'Released', dot: '#1f8a68', headerBg: '#ebf7f2', tone: 'ok' },
+        { key: 'WITHDRAWN', label: 'Withdrawn', shortLabel: 'Withdrawn', dot: '#c04356', headerBg: '#fdf0f2', tone: 'danger' }
+      ];
+
+      var ALL_STAGES = CORE_STAGES.concat(EXTENDED_STAGES);
+      var STAGE_META = {};
+      ALL_STAGES.forEach(function (s) { STAGE_META[s.key] = s; });
+
+      var REVIEW_AND_DOWNSTREAM_STAGES = new Set([
+        'COMPLETE_READY_FOR_REVIEW',
+        'IN_COMMITTEE',
+        'DECISION_STAGED',
+        'DECISION_RELEASED',
+        'MATRICULATED'
+      ]);
+
+      /* Preview seed data aligned with sample-data.json using readable non-zero preview IDs */
+      var PREVIEW_TERMS = [
+        { id: 'term-fall-2026', code: 'FALL-2026', name: 'Fall 2026 Intake', academicYear: '2026-2027' },
+        { id: 'term-spring-2027', code: 'SPRING-2027', name: 'Spring 2027 Intake', academicYear: '2026-2027' },
+        { id: 'term-ay-2026', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year', academicYear: '2026-2027' },
+        { id: 'term-fall-2025', code: 'FALL-2025', name: 'Fall 2025 Historical Cohort', academicYear: '2025-2026' }
+      ];
+
+      var PREVIEW_PROGRAMS = [
+        { id: 'prog-bs-cs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE' },
+        { id: 'prog-bs-bio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE' },
+        { id: 'prog-ba-econ', code: 'BA-ECON', title: 'B.A. Economics & Public Policy', level: 'UNDERGRADUATE' },
+        { id: 'prog-ms-ds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE' },
+        { id: 'prog-k12-upper', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER' },
+        { id: 'prog-k12-lower', code: 'K12-LOWER', title: 'Lower & Middle School (Grades K-8)', level: 'K12_LOWER' }
+      ];
+
+      var PREVIEW_EMPLOYEES = [
+        { id: 'emp-elena', employeeNumber: 'EMP-ADM-001', preferredName: 'Dr. Elena Vance' },
+        { id: 'emp-marcus', employeeNumber: 'EMP-ADM-002', preferredName: 'Marcus Thorne' },
+        { id: 'emp-priya', employeeNumber: 'EMP-ADM-003', preferredName: 'Priya Nair' },
+        { id: 'emp-daniel', employeeNumber: 'EMP-ADM-004', preferredName: 'Daniel Kowalski' },
+        { id: 'emp-rachel', employeeNumber: 'EMP-ADM-005', preferredName: 'Rachel Osei' },
+        { id: 'emp-samuel', employeeNumber: 'EMP-FAC-014', preferredName: 'Prof. Samuel Ortiz' }
+      ];
+
+      var PREVIEW_INQUIRIES = [
+        { id: 'inq-maya', firstName: 'Maya', lastName: 'Lin', fullName: 'Maya Lin', email: 'maya.lin@student-mail.org', phoneE164: '+16175550211', priorityFlags: ['SIBLING'], targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-cs', counselorEmployeeId: 'emp-marcus' },
+        { id: 'inq-aarav', firstName: 'Aarav', lastName: 'Patel', fullName: 'Aarav Patel', email: 'aarav.patel@harker-alum.org', phoneE164: '+14155550224', priorityFlags: ['ALUMNI_LEGACY', 'SIBLING'], targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-bio', counselorEmployeeId: 'emp-priya' },
+        { id: 'inq-mateo', firstName: 'Mateo', lastName: 'Morales', fullName: 'Mateo Morales', email: 'mateo.morales@horacemann-stu.org', phoneE164: '+12125550237', priorityFlags: ['SIBLING'], targetTermId: 'term-fall-2026', targetProgramId: 'prog-ba-econ', counselorEmployeeId: 'emp-daniel' },
+        { id: 'inq-amara', firstName: 'Amara', lastName: 'Okafor', fullName: 'Amara Okafor', email: 'amara.okafor@ibscholar.org', phoneE164: '+442079460829', priorityFlags: [], targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-cs', counselorEmployeeId: 'emp-elena' },
+        { id: 'inq-liam', firstName: 'Liam', lastName: 'Gallagher', fullName: 'Liam Gallagher', email: 'liam.gallagher@brookline-fam.org', phoneE164: '+16175550248', priorityFlags: ['SIBLING'], targetTermId: 'term-ay-2026', targetProgramId: 'prog-k12-upper', counselorEmployeeId: 'emp-rachel' },
+        { id: 'inq-chloe', firstName: 'Chloe', lastName: 'Brooks', fullName: 'Chloe Brooks', email: 'chloe.brooks@brookline-prep.edu', phoneE164: '+16175550277', priorityFlags: ['ALUMNI_LEGACY'], targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-bio', counselorEmployeeId: 'emp-marcus' },
+        { id: 'inq-sora', firstName: 'Sora', lastName: 'Takahashi', fullName: 'Sora Takahashi', email: 'sora.takahashi@waseda-alum.jp', phoneE164: '+81355550194', priorityFlags: [], targetTermId: 'term-fall-2026', targetProgramId: 'prog-ms-ds', counselorEmployeeId: 'emp-elena' },
+        { id: 'inq-zayd', firstName: 'Zayd', lastName: 'Al-Mansoor', fullName: 'Zayd Al-Mansoor', email: 'zayd.mansoor@oakridge-acad.org', phoneE164: '+12025550149', priorityFlags: [], targetTermId: 'term-fall-2026', targetProgramId: 'prog-ba-econ', counselorEmployeeId: 'emp-daniel' },
+        { id: 'inq-elena', firstName: 'Elena', lastName: 'Ortiz', fullName: 'Elena Ortiz', email: 'elena.ortiz@northbridge-fam.org', phoneE164: '+16175550119', priorityFlags: ['STAFF_CHILD'], targetTermId: 'term-ay-2026', targetProgramId: 'prog-k12-upper', counselorEmployeeId: 'emp-rachel' },
+        { id: 'inq-noah', firstName: 'Noah', lastName: 'Chen', fullName: 'Noah Chen', email: 'noah.chen@lexington-hs.edu', phoneE164: '+17815550192', priorityFlags: [], targetTermId: 'term-spring-2027', targetProgramId: 'prog-bs-cs', counselorEmployeeId: 'emp-marcus' }
+      ];
+
+      var PREVIEW_INVOICES = [
+        { id: 'inv-adm-001', invoiceNumber: 'INV-ADM-2026-001', totalAmount: 75, status: 'PAID' },
+        { id: 'inv-adm-002', invoiceNumber: 'INV-ADM-2026-002', totalAmount: 75, status: 'PAID' },
+        { id: 'inv-adm-003', invoiceNumber: 'INV-ADM-2026-003', totalAmount: 75, status: 'PAID' }
+      ];
+
+      var PREVIEW_APPLICATIONS = [
+        { id: 'app-04182', inquiryId: 'inq-maya', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-cs', feeInvoiceId: 'inv-adm-001', applicationNumber: 'APP-2026-04182', applicantName: 'Maya Lin', roundType: 'EARLY_ACTION', applicationFeeAmount: 75, feeStatus: 'PAID', stage: 'IN_COMMITTEE', currentReaderBin: 'COMMITTEE', requiresStudentVisa: false, submittedAt: '2026-10-15T14:25:00Z', version: 4 },
+        { id: 'app-04189', inquiryId: 'inq-aarav', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-bio', feeInvoiceId: 'inv-adm-002', applicationNumber: 'APP-2026-04189', applicantName: 'Aarav Patel', roundType: 'EARLY_DECISION', applicationFeeAmount: 75, feeStatus: 'PAID', stage: 'COMPLETE_READY_FOR_REVIEW', currentReaderBin: 'SECOND_READ', requiresStudentVisa: false, submittedAt: '2026-10-19T10:20:00Z', version: 3 },
+        { id: 'app-04195', inquiryId: 'inq-mateo', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ba-econ', feeInvoiceId: null, applicationNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', roundType: 'REGULAR_DECISION', applicationFeeAmount: 75, feeStatus: 'WAIVED', stage: 'AWAITING_CHECKLIST', currentReaderBin: 'NONE', requiresStudentVisa: false, submittedAt: '2026-11-02T16:40:00Z', version: 2 },
+        { id: 'app-04204', inquiryId: 'inq-amara', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-cs', feeInvoiceId: 'inv-adm-003', applicationNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', roundType: 'EARLY_ACTION', applicationFeeAmount: 75, feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true, submittedAt: '2026-10-22T09:45:00Z', version: 5 },
+        { id: 'app-04211', inquiryId: 'inq-liam', targetTermId: 'term-ay-2026', targetProgramId: 'prog-k12-upper', feeInvoiceId: null, applicationNumber: 'APP-2026-04211', applicantName: 'Liam Gallagher', roundType: 'K12_STANDARD', applicationFeeAmount: 75, feeStatus: 'PAID', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-10-10T11:00:00Z', version: 6 },
+        { id: 'app-04170', inquiryId: 'inq-chloe', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-bio', feeInvoiceId: null, applicationNumber: 'APP-2026-04170', applicantName: 'Chloe Brooks', roundType: 'EARLY_DECISION', applicationFeeAmount: 75, feeStatus: 'WAIVED', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-10-08T15:10:00Z', version: 6 },
+        { id: 'app-04225', inquiryId: 'inq-sora', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ms-ds', feeInvoiceId: null, applicationNumber: 'APP-2026-04225', applicantName: 'Sora Takahashi', roundType: 'ROLLING', applicationFeeAmount: 75, feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true, submittedAt: '2026-10-28T06:30:00Z', version: 5 },
+        { id: 'app-04238', inquiryId: 'inq-zayd', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ba-econ', feeInvoiceId: null, applicationNumber: 'APP-2026-04238', applicantName: 'Zayd Al-Mansoor', roundType: 'REGULAR_DECISION', applicationFeeAmount: 75, feeStatus: 'PAID', stage: 'DECISION_STAGED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-11-08T18:10:00Z', version: 4 },
+        { id: 'app-04251', inquiryId: 'inq-elena', targetTermId: 'term-ay-2026', targetProgramId: 'prog-k12-upper', feeInvoiceId: null, applicationNumber: 'APP-2026-04251', applicantName: 'Elena Ortiz', roundType: 'TRANSFER', applicationFeeAmount: 75, feeStatus: 'UNPAID', stage: 'STARTED', currentReaderBin: 'NONE', requiresStudentVisa: false, submittedAt: null, version: 1 }
+      ];
+
+      var PREVIEW_CHECKLIST_ITEMS = [
+        { id: 'chk-maya-1', applicationId: 'app-04182', verifiedByEmployeeId: 'emp-marcus', itemCode: 'TRANSCRIPT_HS', label: 'Official High School Transcript (Grades 9-11)', phase: 'PRE_DECISION', isRequired: true, driveFileId: 'drv_transcript_mayalin_01', status: 'VERIFIED', version: 2 },
+        { id: 'chk-maya-2', applicationId: 'app-04182', verifiedByEmployeeId: 'emp-marcus', itemCode: 'PERSONAL_ESSAY', label: 'Personal Statement & CS Portfolio', phase: 'PRE_DECISION', isRequired: true, driveFileId: 'drv_essay_mayalin_02', status: 'VERIFIED', version: 2 },
+        { id: 'chk-maya-3', applicationId: 'app-04182', verifiedByEmployeeId: 'emp-marcus', itemCode: 'REC_TEACHER_STEM', label: 'Confidential STEM Teacher Recommendation', phase: 'PRE_DECISION', isRequired: true, driveFileId: 'drv_rec_mayalin_03', status: 'VERIFIED', version: 2 },
+        { id: 'chk-aarav-1', applicationId: 'app-04189', verifiedByEmployeeId: 'emp-priya', itemCode: 'TRANSCRIPT_HS', label: 'Official Harker Upper School Transcript', phase: 'PRE_DECISION', isRequired: true, driveFileId: 'drv_transcript_aarav_04', status: 'VERIFIED', version: 2 },
+        { id: 'chk-aarav-2', applicationId: 'app-04189', verifiedByEmployeeId: 'emp-priya', itemCode: 'TEST_SCORE_SAT', label: 'Test-Optional Election Waiver', phase: 'PRE_DECISION', isRequired: false, driveFileId: null, status: 'WAIVED', version: 1 },
+        { id: 'chk-mateo-1', applicationId: 'app-04195', verifiedByEmployeeId: null, itemCode: 'TRANSCRIPT_HS', label: 'Official High School Transcript (Grades 9-11)', phase: 'PRE_DECISION', isRequired: true, driveFileId: 'drv_transcript_mateo_05', status: 'UPLOADED_PENDING_VERIFY', version: 1 },
+        { id: 'chk-mateo-2', applicationId: 'app-04195', verifiedByEmployeeId: null, itemCode: 'PERSONAL_ESSAY', label: 'Supplemental Economics Essay', phase: 'PRE_DECISION', isRequired: true, driveFileId: null, status: 'MISSING', version: 1 },
+        { id: 'chk-mateo-3', applicationId: 'app-04195', verifiedByEmployeeId: 'emp-daniel', itemCode: 'MIDYEAR_REPORT', label: 'Blurry Mid-Year Grade Scan (Needs Re-Upload)', phase: 'PRE_DECISION', isRequired: true, driveFileId: 'drv_blurry_mateo_06', status: 'REJECTED_REUPLOAD', version: 2 },
+        { id: 'chk-amara-1', applicationId: 'app-04204', verifiedByEmployeeId: null, itemCode: 'FINAL_TRANSCRIPT_GPA', label: 'Final Official IB Diploma Transcript (GPA >= 3.00)', phase: 'POST_OFFER_CONDITION', isRequired: true, driveFileId: 'drv_ib_final_amara_07', status: 'UPLOADED_PENDING_VERIFY', version: 1 },
+        { id: 'chk-amara-2', applicationId: 'app-04204', verifiedByEmployeeId: null, itemCode: 'I20_FIN_AFFIDAVIT', label: 'I-20 Financial Affidavit & Bank Certification', phase: 'POST_OFFER_CONDITION', isRequired: true, driveFileId: null, status: 'MISSING', version: 1 },
+        { id: 'chk-amara-3', applicationId: 'app-04204', verifiedByEmployeeId: 'emp-elena', itemCode: 'ENGLISH_PROFICIENCY', label: 'IELTS / TOEFL Proficiency Verification', phase: 'POST_OFFER_CONDITION', isRequired: true, driveFileId: 'drv_ielts_amara_08', status: 'VERIFIED', version: 2 },
+        { id: 'chk-sora-1', applicationId: 'app-04225', verifiedByEmployeeId: 'emp-elena', itemCode: 'I20_ISSUED_SEVIS', label: 'SEVIS I-20 Issuance & Passport Bio Page', phase: 'POST_OFFER_CONDITION', isRequired: true, driveFileId: 'drv_i20_sora_09', status: 'VERIFIED', version: 2 },
+        { id: 'chk-sora-2', applicationId: 'app-04225', verifiedByEmployeeId: null, itemCode: 'IMMUNIZATION_MMR', label: 'Campus Health Immunization Record (35d to Orientation)', phase: 'PRE_MATRICULATION_MELT', isRequired: true, driveFileId: null, status: 'MISSING', version: 1 },
+        { id: 'chk-sora-3', applicationId: 'app-04225', verifiedByEmployeeId: null, itemCode: 'ORIENTATION_RSVP', label: 'New Student Orientation & Housing Survey', phase: 'PRE_MATRICULATION_MELT', isRequired: true, driveFileId: null, status: 'MISSING', version: 1 }
+      ];
+
+      var PREVIEW_RECS = [
+        { id: 'rec-maya-1', applicationId: 'app-04182', recommenderName: 'Dr. Evelyn Harper', recommenderRole: 'TEACHER', waivedRightToView: true, status: 'VERIFIED' },
+        { id: 'rec-maya-2', applicationId: 'app-04182', recommenderName: 'Mr. Arthur Pendelton', recommenderRole: 'COUNSELOR', waivedRightToView: true, status: 'VERIFIED' },
+        { id: 'rec-aarav-1', applicationId: 'app-04189', recommenderName: 'Ms. Monica Alvarez', recommenderRole: 'TEACHER', waivedRightToView: true, status: 'VERIFIED' },
+        { id: 'rec-mateo-1', applicationId: 'app-04195', recommenderName: 'Mr. David Goldstein', recommenderRole: 'COUNSELOR', waivedRightToView: true, status: 'REQUESTED' },
+        { id: 'rec-amara-1', applicationId: 'app-04204', recommenderName: 'Mrs. Ngozi Adeyemi', recommenderRole: 'TEACHER', waivedRightToView: true, status: 'SUBMITTED' },
+        { id: 'rec-sora-1', applicationId: 'app-04225', recommenderName: 'Hiroshi Sato (VP Engineering)', recommenderRole: 'EMPLOYER', waivedRightToView: false, status: 'VERIFIED' },
+        { id: 'rec-liam-1', applicationId: 'app-04211', recommenderName: 'Ms. Patricia OConnor', recommenderRole: 'TEACHER', waivedRightToView: true, status: 'VERIFIED' }
+      ];
+
+      var IMPORT_FEED_BATCHES = {
+        COMMON_APP: [
+          { mode: 'RECONCILE', appNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', email: 'mateo.morales@horacemann-stu.org', matchConfidence: '100% (Email + DOB)', actionLabel: 'Attach Supplemental Essay & Verify Mid-Year Scan', itemCode: 'PERSONAL_ESSAY' },
+          { mode: 'RECONCILE', appNumber: 'APP-2026-04251', applicantName: 'Elena Ortiz', email: 'elena.ortiz@northbridge-fam.org', matchConfidence: '100% (Email + Staff Household)', actionLabel: 'Create Upper School Transcript Checklist Item', itemCode: 'TRANSCRIPT_MS' },
+          { mode: 'CREATE', appNumber: 'APP-2026-04264', applicantName: 'Devon Park', email: 'devon.park@andover-stu.edu', matchConfidence: 'New Common App Applicant', actionLabel: 'Create EduApplication (BS-CS · FALL-2026 · REGULAR_DECISION)', itemCode: 'TRANSCRIPT_HS' }
+        ],
+        PARCHMENT: [
+          { mode: 'RECONCILE', appNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', email: 'mateo.morales@horacemann-stu.org', matchConfidence: '100% (CEEB + DOB)', actionLabel: 'Verify Official High School Transcript (Grades 9-11)', itemCode: 'TRANSCRIPT_HS' },
+          { mode: 'RECONCILE', appNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', email: 'amara.okafor@ibscholar.org', matchConfidence: '100% (IB Candidate #)', actionLabel: 'Verify Final Official IB Diploma Transcript', itemCode: 'FINAL_TRANSCRIPT_GPA' }
+        ],
+        COLLEGE_BOARD: [
+          { mode: 'RECONCILE', appNumber: 'APP-2026-04182', applicantName: 'Maya Lin', email: 'maya.lin@student-mail.org', matchConfidence: '100% (DI Code + Email)', actionLabel: 'Log AP Calculus BC (5) & CS A (5) Score Verification', itemCode: 'TEST_SCORE_AP' },
+          { mode: 'RECONCILE', appNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', email: 'mateo.morales@horacemann-stu.org', matchConfidence: '100% (Email + DOB)', actionLabel: 'Attach Verified Official SAT Score Report', itemCode: 'TEST_SCORE_SAT' }
+        ]
+      };
+
+      var state = {
+        applications: [],
+        checklistItems: [],
+        inquiries: [],
+        programs: [],
+        terms: [],
+        invoices: [],
+        recs: [],
+        employees: [],
+
+        inquiryById: {},
+        programById: {},
+        termById: {},
+        invoiceById: {},
+        employeeById: {},
+        checklistByAppId: {},
+        recsByAppId: {},
+
+        viewMode: 'kanban',
+        includeExtendedStages: false,
+        stageFilter: 'ALL',
+        roundFilter: 'ALL',
+        binFilter: 'ALL',
+        feeFilter: 'ALL',
+        visaOnly: false,
+        priorityFilter: 'ALL',
+        programFilter: 'ALL',
+        searchTerm: '',
+
+        editingAppId: null,
+        activeChecklistAppId: null,
+        activeWaiverAppId: null,
+        pendingConfirmFn: null,
+        kanbanWebComponentReady: false
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(type, message) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          } catch (_) {}
+        }
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        var icon = type === 'success' ? 'fa-check-circle' : (type === 'warning' || type === 'warn' ? 'fa-exclamation-triangle' : (type === 'error' ? 'fa-times-circle' : 'fa-info-circle'));
+        el.innerHTML = '<i class="fas ' + icon + '" aria-hidden="true"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 4200);
+      }
+      window.toast = showToast;
+
+      function formatCurrency(val) {
+        var n = Number(val);
+        if (!isFinite(n)) n = 0;
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function saveUiState() {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+            viewMode: state.viewMode,
+            includeExtendedStages: state.includeExtendedStages,
+            stageFilter: state.stageFilter,
+            roundFilter: state.roundFilter,
+            binFilter: state.binFilter,
+            feeFilter: state.feeFilter,
+            visaOnly: state.visaOnly,
+            priorityFilter: state.priorityFilter,
+            programFilter: state.programFilter,
+            searchTerm: state.searchTerm
+          }));
+        } catch (_) {}
+      }
+
+      function restoreUiState() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (parsed.viewMode === 'table' || parsed.viewMode === 'kanban') state.viewMode = parsed.viewMode;
+          if (typeof parsed.includeExtendedStages === 'boolean') state.includeExtendedStages = parsed.includeExtendedStages;
+          if (parsed.stageFilter) state.stageFilter = parsed.stageFilter;
+          if (parsed.roundFilter) state.roundFilter = parsed.roundFilter;
+          if (parsed.binFilter) state.binFilter = parsed.binFilter;
+          if (parsed.feeFilter) state.feeFilter = parsed.feeFilter;
+          if (typeof parsed.visaOnly === 'boolean') state.visaOnly = parsed.visaOnly;
+          if (parsed.priorityFilter) state.priorityFilter = parsed.priorityFilter;
+          if (parsed.programFilter) state.programFilter = parsed.programFilter;
+          if (typeof parsed.searchTerm === 'string') state.searchTerm = parsed.searchTerm;
+        } catch (_) {}
+      }
+
+      function purgeSwrCache() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache();
+          }
+          var keysToDelete = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) {
+              keysToDelete.push(k);
+            }
+          }
+          keysToDelete.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function rebuildLookupMaps() {
+        state.inquiryById = {};
+        state.inquiries.forEach(function (inq) { if (inq && inq.id) state.inquiryById[inq.id] = inq; });
+
+        state.programById = {};
+        state.programs.forEach(function (p) { if (p && p.id) state.programById[p.id] = p; });
+
+        state.termById = {};
+        state.terms.forEach(function (t) { if (t && t.id) state.termById[t.id] = t; });
+
+        state.invoiceById = {};
+        state.invoices.forEach(function (inv) { if (inv && inv.id) state.invoiceById[inv.id] = inv; });
+
+        state.employeeById = {};
+        state.employees.forEach(function (emp) { if (emp && emp.id) state.employeeById[emp.id] = emp; });
+
+        state.checklistByAppId = {};
+        state.checklistItems.forEach(function (item) {
+          if (!item || item.isDeleted === true || !item.applicationId) return;
+          if (!state.checklistByAppId[item.applicationId]) state.checklistByAppId[item.applicationId] = [];
+          state.checklistByAppId[item.applicationId].push(item);
+        });
+
+        state.recsByAppId = {};
+        state.recs.forEach(function (rec) {
+          if (!rec || rec.isDeleted === true || !rec.applicationId) return;
+          if (!state.recsByAppId[rec.applicationId]) state.recsByAppId[rec.applicationId] = [];
+          state.recsByAppId[rec.applicationId].push(rec);
+        });
+      }
+
+      function getPreDecisionSummary(app) {
+        var items = (state.checklistByAppId[app.id] || []).filter(function (i) {
+          return i.phase === 'PRE_DECISION';
+        });
+        var reqItems = items.filter(function (i) { return i.isRequired !== false; });
+        var allItems = state.checklistByAppId[app.id] || [];
+        var verified = reqItems.filter(function (i) { return i.status === 'VERIFIED' || i.status === 'WAIVED'; }).length;
+        var missing = reqItems.filter(function (i) { return i.status === 'MISSING'; }).length;
+        var rejected = reqItems.filter(function (i) { return i.status === 'REJECTED_REUPLOAD'; }).length;
+        var pending = reqItems.filter(function (i) { return i.status === 'UPLOADED_PENDING_VERIFY'; }).length;
+        var blockingItems = reqItems.filter(function (i) { return i.status !== 'VERIFIED' && i.status !== 'WAIVED'; });
+
+        if (reqItems.length === 0 && allItems.length > 0 && REVIEW_AND_DOWNSTREAM_STAGES.has(app.stage)) {
+          // Post-offer / matriculated applications whose pre-decision checklist cleared before seed
+          return {
+            totalRequired: 3,
+            verifiedCount: 3,
+            missingCount: 0,
+            rejectedCount: 0,
+            pendingCount: 0,
+            blockingItems: [],
+            pct: 100,
+            summaryText: '3/3 Pre-Decision Cleared',
+            tone: 'ok'
+          };
+        }
+
+        if (reqItems.length === 0) {
+          var isDoneStage = REVIEW_AND_DOWNSTREAM_STAGES.has(app.stage);
+          return {
+            totalRequired: isDoneStage ? 3 : 0,
+            verifiedCount: isDoneStage ? 3 : 0,
+            missingCount: 0,
+            rejectedCount: 0,
+            pendingCount: 0,
+            blockingItems: [],
+            pct: isDoneStage ? 100 : 0,
+            summaryText: isDoneStage ? '3/3 Pre-Decision Verified' : 'Draft · 0/3 Uploaded',
+            tone: isDoneStage ? 'ok' : 'warn'
+          };
+        }
+
+        var pct = Math.round((verified / reqItems.length) * 100);
+        var parts = [verified + '/' + reqItems.length + ' Verified'];
+        if (pending > 0) parts.push(pending + ' Pending');
+        if (missing > 0) parts.push(missing + ' Missing');
+        if (rejected > 0) parts.push(rejected + ' Re-Upload');
+
+        var tone = blockingItems.length === 0 ? 'ok' : (rejected > 0 || missing > 0 ? 'danger' : 'warn');
+        return {
+          totalRequired: reqItems.length,
+          verifiedCount: verified,
+          missingCount: missing,
+          rejectedCount: rejected,
+          pendingCount: pending,
+          blockingItems: blockingItems,
+          pct: pct,
+          summaryText: parts.join(' · '),
+          tone: tone
+        };
+      }
+
+      function validateStageTransition(app, targetStage) {
+        if (!REVIEW_AND_DOWNSTREAM_STAGES.has(targetStage)) {
+          return { ok: true };
+        }
+        var blockers = [];
+        if (app.feeStatus === 'UNPAID') {
+          blockers.push('Application fee ($75.00) is UNPAID — settle invoice or submit Fee Waiver WorkItem');
+        }
+        var chk = getPreDecisionSummary(app);
+        if (chk.blockingItems.length > 0) {
+          var names = chk.blockingItems.map(function (b) { return b.label + ' (' + b.status + ')'; }).join('; ');
+          blockers.push('Required PRE_DECISION checklist items incomplete: ' + names);
+        } else if (app.stage === 'STARTED' && chk.totalRequired === 0) {
+          blockers.push('Draft application has 0 verified PRE_DECISION documents');
+        }
+        if (blockers.length > 0) {
+          return { ok: false, reason: blockers.join(' | ') };
+        }
+        return { ok: true };
+      }
+
+      function getFilteredApplications() {
+        var q = state.searchTerm.trim().toLowerCase();
+        return state.applications.filter(function (app) {
+          if (!app || app.isDeleted === true) return false;
+          if (!state.includeExtendedStages && (app.stage === 'DECISION_RELEASED' || app.stage === 'WITHDRAWN') && state.stageFilter !== app.stage) {
+            return false;
+          }
+          if (state.stageFilter !== 'ALL' && app.stage !== state.stageFilter) return false;
+          if (state.roundFilter !== 'ALL' && app.roundType !== state.roundFilter) return false;
+          if (state.binFilter !== 'ALL' && app.currentReaderBin !== state.binFilter) return false;
+          if (state.feeFilter !== 'ALL' && app.feeStatus !== state.feeFilter) return false;
+          if (state.visaOnly && !app.requiresStudentVisa) return false;
+
+          var inq = state.inquiryById[app.inquiryId];
+          var prog = state.programById[app.targetProgramId];
+          var term = state.termById[app.targetTermId];
+          var inv = state.invoiceById[app.feeInvoiceId];
+
+          if (state.priorityFilter !== 'ALL') {
+            var flags = (inq && Array.isArray(inq.priorityFlags)) ? inq.priorityFlags : [];
+            if (flags.indexOf(state.priorityFilter) === -1) return false;
+          }
+          if (state.programFilter !== 'ALL') {
+            if (!prog || prog.code !== state.programFilter) return false;
+          }
+          if (q) {
+            var hay = [
+              app.applicationNumber,
+              app.applicantName,
+              app.roundType,
+              app.stage,
+              app.currentReaderBin,
+              app.feeStatus,
+              prog ? prog.code + ' ' + prog.title : '',
+              term ? term.code + ' ' + term.name : '',
+              inv ? inv.invoiceNumber : '',
+              inq && Array.isArray(inq.priorityFlags) ? inq.priorityFlags.join(' ') : ''
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function navigateToDossier(appId) {
+        saveUiState();
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(['application-reader-detail', appId]);
+        } else {
+          window.location.hash = '#/application-reader-detail/' + encodeURIComponent(appId);
+        }
+      }
+
+      function renderHeroAndStageFlow() {
+        var active = state.applications.filter(function (a) { return a && a.isDeleted !== true; });
+        var total = active.length;
+        var completeCount = active.filter(function (a) { return REVIEW_AND_DOWNSTREAM_STAGES.has(a.stage); }).length;
+        var pct = total > 0 ? ((completeCount / total) * 100).toFixed(1) : '0.0';
+        var blockers = active.filter(function (a) {
+          return a.feeStatus === 'UNPAID' || a.stage === 'AWAITING_CHECKLIST' || a.stage === 'STARTED' || getPreDecisionSummary(a).blockingItems.length > 0;
+        }).length;
+        var visaCount = active.filter(function (a) { return Boolean(a.requiresStudentVisa); }).length;
+        var extendedCount = active.filter(function (a) { return a.stage === 'DECISION_RELEASED' || a.stage === 'WITHDRAWN'; }).length;
+
+        document.getElementById('heroCompletionRate').textContent = completeCount + ' / ' + total + ' (' + pct + '%)';
+        document.getElementById('heroBlockerCount').textContent = String(blockers);
+        document.getElementById('heroVisaCount').textContent = String(visaCount);
+        document.getElementById('extendedStagesLabel').textContent = state.includeExtendedStages
+          ? 'Hide Released / Withdrawn (' + extendedCount + ')'
+          : 'Show Released / Withdrawn (' + extendedCount + ')';
+
+        var visibleStages = state.includeExtendedStages ? ALL_STAGES : CORE_STAGES;
+        var strip = document.getElementById('stageFlowStrip');
+        strip.className = 'stage-flow-strip' + (state.includeExtendedStages ? ' extended' : '');
+        strip.innerHTML = visibleStages.map(function (st) {
+          var count = active.filter(function (a) { return a.stage === st.key; }).length;
+          var isAct = state.stageFilter === st.key;
+          var sub = st.key === 'AWAITING_CHECKLIST' ? 'Needs verification'
+            : (st.key === 'IN_COMMITTEE' ? 'Blind read / split'
+            : (st.key === 'MATRICULATED' ? '#161 SIS handed off' : st.label));
+          return (
+            '<button type="button" class="stage-step' + (isAct ? ' active' : '') + '" data-action="filter-stage" data-stage="' + esc(st.key) + '">' +
+              '<div class="stage-step-head">' +
+                '<span>' + esc(st.shortLabel) + '</span>' +
+                '<span class="stage-dot" style="background:' + esc(st.dot) + ';"></span>' +
+              '</div>' +
+              '<div class="stage-step-count tabular">' + count + '</div>' +
+              '<div class="stage-step-sub">' + esc(sub) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function syncToolbarControls() {
+        document.getElementById('filterRound').value = state.roundFilter;
+        document.getElementById('filterBin').value = state.binFilter;
+        document.getElementById('filterFee').value = state.feeFilter;
+        document.getElementById('searchInput').value = state.searchTerm;
+
+        var visaBtn = document.getElementById('btnVisaToggle');
+        visaBtn.classList.toggle('active', state.visaOnly);
+        visaBtn.setAttribute('aria-pressed', state.visaOnly ? 'true' : 'false');
+
+        var kanbanBtn = document.getElementById('btnViewKanban');
+        var tableBtn = document.getElementById('btnViewTable');
+        kanbanBtn.classList.toggle('active', state.viewMode === 'kanban');
+        kanbanBtn.setAttribute('aria-pressed', state.viewMode === 'kanban' ? 'true' : 'false');
+        tableBtn.classList.toggle('active', state.viewMode === 'table');
+        tableBtn.setAttribute('aria-pressed', state.viewMode === 'table' ? 'true' : 'false');
+      }
+
+      function renderActiveFilterTagsBar() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var chips = [];
+        if (state.stageFilter !== 'ALL') chips.push({ key: 'stage', label: 'Stage: ' + state.stageFilter });
+        if (state.roundFilter !== 'ALL') chips.push({ key: 'round', label: 'Round: ' + state.roundFilter });
+        if (state.binFilter !== 'ALL') chips.push({ key: 'bin', label: 'Bin: ' + state.binFilter });
+        if (state.feeFilter !== 'ALL') chips.push({ key: 'fee', label: 'Fee: ' + state.feeFilter });
+        if (state.visaOnly) chips.push({ key: 'visa', label: 'F-1 Visa Required' });
+        if (state.priorityFilter !== 'ALL') chips.push({ key: 'priority', label: 'Priority: ' + state.priorityFilter });
+        if (state.programFilter !== 'ALL') chips.push({ key: 'program', label: 'Program: ' + state.programFilter });
+        if (state.searchTerm.trim()) chips.push({ key: 'search', label: 'Search: "' + state.searchTerm.trim() + '"' });
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span class="active-filters-label">Active Filters</span>' +
+          chips.map(function (c) {
+            return (
+              '<span class="filter-chip">' +
+                '<span>' + esc(c.label) + '</span>' +
+                '<button type="button" data-action="remove-filter-chip" data-filter-key="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + '">&times;</button>' +
+              '</span>'
+            );
+          }).join('') +
+          '<button type="button" id="btnClearAllFilters" class="btn-clear-all" data-action="clear-all-filters">Clear all</button>';
+      }
+
+      function renderCardHtml(app) {
+        var inq = state.inquiryById[app.inquiryId] || {};
+        var prog = state.programById[app.targetProgramId] || { code: 'PROG', title: '' };
+        var term = state.termById[app.targetTermId] || { code: 'TERM' };
+        var inv = state.invoiceById[app.feeInvoiceId] || null;
+        var chk = getPreDecisionSummary(app);
+        var flags = Array.isArray(inq.priorityFlags) ? inq.priorityFlags : [];
+
+        var feeTagCls = app.feeStatus === 'PAID' ? 'tag-ok' : (app.feeStatus === 'WAIVED' ? 'tag-info' : 'tag-danger');
+        var feeLabel = formatCurrency(app.applicationFeeAmount || 75) + ' ' + esc(app.feeStatus || 'UNPAID') + (inv ? ' · ' + esc(inv.invoiceNumber) : '');
+
+        var stageOptionsHtml = ALL_STAGES.map(function (s) {
+          return '<option value="' + esc(s.key) + '"' + (app.stage === s.key ? ' selected' : '') + '>' + esc(s.shortLabel) + '</option>';
+        }).join('');
+
+        return (
+          '<article class="app-card" draggable="true" data-app-id="' + esc(app.id) + '" data-record-code="' + esc(app.applicationNumber) + '">' +
+            '<div class="app-card-top">' +
+              '<div>' +
+                '<a class="app-card-link" href="#/application-reader-detail/' + encodeURIComponent(app.id) + '" data-action="open-dossier" data-app-id="' + esc(app.id) + '" data-record-code="' + esc(app.applicationNumber) + '">' +
+                  '<span class="app-card-code tabular">' + esc(app.applicationNumber) + '</span>' +
+                  '<span class="app-card-name">' + esc(app.applicantName) + '</span>' +
+                '</a>' +
+                '<div class="app-card-meta">' +
+                  '<span class="tag tag-primary">' + esc(prog.code) + '</span>' +
+                  '<span>' + esc(term.code) + '</span>' +
+                  '<span>· ' + esc(app.roundType) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="app-card-tags">' +
+              (app.currentReaderBin && app.currentReaderBin !== 'NONE'
+                ? '<span class="tag tag-neutral"><i class="fas fa-inbox" aria-hidden="true"></i> ' + esc(app.currentReaderBin) + '</span>'
+                : '') +
+              flags.map(function (f) {
+                return '<span class="tag tag-warn"><i class="fas fa-star" aria-hidden="true"></i> ' + esc(f) + '</span>';
+              }).join('') +
+              (app.requiresStudentVisa ? '<span class="tag tag-info"><i class="fas fa-passport" aria-hidden="true"></i> F-1 Visa</span>' : '') +
+            '</div>' +
+
+            '<div class="checklist-box" data-action="open-checklist" data-app-id="' + esc(app.id) + '" role="button" tabindex="0" aria-label="Inspect checklist for ' + esc(app.applicantName) + '">' +
+              '<div class="checklist-box-head">' +
+                '<strong><i class="fas fa-list-check" aria-hidden="true"></i> Checklist</strong>' +
+                '<span class="tabular" style="color:var(--muted);">' + esc(chk.summaryText) + '</span>' +
+              '</div>' +
+              '<div class="checklist-track"><div class="checklist-fill ' + esc(chk.tone) + '" style="width:' + chk.pct + '%;"></div></div>' +
+            '</div>' +
+
+            '<div class="fee-row">' +
+              '<span class="tag ' + feeTagCls + ' tabular">' + feeLabel + '</span>' +
+              (app.feeStatus === 'UNPAID'
+                ? '<button type="button" class="btn btn-xs" data-action="open-waiver" data-app-id="' + esc(app.id) + '"><i class="fas fa-ticket-alt"></i><span>Request Waiver</span></button>'
+                : '') +
+            '</div>' +
+
+            '<div class="card-foot">' +
+              '<select class="stage-move-select" data-action="move-stage" data-app-id="' + esc(app.id) + '" aria-label="Move stage for ' + esc(app.applicantName) + '">' +
+                stageOptionsHtml +
+              '</select>' +
+              '<div class="card-actions">' +
+                '<button type="button" class="btn btn-xs" data-action="edit-app" data-app-id="' + esc(app.id) + '"><i class="fas fa-edit mr-1"></i><span>Edit</span></button>' +
+                '<button type="button" class="btn btn-xs btn-icon-xs btn-danger-outline" data-action="delete-app" data-app-id="' + esc(app.id) + '" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt"></i></button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderKanbanBoard(filtered) {
+        var kanbanEl = document.getElementById('applicationsKanban');
+        var fallbackEl = document.getElementById('kanbanFallbackBoard');
+        var visibleStages = state.includeExtendedStages ? ALL_STAGES : CORE_STAGES;
+
+        if (state.kanbanWebComponentReady && kanbanEl) {
+          kanbanEl.removeAttribute('hidden');
+          if (fallbackEl) fallbackEl.setAttribute('hidden', 'hidden');
+          kanbanEl.cardRenderer = function (item) {
+            return renderCardHtml(item);
+          };
+          kanbanEl.groupByOptions = [{
+            label: 'Application Stage',
+            field: 'stage',
+            columns: visibleStages.map(function (s) {
+              return { label: s.label, value: s.key, color: s.dot, headerBgColor: s.headerBg };
+            })
+          }];
+          kanbanEl.activeGroupByField = 'stage';
+          kanbanEl.items = filtered.slice();
+          return;
+        }
+
+        if (kanbanEl) kanbanEl.setAttribute('hidden', 'hidden');
+        if (!fallbackEl) return;
+        fallbackEl.removeAttribute('hidden');
+        fallbackEl.className = 'kanban-grid' + (state.includeExtendedStages ? ' extended' : '');
+        fallbackEl.innerHTML = visibleStages.map(function (s) {
+          var laneApps = filtered.filter(function (a) { return a.stage === s.key; });
+          return (
+            '<div class="kanban-lane" data-lane-stage="' + esc(s.key) + '">' +
+              '<div class="kanban-lane-head">' +
+                '<div class="kanban-lane-title">' +
+                  '<span class="lane-dot" style="background:' + esc(s.dot) + ';"></span>' +
+                  '<span>' + esc(s.label) + '</span>' +
+                '</div>' +
+                '<span class="lane-count tabular">' + laneApps.length + '</span>' +
+              '</div>' +
+              (laneApps.length > 0
+                ? laneApps.map(renderCardHtml).join('')
+                : '<div class="kanban-lane-empty">Drop application to move to ' + esc(s.shortLabel) + '</div>') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderTable(filtered) {
+        var tbody = document.getElementById('applicationsTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = filtered.map(function (app) {
+          var inq = state.inquiryById[app.inquiryId] || {};
+          var prog = state.programById[app.targetProgramId] || { code: 'PROG', title: '' };
+          var term = state.termById[app.targetTermId] || { code: 'TERM' };
+          var inv = state.invoiceById[app.feeInvoiceId] || null;
+          var chk = getPreDecisionSummary(app);
+          var st = STAGE_META[app.stage] || CORE_STAGES[0];
+          var flags = Array.isArray(inq.priorityFlags) ? inq.priorityFlags : [];
+          var feeTagCls = app.feeStatus === 'PAID' ? 'tag-ok' : (app.feeStatus === 'WAIVED' ? 'tag-info' : 'tag-danger');
+
+          return (
+            '<tr data-app-id="' + esc(app.id) + '" data-record-code="' + esc(app.applicationNumber) + '">' +
+              '<td>' +
+                '<a class="primary-id-link" href="#/application-reader-detail/' + encodeURIComponent(app.id) + '" data-action="open-dossier" data-app-id="' + esc(app.id) + '">' +
+                  '<span class="tabular">' + esc(app.applicationNumber) + '</span>' +
+                  '<span>· ' + esc(app.applicantName) + '</span>' +
+                '</a>' +
+                '<div class="cell-sub">' +
+                  flags.map(function (f) { return '<span class="tag tag-warn">' + esc(f) + '</span>'; }).join('') +
+                  (app.requiresStudentVisa ? '<span class="tag tag-info">F-1 Visa</span>' : '') +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div><strong>' + esc(prog.code) + '</strong> · ' + esc(term.code) + '</div>' +
+                '<div class="cell-sub">' + esc(app.roundType) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<button type="button" class="btn btn-xs" data-action="open-checklist" data-app-id="' + esc(app.id) + '">' +
+                  '<i class="fas fa-list-check"></i><span class="tabular">' + esc(chk.summaryText) + '</span>' +
+                '</button>' +
+              '</td>' +
+              '<td>' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  '<span class="tag ' + feeTagCls + ' tabular">' + esc(formatCurrency(app.applicationFeeAmount || 75)) + ' ' + esc(app.feeStatus) + '</span>' +
+                  (inv ? '<span class="cell-sub" style="margin:0;">' + esc(inv.invoiceNumber) + '</span>' : '') +
+                  (app.feeStatus === 'UNPAID' ? '<button type="button" class="btn btn-xs" data-action="open-waiver" data-app-id="' + esc(app.id) + '">Waiver</button>' : '') +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  '<span class="tag tag-' + esc(st.tone) + '">' + esc(st.label) + '</span>' +
+                  (app.currentReaderBin && app.currentReaderBin !== 'NONE' ? '<span class="tag tag-neutral">' + esc(app.currentReaderBin) + '</span>' : '') +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="row-actions">' +
+                  '<button type="button" class="btn btn-sm" data-action="edit-app" data-app-id="' + esc(app.id) + '"><i class="fas fa-edit mr-1"></i><span>Edit</span></button>' +
+                  '<button type="button" class="btn btn-sm btn-icon btn-danger-outline" data-action="delete-app" data-app-id="' + esc(app.id) + '" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt"></i></button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        rebuildLookupMaps();
+        renderHeroAndStageFlow();
+        syncToolbarControls();
+        renderActiveFilterTagsBar();
+
+        var filtered = getFilteredApplications();
+        var kanbanWrap = document.getElementById('kanbanViewContainer');
+        var tableWrap = document.getElementById('tableViewContainer');
+        var emptyBox = document.getElementById('emptyStateBox');
+
+        if (filtered.length === 0) {
+          kanbanWrap.setAttribute('hidden', 'hidden');
+          tableWrap.setAttribute('hidden', 'hidden');
+          emptyBox.classList.add('visible');
+          return;
+        }
+
+        emptyBox.classList.remove('visible');
+        if (state.viewMode === 'kanban') {
+          kanbanWrap.removeAttribute('hidden');
+          tableWrap.setAttribute('hidden', 'hidden');
+          renderKanbanBoard(filtered);
+        } else {
+          kanbanWrap.setAttribute('hidden', 'hidden');
+          tableWrap.removeAttribute('hidden');
+          renderTable(filtered);
+        }
+      }
+
+      async function persistStageChange(appId, newStage) {
+        var app = state.applications.find(function (a) { return a.id === appId; });
+        if (!app || app.stage === newStage) return;
+
+        var check = validateStageTransition(app, newStage);
+        if (!check.ok) {
+          showToast('warning', 'Blocked transition to ' + newStage + ': ' + check.reason);
+          renderAll();
+          return;
+        }
+
+        var prevStage = app.stage;
+        var prevBin = app.currentReaderBin;
+        app.stage = newStage;
+        if (newStage === 'COMPLETE_READY_FOR_REVIEW' && (!app.currentReaderBin || app.currentReaderBin === 'NONE')) {
+          app.currentReaderBin = 'FIRST_READ';
+        } else if (newStage === 'IN_COMMITTEE') {
+          app.currentReaderBin = 'COMMITTEE';
+        } else if (newStage === 'DECISION_STAGED' || newStage === 'DECISION_RELEASED' || newStage === 'MATRICULATED') {
+          app.currentReaderBin = 'DEAN_FINAL';
+        }
+        if (newStage === 'DECISION_RELEASED' || newStage === 'WITHDRAWN') {
+          state.includeExtendedStages = true;
+        }
+        renderAll();
+
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          try {
+            await window.rapiderApi.updateById('EduApplication', app.id, {
+              stage: app.stage,
+              currentReaderBin: app.currentReaderBin,
+              version: (Number(app.version) || 1) + 1
+            });
+            purgeSwrCache();
+            if (typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('EDU_APPLICATIONS_UPDATED', { id: app.id, stage: app.stage });
+            }
+          } catch (err) {
+            app.stage = prevStage;
+            app.currentReaderBin = prevBin;
+            renderAll();
+            showToast('error', 'Failed to update stage: ' + (err && err.message ? err.message : 'Error'));
+            return;
+          }
+        }
+        showToast('success', app.applicationNumber + ' moved to ' + newStage);
+      }
+
+      function openChecklistDrawer(appId) {
+        state.activeChecklistAppId = appId;
+        renderChecklistDrawerBody();
+        var drawer = document.getElementById('checklistDrawer');
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function renderChecklistDrawerBody() {
+        var app = state.applications.find(function (a) { return a.id === state.activeChecklistAppId; });
+        if (!app) return;
+        var prog = state.programById[app.targetProgramId] || { code: '' };
+        var term = state.termById[app.targetTermId] || { code: '' };
+        document.getElementById('checklistDrawerTitle').textContent = app.applicationNumber + ' · ' + app.applicantName;
+        document.getElementById('checklistDrawerSub').textContent = prog.code + ' · ' + term.code + ' · Stage: ' + app.stage + ' · Fee: ' + app.feeStatus;
+
+        var link = document.getElementById('checklistDrawerDossierLink');
+        link.setAttribute('href', '#/application-reader-detail/' + encodeURIComponent(app.id));
+
+        var items = state.checklistByAppId[app.id] || [];
+        var recs = state.recsByAppId[app.id] || [];
+        var body = document.getElementById('checklistDrawerBody');
+
+        var html = '<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Document Checklist Items (' + items.length + ')</div>';
+        if (items.length === 0) {
+          html += '<div class="ai-brief-card">No granular checklist items uploaded yet for this draft file. Add or import transcripts to advance past <code>STARTED</code>.</div>';
+        } else {
+          html += items.map(function (item) {
+            var stTone = item.status === 'VERIFIED' || item.status === 'WAIVED' ? 'tag-ok'
+              : (item.status === 'REJECTED_REUPLOAD' || item.status === 'MISSING' ? 'tag-danger' : 'tag-warn');
+            return (
+              '<div class="checklist-item-card">' +
+                '<div class="checklist-item-top">' +
+                  '<div>' +
+                    '<div style="font-weight:700;color:var(--ink);">' + esc(item.label) + '</div>' +
+                    '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">' +
+                      '<span>' + esc(item.phase) + '</span> · <code>' + esc(item.itemCode) + '</code>' +
+                      (item.driveFileId ? ' · <i class="fas fa-file-pdf"></i> ' + esc(item.driveFileId) : ' · No file uploaded') +
+                    '</div>' +
+                  '</div>' +
+                  '<span class="tag ' + stTone + '">' + esc(item.status) + '</span>' +
+                '</div>' +
+                '<div class="checklist-item-actions">' +
+                  '<button type="button" class="btn btn-xs btn-primary" data-action="verify-item" data-item-id="' + esc(item.id) + '" style="color: #ffffff !important;"><i class="fas fa-check"></i><span>Verify</span></button>' +
+                  '<button type="button" class="btn btn-xs" data-action="reject-item" data-item-id="' + esc(item.id) + '"><i class="fas fa-rotate-left"></i><span>Reject (Re-Upload)</span></button>' +
+                  '<button type="button" class="btn btn-xs" data-action="waive-item" data-item-id="' + esc(item.id) + '"><i class="fas fa-shield"></i><span>Waive</span></button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        html += '<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-top:6px;">Confidential Recommendations (FERPA Seal)</div>';
+        if (recs.length === 0) {
+          html += '<div class="ai-brief-card">No recommender requests attached to this application yet.</div>';
+        } else {
+          html += recs.map(function (r) {
+            return (
+              '<div class="checklist-item-card">' +
+                '<div class="checklist-item-top">' +
+                  '<div>' +
+                    '<div style="font-weight:700;color:var(--ink);">' + esc(r.recommenderName) + ' (' + esc(r.recommenderRole) + ')</div>' +
+                    (r.waivedRightToView
+                      ? '<div style="margin-top:4px;"><span class="tag tag-primary"><i class="fas fa-lock"></i> FERPA Waived — Applicant Redacted</span></div>'
+                      : '<div style="margin-top:4px;"><span class="tag tag-neutral">Non-Waived Recommendation</span></div>') +
+                  '</div>' +
+                  '<span class="tag ' + (r.status === 'VERIFIED' ? 'tag-ok' : 'tag-warn') + '">' + esc(r.status) + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        body.innerHTML = html;
+      }
+
+      async function mutateChecklistItemStatus(itemId, newStatus) {
+        var item = state.checklistItems.find(function (i) { return i.id === itemId; });
+        if (!item) return;
+        item.status = newStatus;
+        if (newStatus === 'VERIFIED') item.verifiedAt = new Date().toISOString();
+
+        var app = state.applications.find(function (a) { return a.id === item.applicationId; });
+        rebuildLookupMaps();
+
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          try {
+            await window.rapiderApi.updateById('EduApplicationChecklistItem', item.id, {
+              status: item.status,
+              verifiedAt: item.verifiedAt || null,
+              version: (Number(item.version) || 1) + 1
+            });
+          } catch (err) {
+            showToast('error', 'Failed to save checklist item: ' + (err && err.message ? err.message : 'Error'));
+          }
+        }
+
+        if (app && (app.stage === 'STARTED' || app.stage === 'AWAITING_CHECKLIST')) {
+          var chk = getPreDecisionSummary(app);
+          if (chk.blockingItems.length === 0 && chk.totalRequired > 0 && (app.feeStatus === 'PAID' || app.feeStatus === 'WAIVED')) {
+            app.stage = 'COMPLETE_READY_FOR_REVIEW';
+            app.currentReaderBin = 'FIRST_READ';
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              try {
+                await window.rapiderApi.updateById('EduApplication', app.id, {
+                  stage: app.stage,
+                  currentReaderBin: app.currentReaderBin,
+                  version: (Number(app.version) || 1) + 1
+                });
+              } catch (_) {}
+            }
+            showToast('success', app.applicationNumber + ' checklist complete — auto-advanced to COMPLETE_READY_FOR_REVIEW (FIRST_READ)!');
+          } else {
+            showToast('info', item.label + ' marked ' + newStatus);
+          }
+        } else {
+          showToast('info', item.label + ' marked ' + newStatus);
+        }
+
+        purgeSwrCache();
+        renderAll();
+        renderChecklistDrawerBody();
+      }
+
+      function closeModalById(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+
+      function openModalById(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function populateApplicationDrawerSelects() {
+        var inqSel = document.getElementById('appInquirySelect');
+        inqSel.innerHTML = state.inquiries.map(function (i) {
+          return '<option value="' + esc(i.id) + '">' + esc(i.fullName || (i.firstName + ' ' + i.lastName)) + ' (' + esc(i.email) + ')</option>';
+        }).join('');
+
+        var progSel = document.getElementById('appProgramSelect');
+        progSel.innerHTML = state.programs.map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(p.code) + ' — ' + esc(p.title) + '</option>';
+        }).join('');
+
+        var termSel = document.getElementById('appTermSelect');
+        termSel.innerHTML = state.terms.map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.code) + ' — ' + esc(t.name) + '</option>';
+        }).join('');
+      }
+
+      function openApplicationDrawer(appId) {
+        populateApplicationDrawerSelects();
+        state.editingAppId = appId || null;
+        var titleEl = document.getElementById('appDrawerTitle');
+        if (appId) {
+          var app = state.applications.find(function (a) { return a.id === appId; });
+          if (!app) return;
+          titleEl.textContent = 'Edit ' + app.applicationNumber + ' · ' + app.applicantName;
+          document.getElementById('appInquirySelect').value = app.inquiryId || '';
+          document.getElementById('appProgramSelect').value = app.targetProgramId || '';
+          document.getElementById('appTermSelect').value = app.targetTermId || '';
+          document.getElementById('appRoundSelect').value = app.roundType || 'EARLY_ACTION';
+          document.getElementById('appFeeStatusSelect').value = app.feeStatus || 'UNPAID';
+          document.getElementById('appStageSelect').value = app.stage || 'STARTED';
+          document.getElementById('appBinSelect').value = app.currentReaderBin || 'NONE';
+          document.getElementById('appVisaCheckbox').checked = Boolean(app.requiresStudentVisa);
+        } else {
+          titleEl.textContent = 'New Application Record';
+          document.getElementById('appRoundSelect').value = 'EARLY_ACTION';
+          document.getElementById('appFeeStatusSelect').value = 'UNPAID';
+          document.getElementById('appStageSelect').value = 'STARTED';
+          document.getElementById('appBinSelect').value = 'NONE';
+          document.getElementById('appVisaCheckbox').checked = false;
+        }
+        openModalById('applicationDrawer');
+      }
+
+      async function handleApplicationFormSubmit(ev) {
+        ev.preventDefault();
+        var btn = document.getElementById('btnSaveApplication');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+
+        try {
+          var inquiryId = document.getElementById('appInquirySelect').value;
+          var inq = state.inquiryById[inquiryId] || {};
+          var payload = {
+            inquiryId: inquiryId,
+            targetProgramId: document.getElementById('appProgramSelect').value,
+            targetTermId: document.getElementById('appTermSelect').value,
+            roundType: document.getElementById('appRoundSelect').value,
+            feeStatus: document.getElementById('appFeeStatusSelect').value,
+            stage: document.getElementById('appStageSelect').value,
+            currentReaderBin: document.getElementById('appBinSelect').value,
+            requiresStudentVisa: document.getElementById('appVisaCheckbox').checked,
+            applicantName: inq.fullName || (inq.firstName ? inq.firstName + ' ' + inq.lastName : 'Prospective Applicant'),
+            applicationFeeAmount: 75
+          };
+
+          if (state.editingAppId) {
+            var existing = state.applications.find(function (a) { return a.id === state.editingAppId; });
+            if (existing) {
+              if (payload.stage !== existing.stage) {
+                var check = validateStageTransition(Object.assign({}, existing, payload), payload.stage);
+                if (!check.ok) {
+                  showToast('warning', check.reason);
+                  return;
+                }
+              }
+              Object.assign(existing, payload);
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('EduApplication', existing.id, Object.assign({}, payload, { version: (Number(existing.version) || 1) + 1 }));
+              }
+              showToast('success', existing.applicationNumber + ' updated.');
+            }
+          } else {
+            var nextNum = 4260 + state.applications.length;
+            var newRecord = Object.assign({
+              id: 'app-preview-' + Date.now(),
+              applicationNumber: 'APP-2026-0' + nextNum,
+              submittedAt: new Date().toISOString(),
+              version: 1,
+              status: 'ACTIVE',
+              isDeleted: false
+            }, payload);
+
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              var created = await window.rapiderApi.create('EduApplication', newRecord);
+              if (created && created.id) newRecord = created;
+            }
+            state.applications.unshift(newRecord);
+            showToast('success', 'Created ' + newRecord.applicationNumber + ' (' + newRecord.applicantName + ').');
+          }
+
+          purgeSwrCache();
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('EDU_APPLICATIONS_UPDATED', { source: 'applications-board' });
+          }
+          closeModalById('applicationDrawer');
+          renderAll();
+        } catch (err) {
+          showToast('error', 'Save failed: ' + (err && err.message ? err.message : 'Network error'));
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function renderImportPreview() {
+        var feed = document.getElementById('importFeedSelect').value;
+        var rows = IMPORT_FEED_BATCHES[feed] || IMPORT_FEED_BATCHES.COMMON_APP;
+        document.getElementById('importPreviewList').innerHTML = rows.map(function (r) {
+          var badgeCls = r.mode === 'CREATE' ? 'tag-primary' : 'tag-ok';
+          return (
+            '<div class="batch-preview-row">' +
+              '<div>' +
+                '<div style="font-weight:700;color:var(--ink);">' + esc(r.appNumber) + ' · ' + esc(r.applicantName) + '</div>' +
+                '<div style="font-size:11.5px;color:var(--muted);">' + esc(r.email) + ' · Match: ' + esc(r.matchConfidence) + '</div>' +
+                '<div style="font-size:11.5px;color:var(--primary-ink);margin-top:2px;">' + esc(r.actionLabel) + '</div>' +
+              '</div>' +
+              '<span class="tag ' + badgeCls + '">' + esc(r.mode) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      async function executeImportBatch() {
+        var btn = document.getElementById('btnExecuteImportBatch');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Importing...</span>';
+        try {
+          var feed = document.getElementById('importFeedSelect').value;
+          var rows = IMPORT_FEED_BATCHES[feed] || [];
+          var updatedCount = 0;
+
+          rows.forEach(function (row) {
+            var app = state.applications.find(function (a) { return a.applicationNumber === row.appNumber; });
+            if (row.mode === 'CREATE' && !app) {
+              var newInqId = 'inq-import-' + Date.now();
+              state.inquiries.push({
+                id: newInqId,
+                firstName: 'Devon',
+                lastName: 'Park',
+                fullName: row.applicantName,
+                email: row.email,
+                priorityFlags: []
+              });
+              var newApp = {
+                id: 'app-04264',
+                inquiryId: newInqId,
+                targetTermId: 'term-fall-2026',
+                targetProgramId: 'prog-bs-cs',
+                applicationNumber: row.appNumber,
+                applicantName: row.applicantName,
+                roundType: 'REGULAR_DECISION',
+                applicationFeeAmount: 75,
+                feeStatus: 'PAID',
+                stage: 'AWAITING_CHECKLIST',
+                currentReaderBin: 'NONE',
+                requiresStudentVisa: false,
+                submittedAt: new Date().toISOString(),
+                version: 1,
+                isDeleted: false
+              };
+              state.applications.unshift(newApp);
+              state.checklistItems.push({
+                id: 'chk-import-1',
+                applicationId: newApp.id,
+                itemCode: 'TRANSCRIPT_HS',
+                label: 'Common App Official High School Transcript',
+                phase: 'PRE_DECISION',
+                isRequired: true,
+                driveFileId: 'drv_commonapp_devon_01',
+                status: 'UPLOADED_PENDING_VERIFY',
+                version: 1
+              });
+              updatedCount++;
+            } else if (app) {
+              var matchItem = state.checklistItems.find(function (c) { return c.applicationId === app.id && c.itemCode === row.itemCode; });
+              if (matchItem) {
+                matchItem.status = 'VERIFIED';
+                matchItem.driveFileId = matchItem.driveFileId || 'drv_batch_' + row.itemCode.toLowerCase();
+                updatedCount++;
+              } else {
+                state.checklistItems.push({
+                  id: 'chk-batch-' + Date.now() + '-' + updatedCount,
+                  applicationId: app.id,
+                  itemCode: row.itemCode,
+                  label: row.actionLabel,
+                  phase: 'PRE_DECISION',
+                  isRequired: true,
+                  driveFileId: 'drv_batch_' + row.itemCode.toLowerCase(),
+                  status: 'UPLOADED_PENDING_VERIFY',
+                  version: 1
+                });
+                updatedCount++;
+              }
+            }
+          });
+
+          closeModalById('importBatchModal');
+          renderAll();
+          showToast('success', 'Imported ' + feed + ' batch: reconciled ' + updatedCount + ' checklist/application records.');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function populateNudgeModal() {
+        var incompleteApps = state.applications.filter(function (a) {
+          if (!a || a.isDeleted === true) return false;
+          return a.stage === 'STARTED' || a.stage === 'AWAITING_CHECKLIST' || a.feeStatus === 'UNPAID' || getPreDecisionSummary(a).blockingItems.length > 0;
+        });
+        var targets = incompleteApps.length > 0 ? incompleteApps : state.applications.slice(0, 3);
+        var sel = document.getElementById('nudgeTargetSelect');
+        sel.innerHTML = targets.map(function (a) {
+          return '<option value="' + esc(a.id) + '">' + esc(a.applicationNumber) + ' · ' + esc(a.applicantName) + ' (' + esc(a.stage) + ')</option>';
+        }).join('');
+        refreshNudgeDraft();
+      }
+
+      function refreshNudgeDraft() {
+        var appId = document.getElementById('nudgeTargetSelect').value;
+        var channel = document.getElementById('nudgeChannelSelect').value;
+        var app = state.applications.find(function (a) { return a.id === appId; });
+        if (!app) return;
+
+        var items = (state.checklistByAppId[app.id] || []).filter(function (i) {
+          return i.status === 'MISSING' || i.status === 'REJECTED_REUPLOAD' || i.status === 'UPLOADED_PENDING_VERIFY';
+        });
+        var missingLines = items.map(function (i) {
+          return '- ' + i.label + ' [' + i.status + ']';
+        });
+        if (app.feeStatus === 'UNPAID') {
+          missingLines.push('- Application Fee ($75.00 USD) [UNPAID — submit payment or request waiver]');
+        }
+        if (missingLines.length === 0) {
+          missingLines.push('- Upload remaining official school transcript and counselor recommendation');
+        }
+
+        if (channel === 'SMS') {
+          document.getElementById('nudgeSubjectInput').value = '48-Hour Checklist Deadline SMS (MktSmsMessage)';
+          document.getElementById('nudgeMessageTextarea').value =
+            'Northbridge Admissions (' + app.applicationNumber + '): Hi ' + app.applicantName.split(' ')[0] +
+            ', ' + items.length + ' checklist item(s) still need attention (' +
+            (items[0] ? items[0].itemCode : 'APPLICATION_ITEMS') + '). Upload in your portal before round deadline.';
+        } else {
+          document.getElementById('nudgeSubjectInput').value = 'Action Required: Complete your ' + app.applicationNumber + ' application checklist';
+          document.getElementById('nudgeMessageTextarea').value =
+            'Dear ' + app.applicantName + ',\n\nTo move your ' + app.roundType + ' application (' + app.applicationNumber +
+            ') into Holistic First Read, please resolve the following outstanding item(s):\n' +
+            missingLines.join('\n') +
+            '\n\nWarm regards,\nNorthbridge Admissions Office';
+        }
+      }
+
+      async function sendGroundedNudge() {
+        var btn = document.getElementById('btnSendNudge');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Dispatching...</span>';
+        try {
+          var appId = document.getElementById('nudgeTargetSelect').value;
+          var channel = document.getElementById('nudgeChannelSelect').value;
+          var app = state.applications.find(function (a) { return a.id === appId; });
+          if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+            try {
+              await window.rapiderApi.startWorkflow('missingChecklistAndSummerMeltNudgeWorkflow', {
+                applicationId: appId,
+                channel: channel,
+                subject: document.getElementById('nudgeSubjectInput').value,
+                body: document.getElementById('nudgeMessageTextarea').value
+              });
+            } catch (_) {}
+          }
+          closeModalById('nudgeDrafterModal');
+          showToast('success', 'Queued ' + channel + ' checklist nudge for ' + (app ? app.applicantName : 'applicant') + '.');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function openFeeWaiverModal(appId) {
+        state.activeWaiverAppId = appId;
+        var app = state.applications.find(function (a) { return a.id === appId; });
+        if (!app) return;
+        document.getElementById('waiverApplicantLabel').textContent = app.applicationNumber + ' · ' + app.applicantName + ' ($75.00 USD)';
+        document.getElementById('waiverNoteInput').value = app.applicantName.indexOf('Ortiz') !== -1
+          ? 'Staff-child dependent of Prof. Samuel Ortiz (HR EMP-FAC-014)'
+          : 'Verified counselor fee-waiver attestation';
+        openModalById('feeWaiverModal');
+      }
+
+      async function confirmFeeWaiver() {
+        var btn = document.getElementById('btnConfirmWaiverWorkItem');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Approving...</span>';
+        try {
+          var app = state.applications.find(function (a) { return a.id === state.activeWaiverAppId; });
+          if (!app) return;
+          app.feeStatus = 'WAIVED';
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            try {
+              await window.rapiderApi.updateById('EduApplication', app.id, {
+                feeStatus: 'WAIVED',
+                version: (Number(app.version) || 1) + 1
+              });
+              purgeSwrCache();
+            } catch (_) {}
+          }
+          closeModalById('feeWaiverModal');
+          renderAll();
+          showToast('success', 'Fee Waiver WorkItem approved — ' + app.applicationNumber + ' fee marked WAIVED.');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function openConfirmDeleteModal(appId) {
+        var app = state.applications.find(function (a) { return a.id === appId; });
+        if (!app) return;
+        document.getElementById('confirmModalTitle').textContent = 'Delete ' + app.applicationNumber;
+        document.getElementById('confirmModalMessage').textContent =
+          'Are you sure you want to delete the application for "' + app.applicantName + '" (' + app.applicationNumber + ')? This action cannot be undone.';
+        state.pendingConfirmFn = async function () {
+          if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+            await window.rapiderApi.deleteById('EduApplication', app.id);
+            purgeSwrCache();
+          }
+          state.applications = state.applications.filter(function (a) { return a.id !== app.id; });
+          renderAll();
+          showToast('success', 'Deleted ' + app.applicationNumber + '.');
+        };
+        openModalById('confirmModal');
+      }
+
+      function applyNaturalLanguageQuery(rawQuery) {
+        var q = String(rawQuery || '').trim().toLowerCase();
+        if (!q) return;
+
+        state.stageFilter = 'ALL';
+        state.roundFilter = 'ALL';
+        state.binFilter = 'ALL';
+        state.feeFilter = 'ALL';
+        state.visaOnly = false;
+        state.priorityFilter = 'ALL';
+        state.programFilter = 'ALL';
+        state.searchTerm = '';
+
+        var matched = false;
+        if (q.indexOf('early action') !== -1) { state.roundFilter = 'EARLY_ACTION'; matched = true; }
+        else if (q.indexOf('early decision') !== -1) { state.roundFilter = 'EARLY_DECISION'; matched = true; }
+        else if (q.indexOf('regular decision') !== -1) { state.roundFilter = 'REGULAR_DECISION'; matched = true; }
+        else if (q.indexOf('rolling') !== -1) { state.roundFilter = 'ROLLING'; matched = true; }
+        else if (q.indexOf('transfer') !== -1) { state.roundFilter = 'TRANSFER'; matched = true; }
+        else if (q.indexOf('k-12') !== -1 || q.indexOf('k12') !== -1) { state.roundFilter = 'K12_STANDARD'; matched = true; }
+
+        if (q.indexOf('committee') !== -1) { state.binFilter = 'COMMITTEE'; matched = true; }
+        else if (q.indexOf('second read') !== -1) { state.binFilter = 'SECOND_READ'; matched = true; }
+        else if (q.indexOf('first read') !== -1) { state.binFilter = 'FIRST_READ'; matched = true; }
+        else if (q.indexOf('dean') !== -1) { state.binFilter = 'DEAN_FINAL'; matched = true; }
+
+        if (q.indexOf('awaiting') !== -1 || q.indexOf('blocked') !== -1 || q.indexOf('missing') !== -1 || q.indexOf('checklist') !== -1) {
+          state.stageFilter = 'AWAITING_CHECKLIST';
+          matched = true;
+        } else if (q.indexOf('matriculated') !== -1) {
+          state.stageFilter = 'MATRICULATED';
+          matched = true;
+        }
+
+        if (q.indexOf('unpaid') !== -1 || q.indexOf('waiver') !== -1) { state.feeFilter = 'UNPAID'; matched = true; }
+        else if (q.indexOf('waived') !== -1) { state.feeFilter = 'WAIVED'; matched = true; }
+        else if (q.indexOf('paid') !== -1) { state.feeFilter = 'PAID'; matched = true; }
+
+        if (q.indexOf('visa') !== -1 || q.indexOf('f-1') !== -1 || q.indexOf('international') !== -1) {
+          state.visaOnly = true;
+          state.includeExtendedStages = true;
+          matched = true;
+        }
+        if (q.indexOf('sibling') !== -1) { state.priorityFilter = 'SIBLING'; matched = true; }
+        if (q.indexOf('legacy') !== -1) { state.priorityFilter = 'ALUMNI_LEGACY'; matched = true; }
+        if (q.indexOf('staff') !== -1) { state.priorityFilter = 'STAFF_CHILD'; matched = true; }
+        if (q.indexOf('bs-cs') !== -1 || q.indexOf('computer science') !== -1) { state.programFilter = 'BS-CS'; matched = true; }
+
+        if (!matched) {
+          state.searchTerm = rawQuery.trim();
+        }
+        saveUiState();
+        renderAll();
+        showToast('info', 'Applied filter chips from query.');
+      }
+
+      async function runAiPipelineAnalysis(promptText) {
+        var btn = document.getElementById('btnRunAiQuery');
+        var out = document.getElementById('aiResponseBox');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Analyzing...</span>';
+        try {
+          var active = state.applications.filter(function (a) { return a && a.isDeleted !== true; });
+          var blocked = active.filter(function (a) {
+            return a.stage === 'AWAITING_CHECKLIST' || a.stage === 'STARTED' || a.feeStatus === 'UNPAID' || getPreDecisionSummary(a).blockingItems.length > 0;
+          });
+          var committee = active.filter(function (a) { return a.currentReaderBin === 'COMMITTEE'; });
+
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'education-admissions-and-enrollment-management',
+              route: 'applications-board',
+              prompt: promptText,
+              recordCount: active.length
+            });
+          }
+
+          var html = '<strong>Grounded Checklist &amp; Bin Summary (' + active.length + ' applications)</strong><ul>';
+          blocked.forEach(function (a) {
+            var chk = getPreDecisionSummary(a);
+            html += '<li><strong>' + esc(a.applicationNumber) + ' (' + esc(a.applicantName) + ')</strong> — Stage: <code>' + esc(a.stage) + '</code>, Fee: <code>' + esc(a.feeStatus) + '</code>, Checklist: ' + esc(chk.summaryText) + '</li>';
+          });
+          committee.forEach(function (a) {
+            html += '<li><strong>' + esc(a.applicationNumber) + ' (' + esc(a.applicantName) + ')</strong> — Queued in <code>COMMITTEE</code> bin (' + esc(a.roundType) + ').</li>';
+          });
+          html += '</ul>';
+          out.innerHTML = html;
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function clearAllFilters() {
+        state.stageFilter = 'ALL';
+        state.roundFilter = 'ALL';
+        state.binFilter = 'ALL';
+        state.feeFilter = 'ALL';
+        state.visaOnly = false;
+        state.priorityFilter = 'ALL';
+        state.programFilter = 'ALL';
+        state.searchTerm = '';
+        saveUiState();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function setupKanbanWebComponent() {
+        var kanbanEl = document.getElementById('applicationsKanban');
+        if (!kanbanEl) return;
+
+        function bindKanbanListeners() {
+          if (state.kanbanWebComponentReady) return;
+          state.kanbanWebComponentReady = true;
+          kanbanEl.addEventListener('itemDrop', function (ev) {
+            var detail = ev && ev.detail ? ev.detail : null;
+            if (!detail || !detail.item || !detail.newValue) return;
+            persistStageChange(detail.item.id, detail.newValue);
+          });
+          kanbanEl.addEventListener('itemClick', function (ev) {
+            var item = ev && ev.detail ? ev.detail : null;
+            if (item && item.id) navigateToDossier(item.id);
+          });
+          renderAll();
+        }
+
+        if (window.customElements && window.customElements.get('rapider-kanban')) {
+          bindKanbanListeners();
+        } else if (window.customElements && typeof window.customElements.whenDefined === 'function') {
+          window.customElements.whenDefined('rapider-kanban').then(bindKanbanListeners).catch(function () {});
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById('brandHomeBtn').addEventListener('click', function () {
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            window.rapiderApi.navigate(['admissions-pulse']);
+          } else {
+            window.location.hash = '#/admissions-pulse';
+          }
+        });
+
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          document.getElementById('suiteSidebar').classList.add('open');
+          document.getElementById('mobileShade').classList.add('open');
+        });
+        document.getElementById('mobileShade').addEventListener('click', function () {
+          document.getElementById('suiteSidebar').classList.remove('open');
+          document.getElementById('mobileShade').classList.remove('open');
+        });
+
+        document.getElementById('btnToggleExtendedStages').addEventListener('click', function () {
+          state.includeExtendedStages = !state.includeExtendedStages;
+          saveUiState();
+          renderAll();
+        });
+
+        document.getElementById('stageFlowStrip').addEventListener('click', function (ev) {
+          var step = ev.target.closest('[data-action="filter-stage"]');
+          if (!step) return;
+          var clicked = step.getAttribute('data-stage');
+          state.stageFilter = (state.stageFilter === clicked) ? 'ALL' : clicked;
+          saveUiState();
+          renderAll();
+        });
+
+        document.getElementById('nlQueryForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          applyNaturalLanguageQuery(document.getElementById('nlQueryInput').value);
+        });
+
+        document.getElementById('nlQueryBar').addEventListener('click', function (ev) {
+          var btn = ev.target.closest('[data-action="nl-preset"]');
+          if (!btn) return;
+          var q = btn.getAttribute('data-query') || '';
+          document.getElementById('nlQueryInput').value = q;
+          applyNaturalLanguageQuery(q);
+        });
+
+        document.getElementById('btnViewKanban').addEventListener('click', function () {
+          state.viewMode = 'kanban';
+          saveUiState();
+          renderAll();
+        });
+        document.getElementById('btnViewTable').addEventListener('click', function () {
+          state.viewMode = 'table';
+          saveUiState();
+          renderAll();
+        });
+
+        document.getElementById('btnVisaToggle').addEventListener('click', function () {
+          state.visaOnly = !state.visaOnly;
+          if (state.visaOnly) state.includeExtendedStages = true;
+          saveUiState();
+          renderAll();
+        });
+
+        document.getElementById('filterRound').addEventListener('change', function (ev) {
+          state.roundFilter = ev.target.value;
+          saveUiState();
+          renderAll();
+        });
+        document.getElementById('filterBin').addEventListener('change', function (ev) {
+          state.binFilter = ev.target.value;
+          saveUiState();
+          renderAll();
+        });
+        document.getElementById('filterFee').addEventListener('change', function (ev) {
+          state.feeFilter = ev.target.value;
+          saveUiState();
+          renderAll();
+        });
+        document.getElementById('searchInput').addEventListener('input', function (ev) {
+          state.searchTerm = ev.target.value;
+          saveUiState();
+          renderAll();
+        });
+
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (ev) {
+          var clearBtn = ev.target.closest('[data-action="clear-all-filters"]');
+          if (clearBtn) { clearAllFilters(); return; }
+          var rem = ev.target.closest('[data-action="remove-filter-chip"]');
+          if (!rem) return;
+          var key = rem.getAttribute('data-filter-key');
+          if (key === 'stage') state.stageFilter = 'ALL';
+          else if (key === 'round') state.roundFilter = 'ALL';
+          else if (key === 'bin') state.binFilter = 'ALL';
+          else if (key === 'fee') state.feeFilter = 'ALL';
+          else if (key === 'visa') state.visaOnly = false;
+          else if (key === 'priority') state.priorityFilter = 'ALL';
+          else if (key === 'program') state.programFilter = 'ALL';
+          else if (key === 'search') state.searchTerm = '';
+          saveUiState();
+          renderAll();
+        });
+
+        document.getElementById('btnEmptyClear').addEventListener('click', clearAllFilters);
+
+        // Card & Table Delegated Actions
+        var workbench = document.querySelector('.workbench-panel');
+        workbench.addEventListener('click', function (ev) {
+          var dossierLink = ev.target.closest('[data-action="open-dossier"]');
+          if (dossierLink) {
+            saveUiState();
+            return;
+          }
+          var actEl = ev.target.closest('[data-action]');
+          if (!actEl) return;
+          var action = actEl.getAttribute('data-action');
+          var appId = actEl.getAttribute('data-app-id');
+          if (action === 'open-checklist' && appId) openChecklistDrawer(appId);
+          else if (action === 'open-waiver' && appId) openFeeWaiverModal(appId);
+          else if (action === 'edit-app' && appId) openApplicationDrawer(appId);
+          else if (action === 'delete-app' && appId) openConfirmDeleteModal(appId);
+        });
+
+        workbench.addEventListener('change', function (ev) {
+          var sel = ev.target.closest('[data-action="move-stage"]');
+          if (!sel) return;
+          var appId = sel.getAttribute('data-app-id');
+          persistStageChange(appId, sel.value);
+        });
+
+        // HTML5 Drag & Drop on Fallback Lanes
+        var draggedAppId = null;
+        var fallbackBoard = document.getElementById('kanbanFallbackBoard');
+        fallbackBoard.addEventListener('dragstart', function (ev) {
+          var card = ev.target.closest('.app-card');
+          if (!card) return;
+          draggedAppId = card.getAttribute('data-app-id');
+          if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', draggedAppId || '');
+        });
+        fallbackBoard.addEventListener('dragover', function (ev) {
+          var lane = ev.target.closest('.kanban-lane');
+          if (!lane) return;
+          ev.preventDefault();
+          lane.classList.add('drag-over');
+        });
+        fallbackBoard.addEventListener('dragleave', function (ev) {
+          var lane = ev.target.closest('.kanban-lane');
+          if (lane) lane.classList.remove('drag-over');
+        });
+        fallbackBoard.addEventListener('drop', function (ev) {
+          var lane = ev.target.closest('.kanban-lane');
+          if (!lane) return;
+          ev.preventDefault();
+          lane.classList.remove('drag-over');
+          var appId = draggedAppId || (ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : '');
+          var targetStage = lane.getAttribute('data-lane-stage');
+          draggedAppId = null;
+          if (appId && targetStage) persistStageChange(appId, targetStage);
+        });
+
+        // Header & Modal Buttons
+        document.getElementById('btnNewApplication').addEventListener('click', function () { openApplicationDrawer(null); });
+        document.getElementById('btnCloseAppDrawer').addEventListener('click', function () { closeModalById('applicationDrawer'); });
+        document.getElementById('btnCancelAppDrawer').addEventListener('click', function () { closeModalById('applicationDrawer'); });
+        document.getElementById('applicationForm').addEventListener('submit', handleApplicationFormSubmit);
+
+        document.getElementById('btnCloseChecklistDrawer').addEventListener('click', function () { closeModalById('checklistDrawer'); });
+        document.getElementById('btnChecklistDone').addEventListener('click', function () { closeModalById('checklistDrawer'); });
+        document.getElementById('checklistDrawerBody').addEventListener('click', function (ev) {
+          var btn = ev.target.closest('[data-action]');
+          if (!btn) return;
+          var act = btn.getAttribute('data-action');
+          var itemId = btn.getAttribute('data-item-id');
+          if (act === 'verify-item') mutateChecklistItemStatus(itemId, 'VERIFIED');
+          else if (act === 'reject-item') mutateChecklistItemStatus(itemId, 'REJECTED_REUPLOAD');
+          else if (act === 'waive-item') mutateChecklistItemStatus(itemId, 'WAIVED');
+        });
+
+        document.getElementById('btnImportBatch').addEventListener('click', function () {
+          renderImportPreview();
+          openModalById('importBatchModal');
+        });
+        document.getElementById('importFeedSelect').addEventListener('change', renderImportPreview);
+        document.getElementById('btnCloseImportModal').addEventListener('click', function () { closeModalById('importBatchModal'); });
+        document.getElementById('btnCancelImportModal').addEventListener('click', function () { closeModalById('importBatchModal'); });
+        document.getElementById('btnExecuteImportBatch').addEventListener('click', executeImportBatch);
+
+        document.getElementById('btnOpenNudgeModal').addEventListener('click', function () {
+          populateNudgeModal();
+          openModalById('nudgeDrafterModal');
+        });
+        document.getElementById('nudgeChannelSelect').addEventListener('change', refreshNudgeDraft);
+        document.getElementById('nudgeTargetSelect').addEventListener('change', refreshNudgeDraft);
+        document.getElementById('btnCloseNudgeModal').addEventListener('click', function () { closeModalById('nudgeDrafterModal'); });
+        document.getElementById('btnCancelNudgeModal').addEventListener('click', function () { closeModalById('nudgeDrafterModal'); });
+        document.getElementById('btnSendNudge').addEventListener('click', sendGroundedNudge);
+
+        document.getElementById('btnCancelWaiverModal').addEventListener('click', function () { closeModalById('feeWaiverModal'); });
+        document.getElementById('btnConfirmWaiverWorkItem').addEventListener('click', confirmFeeWaiver);
+
+        document.getElementById('btnAskRapider').addEventListener('click', function () { openModalById('aiDrawer'); });
+        document.getElementById('btnCloseAiDrawer').addEventListener('click', function () { closeModalById('aiDrawer'); });
+        document.getElementById('btnCloseAiFooter').addEventListener('click', function () { closeModalById('aiDrawer'); });
+        document.getElementById('aiPromptForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          runAiPipelineAnalysis(document.getElementById('aiPromptInput').value);
+        });
+
+        document.getElementById('btnConfirmCancel').addEventListener('click', function () {
+          state.pendingConfirmFn = null;
+          closeModalById('confirmModal');
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var fn = state.pendingConfirmFn;
+          state.pendingConfirmFn = null;
+          closeModalById('confirmModal');
+          if (typeof fn === 'function') await fn();
+        });
+      }
+
+      async function loadData() {
+        var api = window.rapiderApi;
+        if (!api || typeof api.findSWR !== 'function') {
+          state.terms = PREVIEW_TERMS.slice();
+          state.programs = PREVIEW_PROGRAMS.slice();
+          state.employees = PREVIEW_EMPLOYEES.slice();
+          state.inquiries = PREVIEW_INQUIRIES.slice();
+          state.invoices = PREVIEW_INVOICES.slice();
+          state.applications = PREVIEW_APPLICATIONS.slice();
+          state.checklistItems = PREVIEW_CHECKLIST_ITEMS.slice();
+          state.recs = PREVIEW_RECS.slice();
+          renderAll();
+          return;
+        }
+
+        try {
+          var res = await Promise.all([
+            api.findSWR('EduApplication', {}),
+            api.countSWR('EduApplication', {}),
+            api.findSWR('EduApplicationChecklistItem', {}),
+            api.findSWR('EduAdmissionsInquiry', {}),
+            api.findSWR('EduAcademicProgram', {}),
+            api.findSWR('EduAcademicTerm', {}),
+            api.findSWR('FinInvoice', {}),
+            api.findSWR('EduRecommendationRequest', {}),
+            api.findSWR('HrEmployee', {})
+          ]);
+
+          var clean = function (arr) {
+            return (Array.isArray(arr) ? arr : []).filter(function (r) { return r && r.isDeleted !== true; });
+          };
+
+          state.applications = clean(res[0]);
+          state.checklistItems = clean(res[2]);
+          state.inquiries = clean(res[3]);
+          state.programs = clean(res[4]);
+          state.terms = clean(res[5]);
+          state.invoices = clean(res[6]);
+          state.recs = clean(res[7]);
+          state.employees = clean(res[8]);
+          renderAll();
+        } catch (err) {
+          showToast('error', 'Failed to load applications: ' + (err && err.message ? err.message : 'Network error'));
+          state.applications = [];
+          renderAll();
+        }
+      }
+
+      restoreUiState();
+      bindEvents();
+      setupKanbanWebComponent();
+      loadData();
+
+      if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+        window.rapiderApi.on('EDU_APPLICATIONS_UPDATED', function () { loadData(); });
+        window.rapiderApi.on('EDU_ADMISSIONS_UPDATED', function () { loadData(); });
+      }
+    })();
+  </script>
+</body>
+</html>
