@@ -1,0 +1,3375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decisions &amp; Merit Scholarships — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-hover: #a63547;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    html.dark, .dark {
+      --bg: #111522;
+      --paper: #191f30;
+      --ink: #eef2fb;
+      --muted: #98a3ba;
+      --line: #283047;
+      --soft-line: #22293e;
+      --primary-soft: rgba(104, 84, 223, 0.18);
+      --primary-ink: #c7befa;
+      --ok-bg: rgba(31, 138, 104, 0.18);
+      --warn-bg: rgba(179, 107, 20, 0.2);
+      --danger-bg: rgba(192, 67, 86, 0.2);
+      --info-bg: rgba(46, 109, 180, 0.2);
+      --neutral-bg: rgba(88, 99, 122, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mr-1 { margin-right: 4px; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    html.dark .nav-link, .dark .nav-link { color: var(--muted); }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: var(--soft-line); color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page {
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 26px 30px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .head-left { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--soft-line); border-color: #d6dce9; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-danger, .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn-danger:hover, .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 7px; }
+    .btn-icon { width: 30px; height: 30px; padding: 0; border-radius: 7px; }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Embargo Command Hero */
+    .embargo-hero {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      padding: 20px 24px;
+      border: 1px solid #2f3454;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.05fr);
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hero-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7b1f4;
+    }
+    .hero-mask-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--hero-border);
+      font-size: 11px;
+      font-weight: 600;
+      color: #fde68a;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+    }
+    .hero-schedule-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--hero-muted);
+    }
+    .schedule-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--hero-border);
+      color: #eef2fb;
+      font-size: 12px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--hero-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero-stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .hero-stat-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* Dual Governance Meters */
+    .meters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .meter-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .meter-card:hover {
+      border-color: #c8cef0;
+      background: var(--soft-line);
+    }
+    .meter-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .meter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .meter-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .meter-code {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--neutral-bg);
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .meter-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .meter-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meter-track {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .meter-fill.ok { background: var(--ok); }
+    .meter-fill.warn { background: var(--warn); }
+    .meter-fill.danger { background: var(--danger); }
+    .meter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Workbench Panel */
+    .workbench-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .tab-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--primary-ink);
+      border-bottom-color: var(--primary);
+    }
+    .tab-count {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--neutral-bg);
+      color: var(--neutral);
+    }
+    .tab-btn.active .tab-count {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--soft-line);
+    }
+    .toolbar-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      min-width: 250px;
+      flex: 1 1 260px;
+      max-width: 340px;
+    }
+    .search-box i {
+      color: var(--muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .search-box input {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      width: 100%;
+      outline: none;
+    }
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      background: var(--soft-line);
+      border-bottom: 1px solid var(--line);
+    }
+    .active-filter-bar.visible { display: flex; }
+    .active-filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0;
+      font-size: 11px;
+      line-height: 1;
+    }
+    .filter-chip button:hover { color: var(--danger); }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.decisions-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1060px;
+    }
+    table.decisions-table thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--soft-line);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    table.decisions-table thead th.num,
+    table.decisions-table tbody td.num { text-align: right; }
+    table.decisions-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--soft-line);
+      vertical-align: top;
+      font-size: 13px;
+    }
+    table.decisions-table tbody tr:hover { background: var(--soft-line); }
+
+    .primary-id-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      font-size: 13.5px;
+    }
+    .primary-id-link:hover { text-decoration: underline; }
+    .sub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .sub-link:hover { color: var(--primary-ink); text-decoration: underline; }
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .money-main {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .money-net {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary-ink);
+    }
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .table-totals-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: var(--soft-line);
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .totals-figures {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .totals-figures strong { color: var(--ink); }
+
+    /* Empty State */
+    .empty-state {
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .empty-state h3 { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .empty-state p { margin: 0; font-size: 13px; color: var(--muted); max-width: 460px; }
+
+    /* Waitlist Rank Queue Panel */
+    .waitlist-section {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .waitlist-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--paper);
+    }
+    .waitlist-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .rank-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .waitlist-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Lower Governance Split (Waitlist Callout + Committee Thread) */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 16px;
+    }
+    .thread-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .thread-msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+    .thread-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .thread-msg-author { font-weight: 700; color: var(--ink); }
+    .thread-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thread-form input {
+      flex: 1 1 auto;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.5);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 660px;
+      max-width: 100%;
+      max-height: 92vh;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 48px rgba(23, 33, 55, 0.24);
+      overflow: hidden;
+    }
+    .modal-card.compact { width: 470px; padding: 20px; }
+    .modal-head-bar {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head-bar h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-danger-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .field textarea { min-height: 68px; resize: vertical; }
+
+    .calc-box {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: var(--soft-line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .calc-row.total {
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .guard-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .guard-banner.visible { display: flex; }
+    .guard-banner.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(179, 107, 20, 0.25); }
+    .guard-banner.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(192, 67, 86, 0.25); }
+    .guard-banner.info { background: var(--info-bg); color: var(--info); border: 1px solid rgba(46, 109, 180, 0.25); }
+
+    .batch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .batch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      font-size: 12.5px;
+    }
+    .batch-item label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* AI Prompt Chips */
+    .ai-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ai-chip-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: border-color 0.15s ease;
+    }
+    .ai-chip-btn:hover { border-color: var(--primary); }
+    .ai-response-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 95;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.25);
+      max-width: 400px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .embargo-hero { grid-template-columns: 1fr; }
+      .meters-grid { grid-template-columns: 1fr; }
+      .lower-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr !important; }
+      aside.sidebar {
+        position: fixed;
+        left: -250px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; }
+      .shade.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 40px; }
+      .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link" href="#/admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link" href="#/inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link" href="#/holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link active" href="#/decisions-aid">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link" href="#/contracts-deposits">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link" href="#/melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link" href="#/yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        FERPA Isolated · #161 SIS Linked
+      </div>
+    </aside>
+
+    <div class="shade" id="sidebarShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="eyebrow">
+              <i class="fas fa-award"></i>
+              <span>NORTHBRIDGE EDUCATION · DECISIONS &amp; MERIT AID</span>
+            </div>
+            <h1 class="page-title">Decisions &amp; Merit Scholarships</h1>
+            <p class="subtitle">Dual-control decision release embargo, Decimal128 net-tuition packaging, program seat-cap pacing, and FinBudget aid envelopes.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="open-ai">
+              <i class="fas fa-wand-magic-sparkles"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnStageDecision" data-action="open-stage-modal">
+              <i class="fas fa-plus"></i>
+              <span>Stage Decision</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnReleaseBatch" data-action="open-batch-release" style="color: #ffffff !important;">
+              <i class="fas fa-lock-open"></i>
+              <span>Submit Release Batch WorkItem</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Embargo Release Command Hero -->
+        <section class="embargo-hero" aria-label="Decision Release Embargo Command">
+          <div class="hero-left">
+            <div class="hero-kicker-row">
+              <span class="hero-kicker">DECISION DAY EMBARGO VAULT · DUAL-CONTROL RELEASE</span>
+              <span class="hero-mask-pill" id="heroEmbargoMaskStatus">
+                <i class="fas fa-eye-slash"></i>
+                <span>Applicant API Masked Until portalReleaseAt</span>
+              </span>
+            </div>
+            <h2 class="hero-title" id="heroReleaseHeadline">Embargoed Decision Batch &amp; Merit Aid Packaging</h2>
+            <div class="hero-schedule-strip" id="heroScheduleStrip">
+              <span class="schedule-chip"><i class="fas fa-calendar-alt"></i> Regular Drop: Mar 25, 2027 · 5:00 PM EDT</span>
+              <span class="schedule-chip"><i class="fas fa-clock"></i> Early Deferral Drop: Dec 18, 2026 · 5:00 PM EST</span>
+              <span class="schedule-chip"><i class="fas fa-user-shield"></i> Dean Sign-Off: Dr. Elena Vance (EMP-ADM-001)</span>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnHeroArmBatch" data-action="open-batch-release" style="color: #ffffff !important;">
+                <i class="fas fa-paper-plane"></i>
+                <span>Arm Release Batch WorkItem</span>
+              </button>
+              <button type="button" class="btn btn-hero-ghost btn-sm" id="btnHeroWaitlistWave" data-action="open-waitlist-wave" style="color: #ffffff !important;">
+                <i class="fas fa-hourglass-half"></i>
+                <span>Trigger 72h Waitlist Wave</span>
+              </button>
+              <a class="btn btn-hero-ghost btn-sm" href="#/decision-contract-drawer" style="color: #ffffff !important;">
+                <i class="fas fa-sliders"></i>
+                <span>Open Packaging Drawer</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-telemetry">
+            <div class="hero-stat">
+              <span class="hero-stat-label">Staged (Embargoed)</span>
+              <span class="hero-stat-val tabular" id="statStagedCount">0</span>
+              <span class="hero-stat-sub" id="statStagedSub">Awaiting Dean WorkItem</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Approved Scheduled</span>
+              <span class="hero-stat-val tabular" id="statScheduledCount">0</span>
+              <span class="hero-stat-sub" id="statScheduledSub">Armed for portalReleaseAt</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Released to Portal</span>
+              <span class="hero-stat-val tabular" id="statReleasedCount">0</span>
+              <span class="hero-stat-sub" id="statReleasedSub">Visible to applicants</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Admit Aid Discount Rate</span>
+              <span class="hero-stat-val tabular" id="statDiscountRate">0.0%</span>
+              <span class="hero-stat-sub tabular" id="statTotalAidSub">$0.00 awarded</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Top Dual Governance Meters -->
+        <section class="meters-grid" aria-label="Program Seat Caps and Financial Aid Envelopes">
+          <!-- Left: #161 Program Seat-Cap & Yield Gauges -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-users-cog" style="color: var(--primary);"></i> #161 Program Seat-Cap &amp; Yield Gauges</h2>
+                <p class="panel-sub">Click any program to filter decisions; tracks admitted + matriculated headcount vs. seat targets (ADM-013).</p>
+              </div>
+              <span class="tag tag-primary tabular" id="totalSeatTargetBadge">0 seats</span>
+            </div>
+            <div class="meter-list" id="programSeatGauges">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <!-- Right: FinBudget Financial Aid Envelopes -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-coins" style="color: var(--ok);"></i> FinBudget Financial Aid Envelopes</h2>
+                <p class="panel-sub">Click a budget envelope to filter awards; merit awards &gt; $12,500.00 require Dean WorkItem approval (ADM-015).</p>
+              </div>
+              <span class="tag tag-warn tabular" id="overCapFlagBadge">0 over-cap flags</span>
+            </div>
+            <div class="meter-list" id="finBudgetMeters">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Embargo & Merit Aid Packaging Workbench -->
+        <section class="workbench-panel" aria-label="Embargoed Decisions and Aid Packaging Workbench">
+          <div class="tabs-bar">
+            <div class="tab-pills" id="embargoTabsRow" role="tablist" aria-label="Embargo Status Filter">
+              <!-- Dynamically rendered -->
+            </div>
+            <div style="padding-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+              <span class="tag tag-neutral tabular" id="visibleRowCountBadge">0 decisions</span>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="decisionSearchInput" placeholder="Search applicant, APP #, program, FinBudget, or conditions..." aria-label="Search decisions and aid packages" />
+              </div>
+
+              <select class="filter-select" id="filterOutcome" aria-label="Filter by decision outcome">
+                <option value="ALL">All Outcomes</option>
+                <option value="ADMIT_UNCONDITIONAL">Admit (Unconditional)</option>
+                <option value="ADMIT_CONDITIONAL">Admit (Conditional)</option>
+                <option value="WAITLIST">Waitlist</option>
+                <option value="DEFER">Defer</option>
+                <option value="DENY">Deny</option>
+              </select>
+
+              <select class="filter-select" id="filterProgram" aria-label="Filter by academic program">
+                <option value="ALL">All Programs</option>
+              </select>
+
+              <select class="filter-select" id="filterBudget" aria-label="Filter by FinBudget pool">
+                <option value="ALL">All Aid Budgets</option>
+              </select>
+
+              <select class="filter-select" id="filterPriority" aria-label="Filter by sibling or legacy priority">
+                <option value="ALL">All Priority Tiers</option>
+                <option value="SIBLING_LEGACY">Sibling / Legacy / Staff Priority</option>
+                <option value="OVER_CAP">Over-Cap Merit (&gt; $12,500)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite">
+            <!-- Dynamically rendered -->
+          </div>
+
+          <!-- Primary Decisions & Net-Tuition Table View -->
+          <div class="table-wrap" id="decisionsTableWrap">
+            <table class="decisions-table" aria-label="Decisions and Merit Scholarship Ledger">
+              <thead>
+                <tr>
+                  <th>Applicant &amp; App #</th>
+                  <th>Program &amp; Round</th>
+                  <th>Outcome &amp; Conditions</th>
+                  <th class="num">Gross Tuition</th>
+                  <th class="num">Merit + Need Aid</th>
+                  <th class="num">Net Tuition</th>
+                  <th>Embargo &amp; Release</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="decisionsTableBody">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Waitlist Rank-Order Queue View (ADM-019) -->
+          <div class="waitlist-section" id="waitlistQueuePanel" style="display: none;">
+            <!-- Dynamically rendered -->
+          </div>
+
+          <div class="empty-state" id="decisionsEmptyState" style="display: none;">
+            <div class="empty-icon"><i class="fas fa-award"></i></div>
+            <h3 id="emptyStateTitle">No staged or released decisions match your filter</h3>
+            <p id="emptyStateDesc">Adjust your embargo status tab, program/budget selection, or search query to inspect decisions and Decimal128 scholarship packages.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
+              <button type="button" class="btn" id="btnEmptyResetFilters">Clear filters</button>
+              <button type="button" class="btn btn-primary" id="btnEmptyStageDecision" style="color: #ffffff !important;">
+                <i class="fas fa-plus"></i><span>Stage First Decision</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-totals-bar" id="tableTotalsBar">
+            <span id="totalsSummaryNote">Decimal128 net-tuition ledger · Net = Gross - Merit - Need &gt;= $0.00</span>
+            <div class="totals-figures tabular" id="totalsFigures">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Lower Governance Split: Waitlist Wave Readiness + Staff Committee Thread -->
+        <section class="lower-grid" aria-label="Waitlist Readiness and Committee Governance Notes">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-hourglass-half" style="color: var(--warn);"></i> Waitlist Rank-Order Queue (ADM-019)</h2>
+                <p class="panel-sub">Release time-bounded 72-hour offers in approved rank order when admitted yield dips below seat targets.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="btnOpenWaitlistModal" data-action="open-waitlist-wave" style="color: #ffffff !important;">
+                <i class="fas fa-bolt"></i><span>72h Offer Wave</span>
+              </button>
+            </div>
+            <div id="waitlistSummaryList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-comments" style="color: var(--primary);"></i> Aid &amp; Embargo Governance Log</h2>
+                <p class="panel-sub">Staff-only projectChannelMessage thread — permanently hidden from applicant portals (SHARED-07).</p>
+              </div>
+              <span class="tag tag-info"><i class="fas fa-lock"></i> Staff Only</span>
+            </div>
+            <div class="thread-messages" id="governanceThreadList">
+              <!-- Dynamically rendered -->
+            </div>
+            <form class="thread-form" id="governanceThreadForm">
+              <input type="text" id="governanceThreadInput" placeholder="Post an embargo sign-off, sibling discount, or FinBudget note..." aria-label="Post governance note" />
+              <button type="submit" class="btn btn-primary btn-sm" style="color: #ffffff !important;">Post Note</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Stage / Edit Decision & Decimal128 Aid Modal -->
+  <div class="modal-backdrop" id="decisionModal" role="dialog" aria-modal="true" aria-labelledby="decisionModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="decisionModalTitle">Stage Admission Decision &amp; Aid Package</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="decisionModal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="decisionForm">
+        <div class="modal-body">
+          <div class="guard-banner info" id="siblingPriorityBanner">
+            <i class="fas fa-users" style="margin-top: 2px;"></i>
+            <span id="siblingPriorityBannerText"></span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="decApplicationId">Applicant &amp; Application *</label>
+              <select id="decApplicationId" required></select>
+            </div>
+            <div class="field">
+              <label for="decOutcome">Decision Outcome *</label>
+              <select id="decOutcome" required>
+                <option value="ADMIT_UNCONDITIONAL">ADMIT_UNCONDITIONAL</option>
+                <option value="ADMIT_CONDITIONAL">ADMIT_CONDITIONAL</option>
+                <option value="WAITLIST">WAITLIST</option>
+                <option value="DEFER">DEFER</option>
+                <option value="DENY">DENY</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2" id="waitlistAndConditionRow">
+            <div class="field" id="waitlistRankField" style="display: none;">
+              <label for="decWaitlistRank">Waitlist Rank (Integer)</label>
+              <input type="number" id="decWaitlistRank" min="1" step="1" placeholder="e.g. 1" />
+            </div>
+            <div class="field">
+              <label for="decConditionsCleared">Offer Conditions Status</label>
+              <select id="decConditionsCleared">
+                <option value="true">Cleared / Unconditional</option>
+                <option value="false">Pending Post-Offer Conditions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="decConditionsSummary">Decision Conditions / Rationale Summary</label>
+            <textarea id="decConditionsSummary" placeholder="e.g. Maintain final IB transcript GPA >= 3.00 and submit I-20 financial affidavit."></textarea>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="decGrossTuition">Gross Tuition (USD)</label>
+              <input type="number" id="decGrossTuition" min="0" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="decMeritAmount">Merit Scholarship (USD)</label>
+              <input type="number" id="decMeritAmount" min="0" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="decNeedAmount">Need Grant (USD)</label>
+              <input type="number" id="decNeedAmount" min="0" step="0.01" required />
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <div class="calc-row">
+              <span>Gross Annual Tuition</span>
+              <span class="tabular" id="calcGrossDisplay">$0.00</span>
+            </div>
+            <div class="calc-row">
+              <span>Less Merit Scholarship + Institutional Need Grant</span>
+              <span class="tabular" id="calcAidDisplay">-$0.00</span>
+            </div>
+            <div class="calc-row total">
+              <span>Net Annual Tuition Payable (Decimal128)</span>
+              <span class="tabular" id="calcNetDisplay" style="color: var(--primary-ink);">$0.00</span>
+            </div>
+          </div>
+
+          <div class="guard-banner warn" id="overCapWarningBanner">
+            <i class="fas fa-exclamation-triangle" style="margin-top: 2px;"></i>
+            <span id="overCapWarningText">Merit scholarship exceeds $12,500.00 single-award threshold — flagged for Dean Home WorkItem sign-off.</span>
+          </div>
+          <div class="guard-banner danger" id="negativeNetBanner">
+            <i class="fas fa-ban" style="margin-top: 2px;"></i>
+            <span>Net tuition cannot be negative. Reduce Merit Scholarship or Need Grant so Gross - Merit - Need &gt;= $0.00.</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="decAidBudgetId">FinBudget Aid Envelope</label>
+              <select id="decAidBudgetId"></select>
+            </div>
+            <div class="field">
+              <label for="decEmbargoStatus">Embargo Gate Status</label>
+              <select id="decEmbargoStatus">
+                <option value="STAGED_EMBARGOED">STAGED_EMBARGOED (Hidden)</option>
+                <option value="APPROVED_SCHEDULED">APPROVED_SCHEDULED (Dean Armed)</option>
+                <option value="RELEASED_TO_APPLICANT">RELEASED_TO_APPLICANT (Live)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="decPortalReleaseAt">Portal Release Timestamp (UTC/EDT)</label>
+              <input type="datetime-local" id="decPortalReleaseAt" />
+            </div>
+            <div class="field">
+              <label for="decReplyDeadlineAt">Applicant Reply Deadline</label>
+              <input type="datetime-local" id="decReplyDeadlineAt" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="decisionModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveDecision" style="color: #ffffff !important;">
+            <i class="fas fa-save"></i><span>Save Decision Package</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dual-Control Batch Release WorkItem Modal (ADM-014) -->
+  <div class="modal-backdrop" id="batchReleaseModal" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="batchModalTitle">Dual-Control Batch Release WorkItem</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="batchReleaseModal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="batchReleaseForm">
+        <div class="modal-body">
+          <div class="guard-banner info visible">
+            <i class="fas fa-shield-alt" style="margin-top: 2px;"></i>
+            <span><strong>Embargo Invariant:</strong> Staged decisions remain invisible to applicant portals until Dean/Director WorkItem sign-off moves them to <code>APPROVED_SCHEDULED</code> and <code>portalReleaseAt</code> arrives.</span>
+          </div>
+
+          <div class="field">
+            <label>Select Embargoed Decisions for Release Batch</label>
+            <div class="batch-list" id="batchCandidateList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="batchReleaseTime">Simultaneous Portal Release At</label>
+              <input type="datetime-local" id="batchReleaseTime" required />
+            </div>
+            <div class="field">
+              <label for="batchApproverId">Approving Dean / Director (Dual Control)</label>
+              <select id="batchApproverId" required></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="batchTargetState">Workflow Target Action</label>
+            <select id="batchTargetState">
+              <option value="APPROVED_SCHEDULED">Arm Dual-Control Schedule (APPROVED_SCHEDULED)</option>
+              <option value="RELEASED_TO_APPLICANT">Execute Immediate Portal Drop (RELEASED_TO_APPLICANT)</option>
+            </select>
+          </div>
+
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer;">
+            <input type="checkbox" id="batchDualControlCheck" required />
+            <span>I attest FinBudget aid envelopes and FERPA redactions are verified for this release WorkItem.</span>
+          </label>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="batchReleaseModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnConfirmBatchRelease" style="color: #ffffff !important;">
+            <i class="fas fa-lock-open"></i><span>Approve &amp; Dispatch WorkItem</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 72-Hour Waitlist Offer Wave Modal (ADM-019) -->
+  <div class="modal-backdrop" id="waitlistWaveModal" role="dialog" aria-modal="true" aria-labelledby="waitlistModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="waitlistModalTitle">Trigger 72-Hour Waitlist Offer Wave (ADM-019)</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="waitlistWaveModal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="waitlistWaveForm">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="waveProgramFilter">Target Program</label>
+              <select id="waveProgramFilter">
+                <option value="ALL">All Programs with Waitlist</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waveMeritOffer">Optional Wave Merit Award (USD)</label>
+              <input type="number" id="waveMeritOffer" min="0" step="500" value="0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Ranked Waitlist Candidates Eligible for 72h Offer</label>
+            <div class="batch-list" id="waveCandidateList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="waitlistWaveModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnLaunchWaitlistWave" style="color: #ffffff !important;">
+            <i class="fas fa-paper-plane"></i><span>Release 72h Waitlist Offer</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ask Rapider Contextual Modal -->
+  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="aiModalTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right: 6px;"></i>Ask Rapider · Decisions &amp; Aid</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="aiModal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-chips">
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Summarize staged merit scholarships for Fall 2026 and flag any decision awaiting Dean WorkItem embargo approval.">
+            Summarize staged merit scholarships &amp; decisions awaiting Dean WorkItem embargo approval
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Check FinBudget remaining capacity and over-cap merit awards across BUD-MERIT-2026, BUD-NEED-2026, and BUD-K12-2026.">
+            Audit FinBudget remaining capacity &amp; over-cap merit awards (&gt;$12,500)
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Report program seat-cap utilization and waitlist rank-order readiness for BA-ECON and BS-CS.">
+            Report program seat-cap pacing &amp; waitlist rank-order readiness
+          </button>
+        </div>
+        <form id="aiPromptForm" style="display: flex; gap: 8px;">
+          <input type="text" id="aiPromptInput" placeholder="Ask about embargo batch, Decimal128 discount rate, or FinBudget..." style="flex: 1; height: 36px; border: 1px solid var(--line); border-radius: 9px; padding: 0 12px; background: var(--paper); color: var(--ink);" />
+          <button type="submit" class="btn btn-primary" style="color: #ffffff !important;">Analyze</button>
+        </form>
+        <div class="ai-response-box" id="aiResponseBox">Select a prompt above or enter a question to inspect live decisions, embargo locks, and FinBudget utilization.</div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="aiModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Rapider Confirmation Modal -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <div class="modal-danger-icon" id="confirmModalIcon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div>
+          <h3 id="confirmModalTitle" style="margin: 0; font-size: 16px; font-weight: 700;">Confirm Action</h3>
+        </div>
+      </div>
+      <p id="confirmModalMessage" style="margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FILTER_STORAGE_KEY = 'edu_decisions_aid_filters_v1';
+      var MERIT_CAP_THRESHOLD = 12500;
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        var kind = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: kind, message: message });
+          } catch (_) {}
+        }
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        var icon = kind === 'success' ? 'fa-check-circle' : kind === 'error' ? 'fa-circle-exclamation' : kind === 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-info';
+        el.innerHTML = '<i class="fas ' + icon + '"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 4000);
+      }
+      window.toast = toast;
+
+      function fmtMoney(num) {
+        var n = Number(num);
+        if (!isFinite(n)) n = 0;
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtCompactMoney(num) {
+        var n = Number(num);
+        if (!isFinite(n)) return '$0';
+        if (n >= 1000000) return '$' + (n / 1000000).toFixed(3).replace(/0$/, '') + 'M';
+        if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
+        return fmtMoney(n);
+      }
+
+      function fmtDateTime(iso) {
+        if (!iso) return 'Not scheduled';
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return String(iso);
+          return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+        } catch (_) {
+          return String(iso);
+        }
+      }
+
+      function toDatetimeLocalValue(iso) {
+        if (!iso) return '';
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          var pad = function (n) { return String(n).padStart(2, '0'); };
+          return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function navigateTo(route, id) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (id) {
+            window.rapiderApi.navigate([route, id]);
+          } else {
+            window.rapiderApi.navigate(['/' + route]);
+          }
+          return;
+        }
+        window.location.hash = id ? '#/' + route + '/' + encodeURIComponent(id) : '#/' + route;
+      }
+
+      /* Preview fallback dataset aligned 1:1 with sample-data.json using non-zero preview IDs */
+      var PREVIEW_SEED = {
+        HrEmployee: [
+          { id: 'emp-elena-vance', employeeNumber: 'EMP-ADM-001', preferredName: 'Dr. Elena Vance', jobTitle: 'Dean of Admissions & Enrollment', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-marcus-thorne', employeeNumber: 'EMP-ADM-002', preferredName: 'Marcus Thorne', jobTitle: 'Associate Director — Northeast & STEM Reader', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-priya-nair', employeeNumber: 'EMP-ADM-003', preferredName: 'Priya Nair', jobTitle: 'Senior Admissions Counselor — West Coast', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-daniel-kowalski', employeeNumber: 'EMP-ADM-004', preferredName: 'Daniel Kowalski', jobTitle: 'Assistant Director — Mid-Atlantic & Reader', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-rachel-osei', employeeNumber: 'EMP-ADM-005', preferredName: 'Rachel Osei', jobTitle: 'K-12 Enrollment & Financial Aid Manager', status: 'ACTIVE', isDeleted: false }
+        ],
+        EduAcademicTerm: [
+          { id: 'term-fall-2026', code: 'FALL-2026', name: 'Fall 2026 Intake', isDeleted: false },
+          { id: 'term-spring-2027', code: 'SPRING-2027', name: 'Spring 2027 Intake', isDeleted: false },
+          { id: 'term-ay-2026-27', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year', isDeleted: false }
+        ],
+        EduAcademicProgram: [
+          { id: 'prog-bs-cs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 120, projectedYieldRate: 0.42, grossTuition: 42500 }, isDeleted: false },
+          { id: 'prog-bs-bio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 85, projectedYieldRate: 0.45, grossTuition: 44000 }, isDeleted: false },
+          { id: 'prog-ba-econ', code: 'BA-ECON', title: 'B.A. Economics & Public Policy', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 100, projectedYieldRate: 0.39, grossTuition: 41000 }, isDeleted: false },
+          { id: 'prog-ms-ds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE', requirementGroupsJson: { seatTarget: 60, projectedYieldRate: 0.56, grossTuition: 48500 }, isDeleted: false },
+          { id: 'prog-k12-upper', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER', requirementGroupsJson: { seatTarget: 90, projectedYieldRate: 0.78, grossTuition: 24000 }, isDeleted: false },
+          { id: 'prog-k12-lower', code: 'K12-LOWER', title: 'Lower & Middle School (Grades K-8)', level: 'K12_LOWER', requirementGroupsJson: { seatTarget: 75, projectedYieldRate: 0.82, grossTuition: 21500 }, isDeleted: false }
+        ],
+        FinBudget: [
+          { id: 'bud-merit-2026', code: 'BUD-MERIT-2026', name: 'FY2026-27 Undergrad Merit Scholarship Pool', fiscalYear: 'FY2026-27', totalAmount: 2400000, committedAmount: 1485000, status: 'ACTIVE', isDeleted: false },
+          { id: 'bud-need-2026', code: 'BUD-NEED-2026', name: 'FY2026-27 Institutional Need-Grant Fund', fiscalYear: 'FY2026-27', totalAmount: 1850000, committedAmount: 1120000, status: 'ACTIVE', isDeleted: false },
+          { id: 'bud-k12-2026', code: 'BUD-K12-2026', name: 'FY2026-27 K-12 Sibling & Aid Envelope', fiscalYear: 'FY2026-27', totalAmount: 640000, committedAmount: 318000, status: 'ACTIVE', isDeleted: false },
+          { id: 'bud-grad-2026', code: 'BUD-GRAD-2026', name: 'FY2026-27 Graduate STEM Fellowship Pool', fiscalYear: 'FY2026-27', totalAmount: 720000, committedAmount: 280000, status: 'ACTIVE', isDeleted: false }
+        ],
+        EduAdmissionsInquiry: [
+          { id: 'inq-maya-lin', fullName: 'Maya Lin', priorityFlags: ['SIBLING'], isDeleted: false },
+          { id: 'inq-aarav-patel', fullName: 'Aarav Patel', priorityFlags: ['ALUMNI_LEGACY', 'SIBLING'], isDeleted: false },
+          { id: 'inq-mateo-morales', fullName: 'Mateo Morales', priorityFlags: ['SIBLING'], isDeleted: false },
+          { id: 'inq-amara-okafor', fullName: 'Amara Okafor', priorityFlags: [], isDeleted: false },
+          { id: 'inq-liam-gallagher', fullName: 'Liam Gallagher', priorityFlags: ['SIBLING'], isDeleted: false },
+          { id: 'inq-chloe-brooks', fullName: 'Chloe Brooks', priorityFlags: ['ALUMNI_LEGACY'], isDeleted: false },
+          { id: 'inq-sora-takahashi', fullName: 'Sora Takahashi', priorityFlags: [], isDeleted: false },
+          { id: 'inq-zayd-mansoor', fullName: 'Zayd Al-Mansoor', priorityFlags: [], isDeleted: false },
+          { id: 'inq-elena-ortiz', fullName: 'Elena Ortiz', priorityFlags: ['STAFF_CHILD'], isDeleted: false }
+        ],
+        EduApplication: [
+          { id: 'app-maya-lin', inquiryId: 'inq-maya-lin', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-cs', applicationNumber: 'APP-2026-04182', applicantName: 'Maya Lin', roundType: 'EARLY_ACTION', stage: 'IN_COMMITTEE', requiresStudentVisa: false, isDeleted: false },
+          { id: 'app-aarav-patel', inquiryId: 'inq-aarav-patel', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-bio', applicationNumber: 'APP-2026-04189', applicantName: 'Aarav Patel', roundType: 'EARLY_DECISION', stage: 'COMPLETE_READY_FOR_REVIEW', requiresStudentVisa: false, isDeleted: false },
+          { id: 'app-mateo-morales', inquiryId: 'inq-mateo-morales', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ba-econ', applicationNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', roundType: 'REGULAR_DECISION', stage: 'AWAITING_CHECKLIST', requiresStudentVisa: false, isDeleted: false },
+          { id: 'app-amara-okafor', inquiryId: 'inq-amara-okafor', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-cs', applicationNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', roundType: 'EARLY_ACTION', stage: 'DECISION_RELEASED', requiresStudentVisa: true, isDeleted: false },
+          { id: 'app-liam-gallagher', inquiryId: 'inq-liam-gallagher', targetTermId: 'term-ay-2026-27', targetProgramId: 'prog-k12-upper', applicationNumber: 'APP-2026-04211', applicantName: 'Liam Gallagher', roundType: 'K12_STANDARD', stage: 'MATRICULATED', requiresStudentVisa: false, isDeleted: false },
+          { id: 'app-chloe-brooks', inquiryId: 'inq-chloe-brooks', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-bio', applicationNumber: 'APP-2026-04170', applicantName: 'Chloe Brooks', roundType: 'EARLY_DECISION', stage: 'MATRICULATED', requiresStudentVisa: false, isDeleted: false },
+          { id: 'app-sora-takahashi', inquiryId: 'inq-sora-takahashi', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ms-ds', applicationNumber: 'APP-2026-04225', applicantName: 'Sora Takahashi', roundType: 'ROLLING', stage: 'DECISION_RELEASED', requiresStudentVisa: true, isDeleted: false },
+          { id: 'app-zayd-mansoor', inquiryId: 'inq-zayd-mansoor', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ba-econ', applicationNumber: 'APP-2026-04238', applicantName: 'Zayd Al-Mansoor', roundType: 'REGULAR_DECISION', stage: 'DECISION_STAGED', requiresStudentVisa: false, isDeleted: false },
+          { id: 'app-elena-ortiz', inquiryId: 'inq-elena-ortiz', targetTermId: 'term-ay-2026-27', targetProgramId: 'prog-k12-upper', applicationNumber: 'APP-2026-04251', applicantName: 'Elena Ortiz', roundType: 'TRANSFER', stage: 'STARTED', requiresStudentVisa: false, isDeleted: false }
+        ],
+        EduAdmissionDecision: [
+          {
+            id: 'dec-liam',
+            applicationId: 'app-liam-gallagher',
+            aidBudgetId: 'bud-k12-2026',
+            approvedByEmployeeId: 'emp-elena-vance',
+            decisionOutcome: 'ADMIT_UNCONDITIONAL',
+            conditionsSummary: 'None — unconditional K-12 Upper School seat offer.',
+            conditionsCleared: true,
+            waitlistRank: null,
+            grossTuitionAmount: 24000,
+            meritScholarshipAmount: 3000,
+            needGrantAmount: 0,
+            netTuitionAmount: 21000,
+            currency: 'USD',
+            embargoStatus: 'RELEASED_TO_APPLICANT',
+            portalReleaseAt: '2026-11-25T21:00:00Z',
+            replyDeadlineAt: '2026-12-15T23:59:00Z',
+            version: 2,
+            status: 'RELEASED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-chloe',
+            applicationId: 'app-chloe-brooks',
+            aidBudgetId: 'bud-merit-2026',
+            approvedByEmployeeId: 'emp-elena-vance',
+            decisionOutcome: 'ADMIT_UNCONDITIONAL',
+            conditionsSummary: 'None — Early Decision Alumni Scholar admit.',
+            conditionsCleared: true,
+            waitlistRank: null,
+            grossTuitionAmount: 44000,
+            meritScholarshipAmount: 10000,
+            needGrantAmount: 4500,
+            netTuitionAmount: 29500,
+            currency: 'USD',
+            embargoStatus: 'RELEASED_TO_APPLICANT',
+            portalReleaseAt: '2026-11-12T22:00:00Z',
+            replyDeadlineAt: '2026-12-01T23:59:00Z',
+            version: 2,
+            status: 'RELEASED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-amara',
+            applicationId: 'app-amara-okafor',
+            aidBudgetId: 'bud-merit-2026',
+            approvedByEmployeeId: 'emp-elena-vance',
+            decisionOutcome: 'ADMIT_CONDITIONAL',
+            conditionsSummary: 'Maintain final IB transcript GPA >= 3.00 and submit I-20 financial affidavit.',
+            conditionsCleared: false,
+            waitlistRank: null,
+            grossTuitionAmount: 42500,
+            meritScholarshipAmount: 15000,
+            needGrantAmount: 5000,
+            netTuitionAmount: 22500,
+            currency: 'USD',
+            embargoStatus: 'RELEASED_TO_APPLICANT',
+            portalReleaseAt: '2026-11-20T22:00:00Z',
+            replyDeadlineAt: '2027-01-15T23:59:00Z',
+            version: 2,
+            status: 'RELEASED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-sora',
+            applicationId: 'app-sora-takahashi',
+            aidBudgetId: 'bud-grad-2026',
+            approvedByEmployeeId: 'emp-elena-vance',
+            decisionOutcome: 'ADMIT_CONDITIONAL',
+            conditionsSummary: 'SEVIS I-20 cleared; complete pre-matriculation immunization & orientation RSVP.',
+            conditionsCleared: true,
+            waitlistRank: null,
+            grossTuitionAmount: 48500,
+            meritScholarshipAmount: 10500,
+            needGrantAmount: 0,
+            netTuitionAmount: 38000,
+            currency: 'USD',
+            embargoStatus: 'RELEASED_TO_APPLICANT',
+            portalReleaseAt: '2026-11-24T22:00:00Z',
+            replyDeadlineAt: '2026-12-20T23:59:00Z',
+            version: 2,
+            status: 'RELEASED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-zayd',
+            applicationId: 'app-zayd-mansoor',
+            aidBudgetId: 'bud-need-2026',
+            approvedByEmployeeId: null,
+            decisionOutcome: 'WAITLIST',
+            conditionsSummary: 'Ranked #1 on BA-ECON waitlist; eligible for 72-hour May offer wave.',
+            conditionsCleared: false,
+            waitlistRank: 1,
+            grossTuitionAmount: 41000,
+            meritScholarshipAmount: 0,
+            needGrantAmount: 0,
+            netTuitionAmount: 41000,
+            currency: 'USD',
+            embargoStatus: 'STAGED_EMBARGOED',
+            portalReleaseAt: '2027-03-25T21:00:00Z',
+            replyDeadlineAt: '2027-05-01T23:59:00Z',
+            version: 1,
+            status: 'STAGED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-aarav',
+            applicationId: 'app-aarav-patel',
+            aidBudgetId: 'bud-merit-2026',
+            approvedByEmployeeId: 'emp-elena-vance',
+            decisionOutcome: 'DEFER',
+            conditionsSummary: 'Deferred to Regular Decision pending Fall senior mid-year BioMed grades.',
+            conditionsCleared: false,
+            waitlistRank: null,
+            grossTuitionAmount: 44000,
+            meritScholarshipAmount: 0,
+            needGrantAmount: 0,
+            netTuitionAmount: 44000,
+            currency: 'USD',
+            embargoStatus: 'APPROVED_SCHEDULED',
+            portalReleaseAt: '2026-12-18T22:00:00Z',
+            replyDeadlineAt: '2027-02-01T23:59:00Z',
+            version: 1,
+            status: 'SCHEDULED',
+            isDeleted: false
+          },
+          {
+            id: 'dec-maya',
+            applicationId: 'app-maya-lin',
+            aidBudgetId: 'bud-merit-2026',
+            approvedByEmployeeId: null,
+            decisionOutcome: 'DENY',
+            conditionsSummary: 'Draft committee placeholder pending final Dean tie-breaker review.',
+            conditionsCleared: false,
+            waitlistRank: null,
+            grossTuitionAmount: 42500,
+            meritScholarshipAmount: 0,
+            needGrantAmount: 0,
+            netTuitionAmount: 42500,
+            currency: 'USD',
+            embargoStatus: 'STAGED_EMBARGOED',
+            portalReleaseAt: '2027-03-25T21:00:00Z',
+            replyDeadlineAt: '2027-05-01T23:59:00Z',
+            version: 1,
+            status: 'STAGED',
+            isDeleted: false
+          }
+        ],
+        EduEnrollmentContract: [
+          { id: 'ctr-liam', applicationId: 'app-liam-gallagher', status: 'ACTIVE_EXECUTED', isDeleted: false },
+          { id: 'ctr-chloe', applicationId: 'app-chloe-brooks', status: 'ACTIVE_EXECUTED', isDeleted: false },
+          { id: 'ctr-sora', applicationId: 'app-sora-takahashi', status: 'ACTIVE_EXECUTED', isDeleted: false },
+          { id: 'ctr-amara', applicationId: 'app-amara-okafor', status: 'ISSUED', isDeleted: false }
+        ]
+      };
+
+      var state = {
+        decisions: [],
+        applications: [],
+        inquiries: [],
+        programs: [],
+        terms: [],
+        budgets: [],
+        employees: [],
+        contracts: [],
+        hasLiveSdk: false,
+        editingDecisionId: null,
+        filters: {
+          embargoTab: 'ALL',
+          search: '',
+          outcome: 'ALL',
+          programId: 'ALL',
+          budgetId: 'ALL',
+          priority: 'ALL'
+        },
+        threadNotes: [
+          {
+            id: 'note-1',
+            author: 'Dr. Elena Vance (Dean · EMP-ADM-001)',
+            timestamp: 'Dec 10 · 2:15 PM',
+            tag: 'WorkItem Approved',
+            text: 'Approved $15,000.00 Presidential Merit + $5,000.00 Need Grant for Amara Okafor (BS-CS) above $12,500 cap threshold; IB GPA >= 3.00 & I-20 affidavit conditions attached.'
+          },
+          {
+            id: 'note-2',
+            author: 'Rachel Osei (K-12 Aid Mgr · EMP-ADM-005)',
+            timestamp: 'Dec 09 · 11:05 AM',
+            tag: 'Sibling Discount',
+            text: 'Verified #161 Grade 8 sibling link (Noah Gallagher STU-2025-4418) for Liam Gallagher; $3,000.00 sibling award applied against BUD-K12-2026 ($21,000.00 net).'
+          },
+          {
+            id: 'note-3',
+            author: 'Committee Embargo Desk',
+            timestamp: 'Dec 08 · 4:40 PM',
+            tag: 'Embargo Guard',
+            text: 'Regular Decision drop armed for March 25, 2027 5:00 PM EDT. Applicant portal serializers strip STAGED_EMBARGOED decision and aid fields.'
+          }
+        ]
+      };
+
+      function loadPersistedFilters() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(state.filters).forEach(function (k) {
+              if (typeof parsed[k] === 'string') state.filters[k] = parsed[k];
+            });
+          }
+        } catch (_) {}
+      }
+
+      function persistFilters() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(state.filters));
+        } catch (_) {}
+      }
+
+      function purgeSwrCache() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache();
+          }
+          var keysToRemove = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var key = sessionStorage.key(i);
+            if (key && (key.indexOf('swr_find_') === 0 || key.indexOf('swr_count_') === 0)) {
+              keysToRemove.push(key);
+            }
+          }
+          keysToRemove.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function cleanList(arr) {
+        return Array.isArray(arr) ? arr.filter(function (item) { return item && item.isDeleted !== true; }) : [];
+      }
+
+      async function fetchEntity(name) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          var rows = await window.rapiderApi.findSWR(name, {});
+          return cleanList(rows);
+        }
+        return cleanList(PREVIEW_SEED[name] || []);
+      }
+
+      async function loadAllData() {
+        state.hasLiveSdk = Boolean(window.rapiderApi && typeof window.rapiderApi.findSWR === 'function');
+        try {
+          var results = await Promise.all([
+            fetchEntity('EduAdmissionDecision'),
+            fetchEntity('EduApplication'),
+            fetchEntity('EduAdmissionsInquiry'),
+            fetchEntity('EduAcademicProgram'),
+            fetchEntity('EduAcademicTerm'),
+            fetchEntity('FinBudget'),
+            fetchEntity('HrEmployee'),
+            fetchEntity('EduEnrollmentContract')
+          ]);
+          state.decisions = results[0];
+          state.applications = results[1];
+          state.inquiries = results[2];
+          state.programs = results[3];
+          state.terms = results[4];
+          state.budgets = results[5];
+          state.employees = results[6];
+          state.contracts = results[7];
+        } catch (err) {
+          toast('Unable to refresh live admissions records; check backend connectivity.', 'error');
+          if (!state.hasLiveSdk) {
+            state.decisions = cleanList(PREVIEW_SEED.EduAdmissionDecision);
+            state.applications = cleanList(PREVIEW_SEED.EduApplication);
+            state.inquiries = cleanList(PREVIEW_SEED.EduAdmissionsInquiry);
+            state.programs = cleanList(PREVIEW_SEED.EduAcademicProgram);
+            state.terms = cleanList(PREVIEW_SEED.EduAcademicTerm);
+            state.budgets = cleanList(PREVIEW_SEED.FinBudget);
+            state.employees = cleanList(PREVIEW_SEED.HrEmployee);
+            state.contracts = cleanList(PREVIEW_SEED.EduEnrollmentContract);
+          }
+        }
+        populateFilterSelects();
+        renderAll();
+      }
+
+      function mapById(list) {
+        var map = {};
+        (list || []).forEach(function (item) {
+          if (item && item.id) map[item.id] = item;
+        });
+        return map;
+      }
+
+      function getMaps() {
+        return {
+          appById: mapById(state.applications),
+          inqById: mapById(state.inquiries),
+          progById: mapById(state.programs),
+          termById: mapById(state.terms),
+          budgetById: mapById(state.budgets),
+          empById: mapById(state.employees)
+        };
+      }
+
+      function isAdmitOutcome(outcome) {
+        return outcome === 'ADMIT_UNCONDITIONAL' || outcome === 'ADMIT_CONDITIONAL';
+      }
+
+      function isOverCapDecision(dec) {
+        return Number(dec.meritScholarshipAmount || 0) > MERIT_CAP_THRESHOLD;
+      }
+
+      function getPriorityFlagsForDecision(dec, maps) {
+        var app = maps.appById[dec.applicationId];
+        if (!app) return [];
+        var inq = maps.inqById[app.inquiryId];
+        return Array.isArray(inq && inq.priorityFlags) ? inq.priorityFlags : [];
+      }
+
+      function populateFilterSelects() {
+        var progSel = document.getElementById('filterProgram');
+        if (progSel) {
+          progSel.innerHTML = '<option value="ALL">All Programs</option>' +
+            state.programs.map(function (p) {
+              return '<option value="' + esc(p.id) + '">' + esc(p.code + ' — ' + p.title) + '</option>';
+            }).join('');
+          progSel.value = state.filters.programId;
+        }
+
+        var budSel = document.getElementById('filterBudget');
+        if (budSel) {
+          budSel.innerHTML = '<option value="ALL">All Aid Budgets</option>' +
+            state.budgets.map(function (b) {
+              return '<option value="' + esc(b.id) + '">' + esc((b.code || b.name) + ' (' + fmtCompactMoney(b.totalAmount) + ')') + '</option>';
+            }).join('');
+          budSel.value = state.filters.budgetId;
+        }
+
+        document.getElementById('decisionSearchInput').value = state.filters.search;
+        document.getElementById('filterOutcome').value = state.filters.outcome;
+        document.getElementById('filterPriority').value = state.filters.priority;
+      }
+
+      function getFilteredDecisions(maps) {
+        var f = state.filters;
+        var q = f.search.trim().toLowerCase();
+
+        return state.decisions.filter(function (dec) {
+          if (f.embargoTab === 'WAITLIST_QUEUE') {
+            if (dec.decisionOutcome !== 'WAITLIST') return false;
+          } else if (f.embargoTab !== 'ALL') {
+            if (dec.embargoStatus !== f.embargoTab) return false;
+          }
+
+          if (f.outcome !== 'ALL' && dec.decisionOutcome !== f.outcome) return false;
+
+          var app = maps.appById[dec.applicationId] || {};
+          if (f.programId !== 'ALL' && app.targetProgramId !== f.programId) return false;
+          if (f.budgetId !== 'ALL' && dec.aidBudgetId !== f.budgetId) return false;
+
+          if (f.priority === 'SIBLING_LEGACY') {
+            if (getPriorityFlagsForDecision(dec, maps).length === 0) return false;
+          } else if (f.priority === 'OVER_CAP') {
+            if (!isOverCapDecision(dec)) return false;
+          }
+
+          if (q) {
+            var prog = maps.progById[app.targetProgramId] || {};
+            var bud = maps.budgetById[dec.aidBudgetId] || {};
+            var hay = [
+              app.applicantName,
+              app.applicationNumber,
+              prog.code,
+              prog.title,
+              bud.code,
+              bud.name,
+              dec.decisionOutcome,
+              dec.embargoStatus,
+              dec.conditionsSummary
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderHeroTelemetry() {
+        var staged = state.decisions.filter(function (d) { return d.embargoStatus === 'STAGED_EMBARGOED'; }).length;
+        var scheduled = state.decisions.filter(function (d) { return d.embargoStatus === 'APPROVED_SCHEDULED'; }).length;
+        var released = state.decisions.filter(function (d) { return d.embargoStatus === 'RELEASED_TO_APPLICANT'; }).length;
+
+        var admits = state.decisions.filter(function (d) { return isAdmitOutcome(d.decisionOutcome); });
+        var grossSum = admits.reduce(function (acc, d) { return acc + Number(d.grossTuitionAmount || 0); }, 0);
+        var aidSum = admits.reduce(function (acc, d) { return acc + Number(d.meritScholarshipAmount || 0) + Number(d.needGrantAmount || 0); }, 0);
+        var discountPct = grossSum > 0 ? ((aidSum / grossSum) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('statStagedCount').textContent = String(staged);
+        document.getElementById('statScheduledCount').textContent = String(scheduled);
+        document.getElementById('statReleasedCount').textContent = String(released);
+        document.getElementById('statDiscountRate').textContent = discountPct + '%';
+        document.getElementById('statTotalAidSub').textContent = fmtMoney(aidSum) + ' across ' + admits.length + ' admits';
+
+        var maskEl = document.getElementById('heroEmbargoMaskStatus');
+        if (staged > 0) {
+          maskEl.innerHTML = '<i class="fas fa-lock"></i><span>' + staged + ' Staged · Applicant API Masked Until Release</span>';
+        } else {
+          maskEl.innerHTML = '<i class="fas fa-check-circle"></i><span>All Staged Files Armed or Released</span>';
+        }
+      }
+
+      function renderProgramSeatGauges(maps) {
+        var container = document.getElementById('programSeatGauges');
+        var totalTargets = 0;
+
+        var html = state.programs.map(function (prog) {
+          var meta = prog.requirementGroupsJson || {};
+          var seatTarget = Number(meta.seatTarget || 50);
+          var yieldRate = Number(meta.projectedYieldRate || 0.45);
+          var grossTuition = Number(meta.grossTuition || 40000);
+          totalTargets += seatTarget;
+
+          var progApps = state.applications.filter(function (a) { return a.targetProgramId === prog.id; });
+          var progAppIds = {};
+          progApps.forEach(function (a) { progAppIds[a.id] = true; });
+
+          var matriculatedCount = progApps.filter(function (a) { return a.stage === 'MATRICULATED'; }).length;
+          var admittedCount = state.decisions.filter(function (d) {
+            return progAppIds[d.applicationId] && isAdmitOutcome(d.decisionOutcome);
+          }).length;
+          var waitlistCount = state.decisions.filter(function (d) {
+            return progAppIds[d.applicationId] && d.decisionOutcome === 'WAITLIST';
+          }).length;
+
+          var projectedSeats = Math.max(matriculatedCount, Math.round(admittedCount * yieldRate) + matriculatedCount);
+          var fillPct = seatTarget > 0 ? Math.min(100, Math.round((Math.max(admittedCount, projectedSeats) / seatTarget) * 100)) : 0;
+          var isSelected = state.filters.programId === prog.id;
+
+          return '<button type="button" class="meter-card' + (isSelected ? ' active' : '') + '" data-filter-program="' + esc(prog.id) + '">' +
+            '<div class="meter-top">' +
+              '<div class="meter-title-group">' +
+                '<span class="meter-code">' + esc(prog.code) + '</span>' +
+                '<span class="meter-name">' + esc(prog.title) + '</span>' +
+              '</div>' +
+              '<div class="meter-right tabular">' +
+                '<strong>' + admittedCount + '</strong><span>admitted / ' + seatTarget + ' cap</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="meter-track"><div class="meter-fill' + (fillPct > 85 ? ' warn' : ' ok') + '" style="width:' + Math.max(fillPct, admittedCount > 0 ? 4 : 0) + '%"></div></div>' +
+            '<div class="meter-meta tabular">' +
+              '<span>Matriculated: ' + matriculatedCount + ' · Waitlisted: ' + waitlistCount + '</span>' +
+              '<span>Hist. Yield: ' + Math.round(yieldRate * 100) + '% · Tuition: ' + fmtMoney(grossTuition) + '</span>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        container.innerHTML = html || '<div class="cell-sub">No active academic programs loaded.</div>';
+        document.getElementById('totalSeatTargetBadge').textContent = totalTargets + ' total seats';
+      }
+
+      function renderFinBudgetMeters() {
+        var container = document.getElementById('finBudgetMeters');
+        var overCapDecisions = state.decisions.filter(isOverCapDecision);
+        document.getElementById('overCapFlagBadge').textContent = overCapDecisions.length + ' over-cap flag' + (overCapDecisions.length === 1 ? '' : 's');
+
+        var html = state.budgets.map(function (bud) {
+          var total = Number(bud.totalAmount || 0);
+          var committed = Number(bud.committedAmount || 0);
+          var linkedDecisions = state.decisions.filter(function (d) { return d.aidBudgetId === bud.id; });
+          var stagedBatchAid = linkedDecisions.reduce(function (acc, d) {
+            return acc + Number(d.meritScholarshipAmount || 0) + Number(d.needGrantAmount || 0);
+          }, 0);
+          var utilPct = total > 0 ? Math.min(100, Math.round((committed / total) * 100)) : 0;
+          var remaining = Math.max(0, total - committed);
+          var isSelected = state.filters.budgetId === bud.id;
+          var barTone = utilPct >= 88 ? 'danger' : utilPct >= 65 ? 'warn' : 'ok';
+          var overCapCount = linkedDecisions.filter(isOverCapDecision).length;
+
+          return '<button type="button" class="meter-card' + (isSelected ? ' active' : '') + '" data-filter-budget="' + esc(bud.id) + '">' +
+            '<div class="meter-top">' +
+              '<div class="meter-title-group">' +
+                '<span class="meter-code">' + esc(bud.code || 'BUD') + '</span>' +
+                '<span class="meter-name">' + esc(bud.name) + '</span>' +
+              '</div>' +
+              '<div class="meter-right tabular">' +
+                '<strong>' + fmtCompactMoney(committed) + '</strong><span>/ ' + fmtCompactMoney(total) + ' (' + utilPct + '%)</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="meter-track"><div class="meter-fill ' + barTone + '" style="width:' + utilPct + '%"></div></div>' +
+            '<div class="meter-meta tabular">' +
+              '<span>Remaining: ' + fmtMoney(remaining) + '</span>' +
+              '<span>Cohort Linked: ' + fmtMoney(stagedBatchAid) + (overCapCount > 0 ? ' · ⚠ ' + overCapCount + ' Dean Cap' : '') + '</span>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        container.innerHTML = html || '<div class="cell-sub">No FinBudget aid pools configured.</div>';
+      }
+
+      function renderTabs() {
+        var counts = {
+          ALL: state.decisions.length,
+          STAGED_EMBARGOED: state.decisions.filter(function (d) { return d.embargoStatus === 'STAGED_EMBARGOED'; }).length,
+          APPROVED_SCHEDULED: state.decisions.filter(function (d) { return d.embargoStatus === 'APPROVED_SCHEDULED'; }).length,
+          RELEASED_TO_APPLICANT: state.decisions.filter(function (d) { return d.embargoStatus === 'RELEASED_TO_APPLICANT'; }).length,
+          WAITLIST_QUEUE: state.decisions.filter(function (d) { return d.decisionOutcome === 'WAITLIST'; }).length
+        };
+
+        var tabs = [
+          { key: 'ALL', label: 'All Decisions', icon: 'fa-layer-group' },
+          { key: 'STAGED_EMBARGOED', label: 'Staged · Embargoed', icon: 'fa-lock' },
+          { key: 'APPROVED_SCHEDULED', label: 'Approved · Scheduled', icon: 'fa-clock' },
+          { key: 'RELEASED_TO_APPLICANT', label: 'Released to Applicant', icon: 'fa-check-circle' },
+          { key: 'WAITLIST_QUEUE', label: 'Waitlist Rank Queue', icon: 'fa-hourglass-half' }
+        ];
+
+        document.getElementById('embargoTabsRow').innerHTML = tabs.map(function (t) {
+          var active = state.filters.embargoTab === t.key;
+          return '<button type="button" class="tab-btn' + (active ? ' active' : '') + '" role="tab" aria-selected="' + active + '" data-tab-key="' + esc(t.key) + '">' +
+            '<i class="fas ' + t.icon + '"></i>' +
+            '<span>' + esc(t.label) + '</span>' +
+            '<span class="tab-count tabular">' + counts[t.key] + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderActiveFilterTags(maps) {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var f = state.filters;
+        var chips = [];
+
+        if (f.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + f.search.trim() + '"' });
+        }
+        if (f.embargoTab !== 'ALL') {
+          chips.push({ key: 'embargoTab', label: 'View: ' + f.embargoTab });
+        }
+        if (f.outcome !== 'ALL') {
+          chips.push({ key: 'outcome', label: 'Outcome: ' + f.outcome });
+        }
+        if (f.programId !== 'ALL') {
+          var prog = maps.progById[f.programId];
+          chips.push({ key: 'programId', label: 'Program: ' + (prog ? prog.code : 'Selected') });
+        }
+        if (f.budgetId !== 'ALL') {
+          var bud = maps.budgetById[f.budgetId];
+          chips.push({ key: 'budgetId', label: 'Budget: ' + (bud ? (bud.code || bud.name) : 'Selected') });
+        }
+        if (f.priority !== 'ALL') {
+          chips.push({ key: 'priority', label: 'Priority: ' + f.priority });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = '<span class="active-filter-label">Active Filters</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip">' +
+              '<span>' + esc(c.label) + '</span>' +
+              '<button type="button" data-clear-chip="' + esc(c.key) + '" aria-label="Remove filter ' + esc(c.label) + '"><i class="fas fa-times"></i></button>' +
+            '</span>';
+          }).join('') +
+          '<button type="button" class="btn btn-sm" id="btnClearAllFilters" style="margin-left:auto;">Clear all</button>';
+      }
+
+      function outcomeTagHtml(dec) {
+        var o = dec.decisionOutcome || 'STAGED';
+        if (o === 'ADMIT_UNCONDITIONAL') return '<span class="tag tag-ok"><i class="fas fa-check"></i> Admit Unconditional</span>';
+        if (o === 'ADMIT_CONDITIONAL') return '<span class="tag tag-info"><i class="fas fa-clipboard-check"></i> Admit Conditional</span>';
+        if (o === 'WAITLIST') return '<span class="tag tag-warn"><i class="fas fa-hourglass-half"></i> Waitlist #' + esc(dec.waitlistRank || 1) + '</span>';
+        if (o === 'DEFER') return '<span class="tag tag-neutral"><i class="fas fa-clock"></i> Defer</span>';
+        return '<span class="tag tag-danger"><i class="fas fa-times"></i> Deny</span>';
+      }
+
+      function embargoTagHtml(dec) {
+        var e = dec.embargoStatus || 'STAGED_EMBARGOED';
+        if (e === 'RELEASED_TO_APPLICANT') return '<span class="tag tag-ok"><i class="fas fa-check-circle"></i> Released</span>';
+        if (e === 'APPROVED_SCHEDULED') return '<span class="tag tag-info"><i class="fas fa-calendar-check"></i> Scheduled</span>';
+        return '<span class="tag tag-warn"><i class="fas fa-lock"></i> Embargoed</span>';
+      }
+
+      function renderDecisionsWorkbench(maps) {
+        var filtered = getFilteredDecisions(maps);
+        var isWaitlistTab = state.filters.embargoTab === 'WAITLIST_QUEUE';
+
+        document.getElementById('visibleRowCountBadge').textContent = filtered.length + ' decision' + (filtered.length === 1 ? '' : 's');
+
+        var tableWrap = document.getElementById('decisionsTableWrap');
+        var waitlistPanel = document.getElementById('waitlistQueuePanel');
+        var emptyEl = document.getElementById('decisionsEmptyState');
+        var tbody = document.getElementById('decisionsTableBody');
+
+        if (filtered.length === 0) {
+          tableWrap.style.display = 'none';
+          waitlistPanel.style.display = 'none';
+          emptyEl.style.display = 'flex';
+          renderTotalsBar([]);
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+
+        if (isWaitlistTab) {
+          tableWrap.style.display = 'none';
+          waitlistPanel.style.display = 'flex';
+          var ranked = filtered.slice().sort(function (a, b) {
+            return Number(a.waitlistRank || 999) - Number(b.waitlistRank || 999);
+          });
+          waitlistPanel.innerHTML = ranked.map(function (dec) {
+            var app = maps.appById[dec.applicationId] || {};
+            var prog = maps.progById[app.targetProgramId] || {};
+            return '<div class="waitlist-card">' +
+              '<div class="waitlist-left">' +
+                '<div class="rank-badge tabular">#' + esc(dec.waitlistRank || 1) + '</div>' +
+                '<div class="cell-stack">' +
+                  '<a class="primary-id-link" href="#/contract-decision-detail/' + encodeURIComponent(dec.id) + '">' +
+                    '<span>' + esc(app.applicantName || 'Applicant') + '</span>' +
+                    '<span class="tag tag-neutral">' + esc(app.applicationNumber || 'APP') + '</span>' +
+                  '</a>' +
+                  '<span class="cell-sub">' + esc(prog.code || 'Program') + ' · ' + esc(dec.conditionsSummary || 'Eligible for 72-hour waitlist offer wave') + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="waitlist-actions">' +
+                '<span class="tag tag-info tabular">Gross ' + fmtMoney(dec.grossTuitionAmount) + '</span>' +
+                '<button type="button" class="btn btn-sm" data-edit-decision="' + esc(dec.id) + '"><i class="fas fa-edit mr-1"></i><span>Edit</span></button>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-promote-waitlist="' + esc(dec.id) + '" style="color: #ffffff !important;"><i class="fas fa-bolt"></i><span>Send 72h Offer</span></button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          renderTotalsBar(filtered);
+          return;
+        }
+
+        waitlistPanel.style.display = 'none';
+        tableWrap.style.display = 'block';
+
+        tbody.innerHTML = filtered.map(function (dec) {
+          var app = maps.appById[dec.applicationId] || {};
+          var prog = maps.progById[app.targetProgramId] || {};
+          var bud = maps.budgetById[dec.aidBudgetId] || {};
+          var approver = maps.empById[dec.approvedByEmployeeId];
+          var flags = getPriorityFlagsForDecision(dec, maps);
+
+          var gross = Number(dec.grossTuitionAmount || 0);
+          var merit = Number(dec.meritScholarshipAmount || 0);
+          var need = Number(dec.needGrantAmount || 0);
+          var net = Number(dec.netTuitionAmount != null ? dec.netTuitionAmount : Math.max(0, gross - merit - need));
+          var discPct = gross > 0 ? (((merit + need) / gross) * 100).toFixed(1) : '0.0';
+
+          var priorityChips = flags.slice(0, 2).map(function (fl) {
+            if (fl === 'SIBLING') {
+              return '<span class="tag tag-primary">' + (merit > 0 && prog.level === 'K12_UPPER' ? 'SIBLING · Discount Applied' : 'SIBLING') + '</span>';
+            }
+            if (fl === 'ALUMNI_LEGACY') return '<span class="tag tag-info">ALUMNI_LEGACY</span>';
+            return '<span class="tag tag-neutral">' + esc(fl) + '</span>';
+          }).join('');
+
+          var aidLabel = fmtMoney(merit) + ' merit';
+          if (need > 0) aidLabel += ' + ' + fmtMoney(need) + ' need';
+
+          return '<tr>' +
+            '<td>' +
+              '<div class="cell-stack">' +
+                '<a class="primary-id-link" href="#/contract-decision-detail/' + encodeURIComponent(dec.id) + '">' +
+                  '<span>' + esc(app.applicantName || 'Applicant') + '</span>' +
+                  '<span class="tag tag-neutral tabular">' + esc(app.applicationNumber || 'APP') + '</span>' +
+                '</a>' +
+                '<div class="tag-row">' + priorityChips + '</div>' +
+                (app.id ? '<a class="sub-link" href="#/application-reader-detail/' + encodeURIComponent(app.id) + '"><i class="fas fa-folder-open"></i> Dossier</a>' : '') +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="cell-stack">' +
+                '<div class="tag-row"><span class="meter-code">' + esc(prog.code || 'PROG') + '</span>' +
+                (app.requiresStudentVisa ? '<span class="tag tag-warn">F-1 Visa</span>' : '') + '</div>' +
+                '<span class="cell-sub">' + esc(app.roundType || 'ROUND') + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="cell-stack">' +
+                '<div class="tag-row">' + outcomeTagHtml(dec) +
+                (dec.decisionOutcome === 'ADMIT_CONDITIONAL'
+                  ? (dec.conditionsCleared ? '<span class="tag tag-ok">Cleared</span>' : '<span class="tag tag-warn">Conditions Open</span>')
+                  : '') + '</div>' +
+                '<span class="cell-sub">' + esc(dec.conditionsSummary || 'Standard decision terms') + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td class="num tabular"><span class="money-main">' + fmtMoney(gross) + '</span></td>' +
+            '<td class="num tabular">' +
+              '<div class="cell-stack" style="align-items:flex-end;">' +
+                '<span class="money-main">' + esc(aidLabel) + '</span>' +
+                '<span class="cell-sub">' + esc(bud.code || 'Unassigned Pool') + '</span>' +
+                (isOverCapDecision(dec) ? '<span class="tag tag-warn">Dean Cap WorkItem</span>' : '') +
+              '</div>' +
+            '</td>' +
+            '<td class="num tabular">' +
+              '<div class="cell-stack" style="align-items:flex-end;">' +
+                '<span class="money-net">' + fmtMoney(net) + '</span>' +
+                '<span class="cell-sub">' + discPct + '% discount</span>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="cell-stack">' +
+                embargoTagHtml(dec) +
+                '<span class="cell-sub tabular">' + esc(fmtDateTime(dec.portalReleaseAt)) + '</span>' +
+                '<span class="cell-sub">' + esc(approver ? approver.preferredName : 'Pending Dean WorkItem') + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="actions-cell">' +
+                '<button type="button" class="btn btn-sm" data-edit-decision="' + esc(dec.id) + '">' +
+                  '<i class="fas fa-edit mr-1"></i><span>Edit</span>' +
+                '</button>' +
+                '<button type="button" class="btn btn-sm btn-icon" data-delete-decision="' + esc(dec.id) + '" title="Delete" aria-label="Delete">' +
+                  '<i class="fas fa-trash-alt"></i>' +
+                '</button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        renderTotalsBar(filtered);
+      }
+
+      function renderTotalsBar(rows) {
+        var gross = rows.reduce(function (a, d) { return a + Number(d.grossTuitionAmount || 0); }, 0);
+        var merit = rows.reduce(function (a, d) { return a + Number(d.meritScholarshipAmount || 0); }, 0);
+        var need = rows.reduce(function (a, d) { return a + Number(d.needGrantAmount || 0); }, 0);
+        var net = rows.reduce(function (a, d) { return a + Number(d.netTuitionAmount || 0); }, 0);
+        var pct = gross > 0 ? (((merit + need) / gross) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('totalsFigures').innerHTML =
+          '<span>Gross: <strong>' + fmtMoney(gross) + '</strong></span>' +
+          '<span>Merit: <strong>' + fmtMoney(merit) + '</strong></span>' +
+          '<span>Need: <strong>' + fmtMoney(need) + '</strong></span>' +
+          '<span>Net Payable: <strong style="color:var(--primary-ink);">' + fmtMoney(net) + '</strong></span>' +
+          '<span>Discount: <strong>' + pct + '%</strong></span>';
+      }
+
+      function renderWaitlistSummary(maps) {
+        var container = document.getElementById('waitlistSummaryList');
+        var waitlisted = state.decisions
+          .filter(function (d) { return d.decisionOutcome === 'WAITLIST'; })
+          .sort(function (a, b) { return Number(a.waitlistRank || 999) - Number(b.waitlistRank || 999); });
+
+        if (waitlisted.length === 0) {
+          container.innerHTML = '<div class="cell-sub" style="padding: 12px 0;">No active waitlisted applicants in the current queue.</div>';
+          return;
+        }
+
+        container.innerHTML = waitlisted.map(function (dec) {
+          var app = maps.appById[dec.applicationId] || {};
+          var prog = maps.progById[app.targetProgramId] || {};
+          return '<div class="waitlist-card" style="margin-bottom: 8px;">' +
+            '<div class="waitlist-left">' +
+              '<div class="rank-badge tabular">#' + esc(dec.waitlistRank || 1) + '</div>' +
+              '<div class="cell-stack">' +
+                '<a class="primary-id-link" href="#/contract-decision-detail/' + encodeURIComponent(dec.id) + '">' +
+                  esc(app.applicantName || 'Waitlist Applicant') + ' · ' + esc(app.applicationNumber || 'APP') +
+                '</a>' +
+                '<span class="cell-sub">' + esc(prog.code || '') + ' · ' + esc(dec.conditionsSummary || 'Ready for 72h offer wave') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm" data-promote-waitlist="' + esc(dec.id) + '">Offer 72h Seat</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderGovernanceThread() {
+        var el = document.getElementById('governanceThreadList');
+        el.innerHTML = state.threadNotes.map(function (n) {
+          return '<div class="thread-msg">' +
+            '<div class="thread-msg-head">' +
+              '<span class="thread-msg-author">' + esc(n.author) + '</span>' +
+              '<span><span class="tag tag-neutral" style="margin-right:6px;">' + esc(n.tag || 'Governance') + '</span>' + esc(n.timestamp) + '</span>' +
+            '</div>' +
+            '<div>' + esc(n.text) + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderAll() {
+        var maps = getMaps();
+        renderHeroTelemetry();
+        renderProgramSeatGauges(maps);
+        renderFinBudgetMeters();
+        renderTabs();
+        renderActiveFilterTags(maps);
+        renderDecisionsWorkbench(maps);
+        renderWaitlistSummary(maps);
+        renderGovernanceThread();
+      }
+
+      /* Modals & Confirm Helper */
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openConfirmModal(opts) {
+        var modal = document.getElementById('rapiderConfirmModal');
+        var titleEl = document.getElementById('confirmModalTitle');
+        var msgEl = document.getElementById('confirmModalMessage');
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        var cancelBtn = document.getElementById('rapiderConfirmCancelBtn');
+
+        titleEl.textContent = opts.title || 'Confirm Action';
+        msgEl.textContent = opts.message || '';
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = opts.isDanger === false ? 'btn btn-primary' : 'btn btn-danger';
+        okBtn.style.cssText = 'color: #ffffff !important;';
+        okBtn.disabled = false;
+
+        var cleanup = function () {
+          modal.classList.remove('open');
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+        };
+
+        cancelBtn.onclick = cleanup;
+        okBtn.onclick = async function () {
+          okBtn.disabled = true;
+          var orig = okBtn.textContent;
+          okBtn.textContent = 'Processing...';
+          try {
+            if (typeof opts.onConfirm === 'function') {
+              await opts.onConfirm();
+            }
+          } finally {
+            okBtn.disabled = false;
+            okBtn.textContent = orig;
+            cleanup();
+          }
+        };
+
+        modal.classList.add('open');
+      }
+
+      /* Live Decimal128 Calculator inside Stage/Edit Modal */
+      function updateLivePackageCalc() {
+        var gross = Number(document.getElementById('decGrossTuition').value || 0);
+        var merit = Number(document.getElementById('decMeritAmount').value || 0);
+        var need = Number(document.getElementById('decNeedAmount').value || 0);
+        var net = gross - merit - need;
+
+        document.getElementById('calcGrossDisplay').textContent = fmtMoney(gross);
+        document.getElementById('calcAidDisplay').textContent = '-' + fmtMoney(merit + need);
+        document.getElementById('calcNetDisplay').textContent = fmtMoney(net);
+
+        var overCapBanner = document.getElementById('overCapWarningBanner');
+        var negBanner = document.getElementById('negativeNetBanner');
+        var saveBtn = document.getElementById('btnSaveDecision');
+
+        if (net < 0) {
+          negBanner.classList.add('visible');
+          saveBtn.disabled = true;
+        } else {
+          negBanner.classList.remove('visible');
+          saveBtn.disabled = false;
+        }
+
+        if (merit > MERIT_CAP_THRESHOLD) {
+          overCapBanner.classList.add('visible');
+        } else {
+          overCapBanner.classList.remove('visible');
+        }
+      }
+
+      function syncApplicationTuitionAndSiblingBanner() {
+        var appId = document.getElementById('decApplicationId').value;
+        var maps = getMaps();
+        var app = maps.appById[appId];
+        var banner = document.getElementById('siblingPriorityBanner');
+        var bannerText = document.getElementById('siblingPriorityBannerText');
+
+        if (!app) {
+          banner.classList.remove('visible');
+          return;
+        }
+
+        var prog = maps.progById[app.targetProgramId];
+        if (!state.editingDecisionId && prog && prog.requirementGroupsJson && prog.requirementGroupsJson.grossTuition) {
+          document.getElementById('decGrossTuition').value = prog.requirementGroupsJson.grossTuition;
+          updateLivePackageCalc();
+        }
+
+        var inq = maps.inqById[app.inquiryId];
+        var flags = Array.isArray(inq && inq.priorityFlags) ? inq.priorityFlags : [];
+        if (flags.length > 0) {
+          bannerText.textContent = 'Priority Household Flag Detected (' + flags.join(', ') + ') — verify sibling/legacy discount eligibility before finalizing package.';
+          banner.classList.add('visible');
+        } else {
+          banner.classList.remove('visible');
+        }
+      }
+
+      function openDecisionModal(decisionId) {
+        var maps = getMaps();
+        state.editingDecisionId = decisionId || null;
+
+        document.getElementById('decApplicationId').innerHTML = state.applications.map(function (a) {
+          var p = maps.progById[a.targetProgramId];
+          return '<option value="' + esc(a.id) + '">' + esc(a.applicantName + ' (' + a.applicationNumber + ' · ' + (p ? p.code : '') + ')') + '</option>';
+        }).join('');
+
+        document.getElementById('decAidBudgetId').innerHTML = state.budgets.map(function (b) {
+          var rem = Number(b.totalAmount || 0) - Number(b.committedAmount || 0);
+          return '<option value="' + esc(b.id) + '">' + esc((b.code || b.name) + ' — Rem: ' + fmtCompactMoney(rem)) + '</option>';
+        }).join('');
+
+        var dec = decisionId ? state.decisions.find(function (d) { return d.id === decisionId; }) : null;
+        document.getElementById('decisionModalTitle').textContent = dec ? 'Edit Decision & Decimal128 Aid Package' : 'Stage New Admission Decision & Aid Package';
+
+        if (dec) {
+          document.getElementById('decApplicationId').value = dec.applicationId || '';
+          document.getElementById('decOutcome').value = dec.decisionOutcome || 'ADMIT_UNCONDITIONAL';
+          document.getElementById('decWaitlistRank').value = dec.waitlistRank || '';
+          document.getElementById('decConditionsCleared').value = String(Boolean(dec.conditionsCleared));
+          document.getElementById('decConditionsSummary').value = dec.conditionsSummary || '';
+          document.getElementById('decGrossTuition').value = dec.grossTuitionAmount != null ? dec.grossTuitionAmount : 42500;
+          document.getElementById('decMeritAmount').value = dec.meritScholarshipAmount != null ? dec.meritScholarshipAmount : 0;
+          document.getElementById('decNeedAmount').value = dec.needGrantAmount != null ? dec.needGrantAmount : 0;
+          document.getElementById('decAidBudgetId').value = dec.aidBudgetId || (state.budgets[0] ? state.budgets[0].id : '');
+          document.getElementById('decEmbargoStatus').value = dec.embargoStatus || 'STAGED_EMBARGOED';
+          document.getElementById('decPortalReleaseAt').value = toDatetimeLocalValue(dec.portalReleaseAt || '2027-03-25T21:00:00Z');
+          document.getElementById('decReplyDeadlineAt').value = toDatetimeLocalValue(dec.replyDeadlineAt || '2027-05-01T23:59:00Z');
+        } else {
+          var firstApp = state.applications[0];
+          var firstProg = firstApp ? maps.progById[firstApp.targetProgramId] : null;
+          var defaultGross = firstProg && firstProg.requirementGroupsJson ? firstProg.requirementGroupsJson.grossTuition : 42500;
+          document.getElementById('decOutcome').value = 'ADMIT_UNCONDITIONAL';
+          document.getElementById('decWaitlistRank').value = '';
+          document.getElementById('decConditionsCleared').value = 'true';
+          document.getElementById('decConditionsSummary').value = '';
+          document.getElementById('decGrossTuition').value = defaultGross;
+          document.getElementById('decMeritAmount').value = 0;
+          document.getElementById('decNeedAmount').value = 0;
+          document.getElementById('decEmbargoStatus').value = 'STAGED_EMBARGOED';
+          document.getElementById('decPortalReleaseAt').value = '2027-03-25T17:00';
+          document.getElementById('decReplyDeadlineAt').value = '2027-05-01T23:59';
+        }
+
+        document.getElementById('waitlistRankField').style.display = document.getElementById('decOutcome').value === 'WAITLIST' ? 'flex' : 'none';
+        syncApplicationTuitionAndSiblingBanner();
+        updateLivePackageCalc();
+        openModal('decisionModal');
+      }
+
+      function openBatchReleaseModal() {
+        var maps = getMaps();
+        var candidates = state.decisions.filter(function (d) {
+          return d.embargoStatus === 'STAGED_EMBARGOED' || d.embargoStatus === 'APPROVED_SCHEDULED';
+        });
+
+        var listEl = document.getElementById('batchCandidateList');
+        if (candidates.length === 0) {
+          listEl.innerHTML = '<div class="cell-sub">All active decisions are already released to applicant portals.</div>';
+        } else {
+          listEl.innerHTML = candidates.map(function (dec) {
+            var app = maps.appById[dec.applicationId] || {};
+            var prog = maps.progById[app.targetProgramId] || {};
+            return '<div class="batch-item">' +
+              '<label>' +
+                '<input type="checkbox" name="batchDecisionIds" value="' + esc(dec.id) + '" checked />' +
+                '<span>' + esc(app.applicantName || 'Applicant') + ' (' + esc(app.applicationNumber || 'APP') + ') · ' + esc(prog.code || '') + '</span>' +
+              '</label>' +
+              '<div class="tag-row">' + outcomeTagHtml(dec) + embargoTagHtml(dec) + '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        document.getElementById('batchApproverId').innerHTML = state.employees.map(function (e) {
+          return '<option value="' + esc(e.id) + '">' + esc(e.preferredName + ' (' + e.employeeNumber + ')') + '</option>';
+        }).join('');
+        document.getElementById('batchReleaseTime').value = '2027-03-25T17:00';
+        document.getElementById('batchDualControlCheck').checked = false;
+        openModal('batchReleaseModal');
+      }
+
+      function openWaitlistWaveModal(preselectedId) {
+        var maps = getMaps();
+        var progSelect = document.getElementById('waveProgramFilter');
+        progSelect.innerHTML = '<option value="ALL">All Programs with Waitlist</option>' +
+          state.programs.map(function (p) {
+            return '<option value="' + esc(p.id) + '">' + esc(p.code + ' — ' + p.title) + '</option>';
+          }).join('');
+
+        var waitlisted = state.decisions
+          .filter(function (d) { return d.decisionOutcome === 'WAITLIST'; })
+          .sort(function (a, b) { return Number(a.waitlistRank || 999) - Number(b.waitlistRank || 999); });
+
+        var listEl = document.getElementById('waveCandidateList');
+        if (waitlisted.length === 0) {
+          listEl.innerHTML = '<div class="cell-sub">No waitlisted candidates currently queued for a 72-hour offer wave.</div>';
+        } else {
+          listEl.innerHTML = waitlisted.map(function (dec) {
+            var app = maps.appById[dec.applicationId] || {};
+            var prog = maps.progById[app.targetProgramId] || {};
+            var checked = !preselectedId || preselectedId === dec.id;
+            return '<div class="batch-item">' +
+              '<label>' +
+                '<input type="checkbox" name="waveDecisionIds" value="' + esc(dec.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                '<span>Rank #' + esc(dec.waitlistRank || 1) + ' · ' + esc(app.applicantName || 'Applicant') + ' (' + esc(prog.code || '') + ')</span>' +
+              '</label>' +
+              '<span class="tag tag-warn">72h Expiry Window</span>' +
+            '</div>';
+          }).join('');
+        }
+        openModal('waitlistWaveModal');
+      }
+
+      function computeAiBrief(promptText) {
+        var maps = getMaps();
+        var staged = state.decisions.filter(function (d) { return d.embargoStatus === 'STAGED_EMBARGOED'; });
+        var scheduled = state.decisions.filter(function (d) { return d.embargoStatus === 'APPROVED_SCHEDULED'; });
+        var admits = state.decisions.filter(function (d) { return isAdmitOutcome(d.decisionOutcome); });
+        var totalMerit = admits.reduce(function (a, d) { return a + Number(d.meritScholarshipAmount || 0); }, 0);
+        var totalNeed = admits.reduce(function (a, d) { return a + Number(d.needGrantAmount || 0); }, 0);
+        var overCaps = state.decisions.filter(isOverCapDecision).map(function (d) {
+          var app = maps.appById[d.applicationId] || {};
+          return (app.applicantName || 'Applicant') + ' (' + fmtMoney(d.meritScholarshipAmount) + ')';
+        });
+        var waitlisted = state.decisions.filter(function (d) { return d.decisionOutcome === 'WAITLIST'; }).map(function (d) {
+          var app = maps.appById[d.applicationId] || {};
+          return '#' + (d.waitlistRank || 1) + ' ' + (app.applicantName || 'Applicant');
+        });
+
+        var budgetLines = state.budgets.map(function (b) {
+          var rem = Number(b.totalAmount || 0) - Number(b.committedAmount || 0);
+          return '• ' + (b.code || b.name) + ': ' + fmtMoney(rem) + ' remaining of ' + fmtMoney(b.totalAmount);
+        }).join('\n');
+
+        return 'Grounded Decisions & Aid Summary for "' + promptText + '":\n\n' +
+          '• Embargo Vault: ' + staged.length + ' STAGED_EMBARGOED awaiting Dean WorkItem, ' + scheduled.length + ' APPROVED_SCHEDULED.\n' +
+          '• Admitted Aid Committed: ' + fmtMoney(totalMerit) + ' Merit + ' + fmtMoney(totalNeed) + ' Need across ' + admits.length + ' admits.\n' +
+          '• Over-Cap Merit Flags (>$12,500): ' + (overCaps.length ? overCaps.join(', ') : 'None') + '.\n' +
+          '• Waitlist Rank Queue: ' + (waitlisted.length ? waitlisted.join(', ') : 'Empty') + '.\n\n' +
+          'FinBudget Envelopes:\n' + budgetLines;
+      }
+
+      /* Event Bindings */
+      function bindEvents() {
+        var sidebar = document.getElementById('suiteSidebar');
+        var shade = document.getElementById('sidebarShade');
+        var closeDrawer = function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        };
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.add('open');
+          shade.classList.add('open');
+        });
+        shade.addEventListener('click', closeDrawer);
+        document.getElementById('brandHomeBtn').addEventListener('click', function () {
+          navigateTo('admissions-pulse');
+        });
+
+        document.getElementById('btnStageDecision').addEventListener('click', function () { openDecisionModal(null); });
+        document.getElementById('btnEmptyStageDecision').addEventListener('click', function () { openDecisionModal(null); });
+        document.getElementById('btnReleaseBatch').addEventListener('click', openBatchReleaseModal);
+        document.getElementById('btnHeroArmBatch').addEventListener('click', openBatchReleaseModal);
+        document.getElementById('btnHeroWaitlistWave').addEventListener('click', function () { openWaitlistWaveModal(null); });
+        document.getElementById('btnOpenWaitlistModal').addEventListener('click', function () { openWaitlistWaveModal(null); });
+        document.getElementById('btnAskRapider').addEventListener('click', function () { openModal('aiModal'); });
+
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+
+        document.getElementById('decisionSearchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterOutcome').addEventListener('change', function (e) {
+          state.filters.outcome = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterProgram').addEventListener('change', function (e) {
+          state.filters.programId = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterBudget').addEventListener('change', function (e) {
+          state.filters.budgetId = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterPriority').addEventListener('change', function (e) {
+          state.filters.priority = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('btnEmptyResetFilters').addEventListener('click', function () {
+          state.filters = { embargoTab: 'ALL', search: '', outcome: 'ALL', programId: 'ALL', budgetId: 'ALL', priority: 'ALL' };
+          persistFilters();
+          populateFilterSelects();
+          renderAll();
+        });
+
+        document.addEventListener('click', function (e) {
+          var tabBtn = e.target.closest('[data-tab-key]');
+          if (tabBtn) {
+            state.filters.embargoTab = tabBtn.getAttribute('data-tab-key');
+            persistFilters();
+            renderAll();
+            return;
+          }
+
+          var progCard = e.target.closest('[data-filter-program]');
+          if (progCard) {
+            var pid = progCard.getAttribute('data-filter-program');
+            state.filters.programId = state.filters.programId === pid ? 'ALL' : pid;
+            persistFilters();
+            populateFilterSelects();
+            renderAll();
+            return;
+          }
+
+          var budCard = e.target.closest('[data-filter-budget]');
+          if (budCard) {
+            var bid = budCard.getAttribute('data-filter-budget');
+            state.filters.budgetId = state.filters.budgetId === bid ? 'ALL' : bid;
+            persistFilters();
+            populateFilterSelects();
+            renderAll();
+            return;
+          }
+
+          var clearChip = e.target.closest('[data-clear-chip]');
+          if (clearChip) {
+            var key = clearChip.getAttribute('data-clear-chip');
+            state.filters[key] = key === 'search' ? '' : 'ALL';
+            persistFilters();
+            populateFilterSelects();
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnClearAllFilters')) {
+            state.filters = { embargoTab: 'ALL', search: '', outcome: 'ALL', programId: 'ALL', budgetId: 'ALL', priority: 'ALL' };
+            persistFilters();
+            populateFilterSelects();
+            renderAll();
+            return;
+          }
+
+          var editBtn = e.target.closest('[data-edit-decision]');
+          if (editBtn) {
+            openDecisionModal(editBtn.getAttribute('data-edit-decision'));
+            return;
+          }
+
+          var delBtn = e.target.closest('[data-delete-decision]');
+          if (delBtn) {
+            var decId = delBtn.getAttribute('data-delete-decision');
+            var dec = state.decisions.find(function (d) { return d.id === decId; });
+            var maps = getMaps();
+            var app = dec ? maps.appById[dec.applicationId] : null;
+            var label = app ? app.applicantName + ' (' + app.applicationNumber + ')' : 'this decision';
+
+            openConfirmModal({
+              title: 'Delete Decision Package',
+              message: 'Are you sure you want to remove the staged decision and aid package for "' + label + '"? This updates the ledger immediately.',
+              okText: 'Delete Decision',
+              isDanger: true,
+              onConfirm: async function () {
+                if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                  await window.rapiderApi.deleteById('EduAdmissionDecision', decId);
+                }
+                state.decisions = state.decisions.filter(function (d) { return d.id !== decId; });
+                purgeSwrCache();
+                if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+                  window.rapiderApi.broadcast('EDU_DECISION_CONTRACT_UPDATED', { decisionId: decId });
+                }
+                toast('Decision package deleted for ' + label, 'success');
+                renderAll();
+              }
+            });
+            return;
+          }
+
+          var promoteBtn = e.target.closest('[data-promote-waitlist]');
+          if (promoteBtn) {
+            openWaitlistWaveModal(promoteBtn.getAttribute('data-promote-waitlist'));
+            return;
+          }
+        });
+
+        /* Decision Modal Live Calculation & Save */
+        document.getElementById('decApplicationId').addEventListener('change', syncApplicationTuitionAndSiblingBanner);
+        document.getElementById('decOutcome').addEventListener('change', function (e) {
+          document.getElementById('waitlistRankField').style.display = e.target.value === 'WAITLIST' ? 'flex' : 'none';
+        });
+        ['decGrossTuition', 'decMeritAmount', 'decNeedAmount'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updateLivePackageCalc);
+        });
+
+        document.getElementById('decisionForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('btnSaveDecision');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+
+          try {
+            var gross = Number(document.getElementById('decGrossTuition').value || 0);
+            var merit = Number(document.getElementById('decMeritAmount').value || 0);
+            var need = Number(document.getElementById('decNeedAmount').value || 0);
+            var net = gross - merit - need;
+            if (net < 0) {
+              toast('Net tuition cannot be negative (Gross - Merit - Need >= $0.00).', 'error');
+              return;
+            }
+
+            var outcome = document.getElementById('decOutcome').value;
+            var rankRaw = document.getElementById('decWaitlistRank').value;
+            var embargo = document.getElementById('decEmbargoStatus').value;
+            var releaseLocal = document.getElementById('decPortalReleaseAt').value;
+            var replyLocal = document.getElementById('decReplyDeadlineAt').value;
+
+            var payload = {
+              applicationId: document.getElementById('decApplicationId').value,
+              aidBudgetId: document.getElementById('decAidBudgetId').value || null,
+              decisionOutcome: outcome,
+              waitlistRank: outcome === 'WAITLIST' ? (Number(rankRaw) || 1) : null,
+              conditionsSummary: document.getElementById('decConditionsSummary').value.trim(),
+              conditionsCleared: document.getElementById('decConditionsCleared').value === 'true',
+              grossTuitionAmount: Number(gross.toFixed(2)),
+              meritScholarshipAmount: Number(merit.toFixed(2)),
+              needGrantAmount: Number(need.toFixed(2)),
+              netTuitionAmount: Number(net.toFixed(2)),
+              currency: 'USD',
+              embargoStatus: embargo,
+              status: embargo === 'RELEASED_TO_APPLICANT' ? 'RELEASED' : embargo === 'APPROVED_SCHEDULED' ? 'SCHEDULED' : 'STAGED',
+              portalReleaseAt: releaseLocal ? new Date(releaseLocal).toISOString() : new Date().toISOString(),
+              replyDeadlineAt: replyLocal ? new Date(replyLocal).toISOString() : null,
+              isDeleted: false
+            };
+
+            if (state.editingDecisionId) {
+              var existing = state.decisions.find(function (d) { return d.id === state.editingDecisionId; });
+              payload.version = Number((existing && existing.version) || 1) + 1;
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('EduAdmissionDecision', state.editingDecisionId, payload);
+              }
+              Object.assign(existing || {}, payload);
+              toast('Decision package updated (' + fmtMoney(net) + ' net tuition).', 'success');
+            } else {
+              payload.version = 1;
+              var created = null;
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                created = await window.rapiderApi.create('EduAdmissionDecision', payload);
+              }
+              state.decisions.unshift(created && created.id ? created : Object.assign({ id: 'dec-local-' + Date.now() }, payload));
+              toast('New decision staged under embargo (' + fmtMoney(net) + ' net tuition).', 'success');
+            }
+
+            purgeSwrCache();
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('EDU_DECISION_CONTRACT_UPDATED', payload);
+            }
+            closeModal('decisionModal');
+            renderAll();
+          } catch (err) {
+            toast('Failed to save decision package: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        /* Batch Release WorkItem Form */
+        document.getElementById('batchReleaseForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var selectedIds = Array.from(document.querySelectorAll('input[name="batchDecisionIds"]:checked')).map(function (cb) { return cb.value; });
+          if (selectedIds.length === 0) {
+            toast('Select at least one embargoed decision to include in the release WorkItem.', 'warning');
+            return;
+          }
+
+          var btn = document.getElementById('btnConfirmBatchRelease');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Dispatching WorkItem...</span>';
+
+          try {
+            var targetEmbargo = document.getElementById('batchTargetState').value;
+            var approverId = document.getElementById('batchApproverId').value;
+            var releaseTimeVal = document.getElementById('batchReleaseTime').value;
+            var releaseIso = releaseTimeVal ? new Date(releaseTimeVal).toISOString() : new Date().toISOString();
+            var correlationId = 'corr-batch-' + Date.now();
+
+            if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+              try {
+                await window.rapiderApi.startWorkflow('embargoedDecisionReleaseWorkflow', {
+                  decisionIds: selectedIds,
+                  targetEmbargoStatus: targetEmbargo,
+                  approvedByEmployeeId: approverId,
+                  portalReleaseAt: releaseIso,
+                  correlationId: correlationId
+                });
+              } catch (_) {}
+            }
+
+            for (var i = 0; i < selectedIds.length; i++) {
+              var id = selectedIds[i];
+              var dec = state.decisions.find(function (d) { return d.id === id; });
+              if (!dec) continue;
+              var patch = {
+                embargoStatus: targetEmbargo,
+                status: targetEmbargo === 'RELEASED_TO_APPLICANT' ? 'RELEASED' : 'SCHEDULED',
+                approvedByEmployeeId: approverId,
+                portalReleaseAt: releaseIso,
+                version: Number(dec.version || 1) + 1
+              };
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('EduAdmissionDecision', id, patch);
+              }
+              Object.assign(dec, patch);
+            }
+
+            var maps = getMaps();
+            var approver = maps.empById[approverId];
+            state.threadNotes.unshift({
+              id: 'note-' + Date.now(),
+              author: (approver ? approver.preferredName : 'Dean Sign-Off') + ' (Dual-Control WorkItem)',
+              timestamp: 'Just now',
+              tag: targetEmbargo === 'RELEASED_TO_APPLICANT' ? 'Released' : 'Batch Armed',
+              text: 'Executed batch WorkItem (' + correlationId + ') for ' + selectedIds.length + ' decision(s) -> ' + targetEmbargo + ' (' + fmtDateTime(releaseIso) + ').'
+            });
+
+            purgeSwrCache();
+            closeModal('batchReleaseModal');
+            toast('Dual-control WorkItem approved for ' + selectedIds.length + ' decision(s).', 'success');
+            renderAll();
+          } catch (err) {
+            toast('Batch release failed: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        /* Waitlist 72h Wave Form */
+        document.getElementById('waitlistWaveForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var selectedIds = Array.from(document.querySelectorAll('input[name="waveDecisionIds"]:checked')).map(function (cb) { return cb.value; });
+          if (selectedIds.length === 0) {
+            toast('Select at least one waitlisted candidate to extend a 72-hour offer.', 'warning');
+            return;
+          }
+
+          var btn = document.getElementById('btnLaunchWaitlistWave');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Releasing Wave...</span>';
+
+          try {
+            var waveMerit = Number(document.getElementById('waveMeritOffer').value || 0);
+            var now = new Date();
+            var expiry = new Date(now.getTime() + 72 * 3600 * 1000);
+
+            for (var i = 0; i < selectedIds.length; i++) {
+              var dec = state.decisions.find(function (d) { return d.id === selectedIds[i]; });
+              if (!dec) continue;
+              var gross = Number(dec.grossTuitionAmount || 41000);
+              var merit = Math.max(0, waveMerit);
+              var need = Number(dec.needGrantAmount || 0);
+              var net = Math.max(0, gross - merit - need);
+              var patch = {
+                decisionOutcome: 'ADMIT_UNCONDITIONAL',
+                waitlistRank: null,
+                meritScholarshipAmount: merit,
+                netTuitionAmount: net,
+                conditionsSummary: '72-hour Waitlist Offer Wave — deposit due within 72 hours.',
+                conditionsCleared: true,
+                embargoStatus: 'RELEASED_TO_APPLICANT',
+                status: 'RELEASED',
+                portalReleaseAt: now.toISOString(),
+                replyDeadlineAt: expiry.toISOString(),
+                version: Number(dec.version || 1) + 1
+              };
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('EduAdmissionDecision', dec.id, patch);
+              }
+              Object.assign(dec, patch);
+            }
+
+            purgeSwrCache();
+            closeModal('waitlistWaveModal');
+            state.filters.embargoTab = 'ALL';
+            toast('72-hour waitlist offer wave dispatched to ' + selectedIds.length + ' candidate(s).', 'success');
+            renderAll();
+          } catch (err) {
+            toast('Unable to trigger waitlist wave.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        /* Governance Thread Note Form */
+        document.getElementById('governanceThreadForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = document.getElementById('governanceThreadInput');
+          var txt = input.value.trim();
+          if (!txt) return;
+          state.threadNotes.unshift({
+            id: 'note-' + Date.now(),
+            author: 'Admissions Aid Officer',
+            timestamp: 'Just now',
+            tag: 'Staff Note',
+            text: txt
+          });
+          input.value = '';
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('EDU_DECISION_GOVERNANCE_NOTE', { text: txt });
+          }
+          renderGovernanceThread();
+          toast('Staff governance note posted to projectChannelMessage log.', 'success');
+        });
+
+        /* Ask Rapider AI Modal */
+        document.querySelectorAll('[data-ai-prompt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var q = btn.getAttribute('data-ai-prompt');
+            document.getElementById('aiPromptInput').value = q;
+            document.getElementById('aiResponseBox').textContent = computeAiBrief(q);
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', { route: 'decisions-aid', prompt: q });
+            }
+          });
+        });
+        document.getElementById('aiPromptForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = document.getElementById('aiPromptInput').value.trim();
+          if (!q) return;
+          document.getElementById('aiResponseBox').textContent = computeAiBrief(q);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', { route: 'decisions-aid', prompt: q });
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('EDU_DECISION_CONTRACT_UPDATED', function () {
+            purgeSwrCache();
+            loadAllData();
+          });
+        }
+      }
+
+      loadPersistedFilters();
+      bindEvents();
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
