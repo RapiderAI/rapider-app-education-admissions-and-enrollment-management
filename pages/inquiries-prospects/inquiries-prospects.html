@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inquiries &amp; Territories — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-hover: #a63547;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mr-1 { margin-right: 4px; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: #f6f7fb; color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8f9fc;
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page {
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 26px 30px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .head-left { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8f9fc; border-color: #d6dce9; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-danger, .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn-danger:hover, .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+      color: #ffffff !important;
+    }
+    .btn-icon-danger {
+      width: 30px;
+      padding: 0;
+      color: var(--danger);
+      border-color: #f3d0d6;
+      background: #fff9fa;
+    }
+    .btn-icon-danger:hover {
+      background: var(--danger-bg);
+      border-color: #e6aeb7;
+      color: var(--danger-hover);
+    }
+    .btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 7px; }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Ask Rapider NL Query Command Bar (ADM-023) */
+    .nl-bar {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border: 1px solid #2f3454;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .nl-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nl-bar-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c2bcf7;
+    }
+    .nl-status {
+      font-size: 12px;
+      color: var(--hero-muted);
+    }
+    .nl-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nl-input-wrap {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0 12px;
+      height: 40px;
+    }
+    .nl-input-wrap:focus-within {
+      border-color: #a99cf6;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .nl-input-wrap i {
+      color: #c2bcf7;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .nl-input-wrap input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .nl-input-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.58);
+    }
+    .nl-presets {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .nl-presets-label {
+      font-size: 11.5px;
+      color: var(--hero-muted);
+      margin-right: 2px;
+    }
+    .nl-chip {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nl-chip:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(194, 188, 247, 0.55);
+      color: #ffffff;
+    }
+
+    /* Territory Segment Strip (CrmTerritory) */
+    .territory-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .ter-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-width: 0;
+    }
+    .ter-card:hover {
+      border-color: #c7bdf5;
+      background: #fcfcff;
+    }
+    .ter-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .ter-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ter-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .ter-count {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ter-region {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ter-meter {
+      height: 4px;
+      border-radius: 99px;
+      background: #e9ecf4;
+      overflow: hidden;
+    }
+    .ter-meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+    .ter-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .ter-counselor {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Explorer Toolbar */
+    .explorer-panel {
+      margin-bottom: 18px;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 11px;
+      border: 1px solid #d7ddeb;
+      border-radius: 9px;
+      background: var(--paper);
+    }
+    .search-box:focus-within {
+      border-color: var(--primary);
+    }
+    .search-box i {
+      color: var(--muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .search-box input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid #d7ddeb;
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      min-width: 150px;
+    }
+
+    .toolbar-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8f9fc;
+      border: 1px solid var(--soft-line);
+      margin-bottom: 12px;
+    }
+    .priority-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .group-caption {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .prio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--neutral);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .prio-pill:hover {
+      border-color: #c8bef4;
+      color: var(--ink);
+    }
+    .prio-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .phone-lookup-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .phone-input-host {
+      width: 245px;
+      max-width: 100%;
+    }
+
+    /* Rapider Phone Input Styling (Native & Progressive Fallback) */
+    rapider-phone-input {
+      display: block;
+      width: 100%;
+      font-family: inherit;
+    }
+    .rpi-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 34px;
+      border: 1px solid #d7ddeb;
+      border-radius: 8px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .rpi-wrap:focus-within {
+      border-color: var(--primary);
+    }
+    .rpi-country {
+      height: 100%;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: #f8f9fc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 6px;
+      outline: none;
+      cursor: pointer;
+    }
+    .rpi-num {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 0 9px;
+      outline: none;
+    }
+
+    /* Active Filter Tags Bar (#activeFilterTagsBar) */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid #dcd3fa;
+      margin-bottom: 12px;
+    }
+    .active-filters-bar.visible {
+      display: flex;
+    }
+    .filter-chips-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--paper);
+      border: 1px solid #cfc4f7;
+      color: var(--primary-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary-ink);
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+    .filter-chip button:hover {
+      color: var(--danger);
+    }
+    .clear-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary-ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .clear-all-btn:hover {
+      background: rgba(104, 84, 223, 0.12);
+    }
+
+    /* Data Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--paper);
+    }
+    table.inq-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      text-align: left;
+    }
+    table.inq-table thead th {
+      background: #f8f9fc;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    table.inq-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--soft-line);
+      vertical-align: top;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    table.inq-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.inq-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    .prospect-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .prospect-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .prospect-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+    .prospect-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .prospect-link-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+    }
+    .prospect-link-btn:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .cell-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+    .code-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      background: var(--primary-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .sis-link-note {
+      font-size: 11px;
+      color: var(--ok);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 42px 20px;
+      border: 1px dashed #d3d9e8;
+      border-radius: 12px;
+      background: #fafbfe;
+      margin-top: 12px;
+    }
+    .empty-state.visible { display: flex; }
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .empty-state h3 { margin: 0 0 4px; font-size: 15px; color: var(--ink); }
+    .empty-state p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); max-width: 440px; }
+    .empty-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Bottom 2-Column Intelligence Strip */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .intel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--soft-line);
+      background: #fafbfe;
+    }
+    .intel-row:hover {
+      border-color: #d7ddeb;
+      background: #f5f7fc;
+    }
+    .intel-main { min-width: 0; flex: 1; }
+    .intel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .intel-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Drawers & Modals */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 520px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(23, 33, 55, 0.14);
+    }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d7ddeb;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #fafbfe;
+      cursor: pointer;
+    }
+
+    .dedupe-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--warn-bg);
+      border: 1px solid #f0d4aa;
+      color: #7c490b;
+      font-size: 12px;
+      line-height: 1.45;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dedupe-banner.visible { display: flex; }
+
+    .ai-notice {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid #dbd3fa;
+      font-size: 12px;
+      color: var(--primary-ink);
+      line-height: 1.45;
+    }
+    .ai-brief-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fafbfe;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .ai-brief-card ul { margin: 8px 0 0; padding-left: 18px; }
+    .ai-brief-card li { margin-bottom: 5px; }
+
+    /* Custom Confirm Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 75;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 440px;
+      max-width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 18px 42px rgba(23, 33, 55, 0.22);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-danger-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-desc { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(23, 33, 55, 0.22);
+    }
+
+    @media (max-width: 1280px) {
+      .territory-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1080px) {
+      .bottom-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      aside.sidebar {
+        position: fixed;
+        left: -240px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; }
+      .shade.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px; }
+      .territory-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link" href="#/admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link active" href="#/inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link" href="#/holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link" href="#/decisions-aid">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link" href="#/contracts-deposits">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link" href="#/melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link" href="#/yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        FERPA Isolated · #161 SIS Linked
+      </div>
+    </aside>
+
+    <div class="shade" id="sidebarShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="eyebrow">
+              <i class="fas fa-map-marked-alt"></i>
+              <span>NORTHBRIDGE EDUCATION · RECRUITMENT &amp; TERRITORIES</span>
+            </div>
+            <h1 class="page-title">Inquiries &amp; Territories</h1>
+            <p class="subtitle">Regional counselor territories, sibling &amp; alumni legacy detection, E.164 phone lookup, and RFI lead deduplication across active cohorts.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="open-ai">
+              <i class="fas fa-wand-magic-sparkles"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnRfiForms" data-action="scroll-rfi">
+              <i class="fas fa-file-alt"></i>
+              <span>MktForm RFI Sources</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnLogInquiry" data-action="open-inquiry-drawer" style="color: #ffffff !important;">
+              <i class="fas fa-plus"></i>
+              <span>Log Inquiry</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Ask Rapider Natural-Language Cohort Query Bar (ADM-023) -->
+        <section class="nl-bar" aria-label="Natural-Language Inquiry Query Builder">
+          <div class="nl-bar-top">
+            <span class="nl-bar-kicker"><i class="fas fa-sparkles"></i><span>Ask Rapider · Natural-Language Cohort &amp; Territory Filter (ADM-023)</span></span>
+            <span class="nl-status" id="nlResultStatus">Translates plain English into editable filter chips below</span>
+          </div>
+          <form class="nl-form" id="nlQueryForm">
+            <div class="nl-input-wrap">
+              <i class="fas fa-search"></i>
+              <input id="nlQueryInput" type="text" placeholder='Try: "Sibling &amp; legacy inquiries in Northeast Metro not yet started" or "International Fall 2026 STEM"' aria-label="Natural-language cohort filter query" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="btnRunNlQuery" style="color: #ffffff !important;">
+              <i class="fas fa-filter"></i><span>Apply NL Filter</span>
+            </button>
+          </form>
+          <div class="nl-presets">
+            <span class="nl-presets-label">Quick queries:</span>
+            <button type="button" class="nl-chip" data-action="nl-preset" data-query="Sibling & legacy in Northeast">Sibling &amp; legacy in Northeast</button>
+            <button type="button" class="nl-chip" data-action="nl-preset" data-query="Not yet started application">Not yet started application</button>
+            <button type="button" class="nl-chip" data-action="nl-preset" data-query="International F-1 inquiries">International F-1 inquiries</button>
+            <button type="button" class="nl-chip" data-action="nl-preset" data-query="Fall 2026 STEM prospects">Fall 2026 STEM prospects</button>
+          </div>
+        </section>
+
+        <!-- Territory Segment Strip (CrmTerritory) -->
+        <section class="territory-strip" id="territoryStrip" aria-label="CrmTerritory Routing">
+          <!-- Dynamically rendered -->
+        </section>
+
+        <!-- Primary Inquiry Explorer Panel -->
+        <section class="panel explorer-panel" aria-label="Prospective Inquiries Explorer">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">
+                <i class="fas fa-users" style="color: var(--primary);"></i>
+                <span>Prospective Inquiry Roster</span>
+                <span class="tag tag-primary tabular" id="rosterCountTag">0 inquiries</span>
+              </h2>
+              <p class="panel-sub">Click a prospect with an active file to open their split-screen dossier, or click an early-stage prospect to edit/advance.</p>
+            </div>
+            <div class="head-actions">
+              <span class="tag tag-neutral tabular" id="prioritySummaryBadge">0 priority flags</span>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input id="searchInput" type="search" placeholder="Search prospect name, email, feeder school, counselor, or campaign..." aria-label="Search prospective inquiries" />
+            </div>
+            <select class="filter-select" id="filterTerm" aria-label="Filter by Target Term">
+              <option value="ALL">All Intake Terms</option>
+            </select>
+            <select class="filter-select" id="filterCampaign" aria-label="Filter by Source Campaign">
+              <option value="ALL">All Campaigns</option>
+            </select>
+            <select class="filter-select" id="filterStage" aria-label="Filter by Inquiry Stage">
+              <option value="ALL">All Stages</option>
+              <option value="NEW_INQUIRY">NEW_INQUIRY</option>
+              <option value="NURTURING">NURTURING</option>
+              <option value="VISITED">VISITED</option>
+              <option value="APPLICATION_STARTED">APPLICATION_STARTED</option>
+              <option value="ARCHIVED">ARCHIVED</option>
+            </select>
+          </div>
+
+          <div class="toolbar-secondary">
+            <div class="priority-group" id="priorityPills" role="group" aria-label="Priority Flag Filters">
+              <!-- Dynamically rendered -->
+            </div>
+            <div class="phone-lookup-group">
+              <span class="group-caption"><i class="fas fa-phone-alt" style="margin-right:4px;"></i>E.164 Lookup</span>
+              <div class="phone-input-host">
+                <rapider-phone-input id="phoneLookupInput" default-country="US"></rapider-phone-input>
+              </div>
+              <button type="button" class="btn btn-sm" id="btnClearPhoneLookup" data-action="clear-phone" title="Clear phone lookup">
+                <i class="fas fa-times"></i><span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar (#activeFilterTagsBar) -->
+          <div class="active-filters-bar" id="activeFilterTagsBar" aria-live="polite">
+            <div class="filter-chips-list" id="filterChipsList">
+              <!-- Dynamically rendered -->
+            </div>
+            <button type="button" class="clear-all-btn" id="btnClearAllFilters" data-action="clear-all-filters">Clear all</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="inq-table">
+              <thead>
+                <tr>
+                  <th>Prospect &amp; Priority</th>
+                  <th>Target Term &amp; Program</th>
+                  <th>Territory &amp; Counselor</th>
+                  <th>Phone (E.164)</th>
+                  <th>Source Campaign &amp; CRM</th>
+                  <th>Stage</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inquiriesTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="inquiriesEmptyState">
+            <div class="empty-icon"><i class="fas fa-compass"></i></div>
+            <h3>No prospective inquiries match your territory or priority filters</h3>
+            <p>Adjust your territory segment, priority flag, or E.164 phone lookup, or capture a new inquiry directly.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn" id="btnEmptyReset" data-action="clear-all-filters">
+                <i class="fas fa-undo"></i><span>Reset Filters</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="btnEmptyLogInquiry" data-action="open-inquiry-drawer" style="color: #ffffff !important;">
+                <i class="fas fa-plus"></i><span>Log Inquiry</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Recruitment Intelligence Strip -->
+        <section class="bottom-split">
+          <!-- MktForm RFI Capture & Feeder Batch Feed -->
+          <div class="panel" id="rfiFormsPanel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-file-signature" style="color: var(--primary);"></i> MktForm RFI Capture &amp; Feeder Batches</h2>
+                <p class="panel-sub">Active inquiry forms &amp; Common App / feeder deduplication (`ADM-001`, `ADM-009`)</p>
+              </div>
+              <span class="tag tag-ok tabular" id="rfiCountBadge">0 published</span>
+            </div>
+            <div class="stack-list" id="rfiFormsList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <!-- #161 SIS Sibling, Alumni Legacy & Staff-Child Matches -->
+          <div class="panel" id="priorityHouseholdPanel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-link" style="color: var(--primary);"></i> #161 SIS Sibling, Legacy &amp; Staff Matches</h2>
+                <p class="panel-sub">Cross-suite household priority links (`ADM-003`)</p>
+              </div>
+              <span class="tag tag-primary tabular" id="householdMatchCount">0 linked</span>
+            </div>
+            <div class="stack-list" id="priorityHouseholdList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Log / Edit Inquiry Drawer -->
+  <div class="drawer-backdrop" id="inquiryDrawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="inquiryDrawerTitle">
+      <div class="drawer-head">
+        <h2 id="inquiryDrawerTitle"><i class="fas fa-user-plus" style="color: var(--primary); margin-right: 6px;"></i> Log Prospective Inquiry</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseInquiryDrawer" data-action="close-inquiry">Close</button>
+      </div>
+      <form id="inquiryForm" data-save-form style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <input type="hidden" id="editInquiryId" value="" />
+        <div class="drawer-body">
+          <div class="dedupe-banner" id="dedupeNotice">
+            <div>
+              <strong style="display:block;margin-bottom:2px;"><i class="fas fa-shield-alt"></i> CRM / #161 Household Match Detected</strong>
+              <span id="dedupeMessage">Matching record found.</span>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnApplyDedupeFlag" data-action="apply-dedupe-flag">Apply Flag</button>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="inqFirstName">First Name</label>
+              <input id="inqFirstName" type="text" required placeholder="e.g. Jordan" />
+            </div>
+            <div class="field">
+              <label for="inqLastName">Last Name</label>
+              <input id="inqLastName" type="text" required placeholder="e.g. Rivera" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="inqEmail">Email Address</label>
+              <input id="inqEmail" type="email" required placeholder="jordan.rivera@school.edu" />
+            </div>
+            <div class="field">
+              <label for="inqPhoneInput">Phone (E.164 Normalized)</label>
+              <rapider-phone-input id="inqPhoneInput" default-country="US"></rapider-phone-input>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="inqTerm">Target Term (EduAcademicTerm)</label>
+              <select id="inqTerm" required></select>
+            </div>
+            <div class="field">
+              <label for="inqProgram">Target Program (EduAcademicProgram)</label>
+              <select id="inqProgram" required></select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="inqTerritory">CrmTerritory Routing</label>
+              <select id="inqTerritory" required></select>
+            </div>
+            <div class="field">
+              <label for="inqCounselor">Assigned Counselor (HrEmployee)</label>
+              <select id="inqCounselor" required></select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="inqCampaign">Source Campaign (MktCampaign)</label>
+              <select id="inqCampaign" required></select>
+            </div>
+            <div class="field">
+              <label for="inqStage">Inquiry Stage</label>
+              <select id="inqStage">
+                <option value="NEW_INQUIRY">NEW_INQUIRY</option>
+                <option value="NURTURING">NURTURING</option>
+                <option value="VISITED">VISITED</option>
+                <option value="APPLICATION_STARTED">APPLICATION_STARTED</option>
+                <option value="ARCHIVED">ARCHIVED</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inqEntryLevel">Entry Grade or Level</label>
+            <input id="inqEntryLevel" type="text" placeholder="e.g. Undergraduate Freshman or Grade 9" value="Undergraduate Freshman" />
+          </div>
+
+          <div class="field">
+            <label>Priority Flags (#161 Sibling / Legacy / Staff-Child)</label>
+            <div class="checkbox-row">
+              <label class="check-pill"><input type="checkbox" name="inqPriorityFlags" value="SIBLING" /> SIBLING</label>
+              <label class="check-pill"><input type="checkbox" name="inqPriorityFlags" value="ALUMNI_LEGACY" /> ALUMNI_LEGACY</label>
+              <label class="check-pill"><input type="checkbox" name="inqPriorityFlags" value="STAFF_CHILD" /> STAFF_CHILD</label>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <button type="button" class="btn" id="btnCancelInquiryDrawer" data-action="close-inquiry">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveInquiry" style="color: #ffffff !important;">
+            <i class="fas fa-check"></i><span>Save Inquiry</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ask Rapider Intelligence Drawer -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+      <div class="drawer-head">
+        <h2 id="aiDrawerTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right: 6px;"></i> Ask Rapider · Territory Intelligence</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseAiDrawer" data-action="close-ai">Close</button>
+      </div>
+      <div class="drawer-body">
+        <div class="ai-notice">
+          <strong>EU AI Act Annex III Compliance:</strong> Territory queries are strictly grounded in CRM, MKT, and #161 SIS records. Rapider AI never scores applicants or recommends admit/deny outcomes.
+        </div>
+        <div class="field">
+          <label for="aiPromptInput">Recruitment &amp; Territory Question</label>
+          <textarea id="aiPromptInput" rows="3">Show all sibling and alumni-legacy inquiries in Northeast Metro that have not yet started an application.</textarea>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnRunAiBrief" data-action="run-ai" style="color: #ffffff !important;">
+            <i class="fas fa-bolt"></i><span>Run Grounded Analysis</span>
+          </button>
+          <button type="button" class="btn btn-sm" id="btnApplyAiFilter" data-action="apply-ai-filter">
+            <i class="fas fa-filter"></i><span>Apply to Explorer</span>
+          </button>
+        </div>
+        <div class="ai-brief-card" id="aiBriefOutput">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn" id="btnDismissAiDrawer" data-action="close-ai">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Soft-Delete Modal (#rapiderConfirmOkBtn) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rapiderConfirmTitle">
+      <div class="modal-head">
+        <div class="modal-danger-icon"><i class="fas fa-trash-alt"></i></div>
+        <h3 id="rapiderConfirmTitle">Delete Prospective Inquiry</h3>
+      </div>
+      <p class="modal-desc" id="rapiderConfirmMessage">Are you sure you want to archive and soft-delete this inquiry?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn" data-action="cancel-delete">Cancel</button>
+        <button type="button" class="btn btn-danger" id="rapiderConfirmOkBtn" data-action="execute-delete" style="color: #ffffff !important;">
+          <i class="fas fa-trash-alt"></i><span>Delete Inquiry</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FILTER_STORAGE_KEY = 'edu_adm_inquiries_filters_v1';
+
+      /* Progressive fallback for <rapider-phone-input> when rendered outside Rapider host */
+      function ensureRapiderPhoneInputFallback() {
+        if (!window.customElements || window.customElements.get('rapider-phone-input')) return;
+        class RapiderPhoneInputFallback extends HTMLElement {
+          connectedCallback() {
+            if (this._mounted) return;
+            this._mounted = true;
+            var defaultCountry = this.getAttribute('default-country') || 'US';
+            var initialVal = this.getAttribute('value') || '';
+            this.innerHTML =
+              '<div class="rpi-wrap">' +
+                '<select class="rpi-country" aria-label="Country dial code">' +
+                  '<option value="+1">US +1</option>' +
+                  '<option value="+44">UK +44</option>' +
+                  '<option value="+81">JP +81</option>' +
+                  '<option value="+234">NG +234</option>' +
+                  '<option value="+91">IN +91</option>' +
+                  '<option value="">Custom</option>' +
+                '</select>' +
+                '<input class="rpi-num" type="tel" placeholder="(555) 555-0199" aria-label="Phone number" />' +
+              '</div>';
+            this._countryEl = this.querySelector('.rpi-country');
+            this._numEl = this.querySelector('.rpi-num');
+            if (defaultCountry === 'GB') this._countryEl.value = '+44';
+            else if (defaultCountry === 'JP') this._countryEl.value = '+81';
+            if (initialVal) this.value = initialVal;
+
+            var self = this;
+            var emit = function () {
+              self.dispatchEvent(new CustomEvent('valueChange', { detail: { value: self.value }, bubbles: true }));
+              self.dispatchEvent(new Event('input', { bubbles: true }));
+              self.dispatchEvent(new Event('change', { bubbles: true }));
+            };
+            this._countryEl.addEventListener('change', emit);
+            this._numEl.addEventListener('input', emit);
+          }
+          get value() {
+            if (!this._numEl) return this.getAttribute('value') || '';
+            var raw = (this._numEl.value || '').trim();
+            if (!raw) return '';
+            if (raw.charAt(0) === '+') return raw.replace(/[^+\d]/g, '');
+            var code = this._countryEl ? this._countryEl.value : '+1';
+            var digits = raw.replace(/\D/g, '');
+            return digits ? (code + digits) : '';
+          }
+          set value(val) {
+            var str = String(val || '').trim();
+            if (!this._numEl) {
+              this.setAttribute('value', str);
+              return;
+            }
+            if (!str) {
+              this._numEl.value = '';
+              return;
+            }
+            if (str.indexOf('+44') === 0) {
+              this._countryEl.value = '+44';
+              this._numEl.value = str.slice(3);
+            } else if (str.indexOf('+81') === 0) {
+              this._countryEl.value = '+81';
+              this._numEl.value = str.slice(3);
+            } else if (str.indexOf('+234') === 0) {
+              this._countryEl.value = '+234';
+              this._numEl.value = str.slice(4);
+            } else if (str.indexOf('+91') === 0) {
+              this._countryEl.value = '+91';
+              this._numEl.value = str.slice(3);
+            } else if (str.indexOf('+1') === 0) {
+              this._countryEl.value = '+1';
+              this._numEl.value = str.slice(2);
+            } else {
+              this._countryEl.value = '';
+              this._numEl.value = str;
+            }
+          }
+        }
+        window.customElements.define('rapider-phone-input', RapiderPhoneInputFallback);
+      }
+
+      /* Preview dataset aligned with sample-data.json using non-zero semantic preview IDs */
+      var PREVIEW_DATASET = {
+        EduAcademicTerm: [
+          { id: 'term-fall2026', code: 'FALL-2026', name: 'Fall 2026 Intake', academicYear: '2026-2027', status: 'ACTIVE' },
+          { id: 'term-spring2027', code: 'SPRING-2027', name: 'Spring 2027 Intake', academicYear: '2026-2027', status: 'ACTIVE' },
+          { id: 'term-ay2627', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year', academicYear: '2026-2027', status: 'ACTIVE' },
+          { id: 'term-fall2025', code: 'FALL-2025', name: 'Fall 2025 Historical Cohort', academicYear: '2025-2026', status: 'COMPLETED' }
+        ],
+        EduAcademicProgram: [
+          { id: 'prog-bscs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE' },
+          { id: 'prog-bsbio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE' },
+          { id: 'prog-baecon', code: 'BA-ECON', title: 'B.A. Economics & Public Policy', level: 'UNDERGRADUATE' },
+          { id: 'prog-msds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE' },
+          { id: 'prog-k12u', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER' },
+          { id: 'prog-k12l', code: 'K12-LOWER', title: 'Lower & Middle School (Grades K-8)', level: 'K12_LOWER' }
+        ],
+        CrmTerritory: [
+          { id: 'ter-ne', name: 'Northeast Metro & New England', region: 'US-NE (MA, CT, NY, NH)', status: 'ACTIVE' },
+          { id: 'ter-west', name: 'West Coast STEM Corridor', region: 'US-WEST (CA, WA, OR)', status: 'ACTIVE' },
+          { id: 'ter-ma', name: 'Mid-Atlantic Independent Schools', region: 'US-MA (PA, NJ, DC, VA)', status: 'ACTIVE' },
+          { id: 'ter-intl', name: 'International — APAC & Europe', region: 'INTL (UK, NG, JP, SG, IN)', status: 'ACTIVE' },
+          { id: 'ter-local', name: 'Local Day-School & Sibling Feeder', region: 'LOCAL-BOS (K-12 Feeder)', status: 'ACTIVE' }
+        ],
+        HrEmployee: [
+          { id: 'emp-elena', employeeNumber: 'EMP-ADM-001', preferredName: 'Dr. Elena Vance', jobTitle: 'Dean of Admissions & Enrollment', email: 'elena.vance@northbridge.edu' },
+          { id: 'emp-marcus', employeeNumber: 'EMP-ADM-002', preferredName: 'Marcus Thorne', jobTitle: 'Associate Director — Northeast & STEM', email: 'marcus.thorne@northbridge.edu' },
+          { id: 'emp-priya', employeeNumber: 'EMP-ADM-003', preferredName: 'Priya Nair', jobTitle: 'Senior Counselor — West Coast', email: 'priya.nair@northbridge.edu' },
+          { id: 'emp-daniel', employeeNumber: 'EMP-ADM-004', preferredName: 'Daniel Kowalski', jobTitle: 'Assistant Director — Mid-Atlantic', email: 'daniel.kowalski@northbridge.edu' },
+          { id: 'emp-rachel', employeeNumber: 'EMP-ADM-005', preferredName: 'Rachel Osei', jobTitle: 'K-12 Enrollment & Financial Aid Manager', email: 'rachel.osei@northbridge.edu' },
+          { id: 'emp-samuel', employeeNumber: 'EMP-FAC-014', preferredName: 'Prof. Samuel Ortiz', jobTitle: 'Professor of CS & Faculty Interviewer', email: 's.ortiz@northbridge.edu' }
+        ],
+        MktCampaign: [
+          { id: 'cmp-ea', code: 'CMP-2026-EA', name: 'Fall 2026 Early Action & STEM Search', type: 'DIGITAL_SEARCH' },
+          { id: 'cmp-nef', code: 'CMP-2026-NEF', name: 'Northeast Independent School Fair Circuit', type: 'FIELD_EVENT' },
+          { id: 'cmp-apac', code: 'CMP-2026-APAC', name: 'APAC & Global Virtual Admissions Showcase', type: 'WEBINAR_SERIES' },
+          { id: 'cmp-k12oh', code: 'CMP-2026-K12OH', name: 'K-12 Open House & Shadow Day Series', type: 'CAMPUS_EVENT' },
+          { id: 'cmp-alum', code: 'CMP-2026-ALUM', name: 'Alumni Legacy & Sibling Priority Outreach', type: 'DIRECT_OUTREACH' }
+        ],
+        MktForm: [
+          { id: 'frm-ug', name: 'Undergraduate Request for Information (RFI)', formType: 'RFI_INQUIRY', status: 'PUBLISHED', campaignId: 'cmp-ea', successAction: 'CREATE_ADMISSIONS_INQUIRY', embedKey: 'nbr-ug-rfi-2026' },
+          { id: 'frm-k12', name: 'K-12 Family Inquiry & Shadow Day Booking', formType: 'EVENT_AND_INQUIRY', status: 'PUBLISHED', campaignId: 'cmp-k12oh', successAction: 'BOOK_SHADOW_VISIT', embedKey: 'nbr-k12-tour-2026' },
+          { id: 'frm-msds', name: 'M.S. Applied Data Science Program Inquiry', formType: 'RFI_INQUIRY', status: 'PUBLISHED', campaignId: 'cmp-apac', successAction: 'CREATE_ADMISSIONS_INQUIRY', embedKey: 'nbr-msds-rfi-2026' },
+          { id: 'frm-intl', name: 'International Applicant & Visa Readiness Form', formType: 'RFI_INQUIRY', status: 'PUBLISHED', campaignId: 'cmp-apac', successAction: 'ROUTE_INTL_TERRITORY', embedKey: 'nbr-intl-rfi-2026' }
+        ],
+        CrmLead: [
+          { id: 'lead-maya', firstName: 'Maya', lastName: 'Lin', companyName: 'Boston Latin School', email: 'maya.lin@student-mail.org', phone: '+16175550211', status: 'QUALIFIED', leadSource: 'MktForm: Undergraduate RFI + Sibling Match' },
+          { id: 'lead-aarav', firstName: 'Aarav', lastName: 'Patel', companyName: 'Harker Upper School', email: 'aarav.patel@harker-alum.org', phone: '+14155550224', status: 'QUALIFIED', leadSource: 'Alumni Legacy Outreach' },
+          { id: 'lead-mateo', firstName: 'Mateo', lastName: 'Morales', companyName: 'Horace Mann School', email: 'mateo.morales@horacemann-stu.org', phone: '+12125550237', status: 'QUALIFIED', leadSource: 'Northeast Independent School Fair' },
+          { id: 'lead-amara', firstName: 'Amara', lastName: 'Okafor', companyName: 'Greensprings International IB', email: 'amara.okafor@ibscholar.org', phone: '+442079460829', status: 'QUALIFIED', leadSource: 'APAC & Global Virtual Showcase' },
+          { id: 'lead-liam', firstName: 'Liam', lastName: 'Gallagher', companyName: 'Brookline Middle School', email: 'liam.gallagher@brookline-fam.org', phone: '+16175550248', status: 'QUALIFIED', leadSource: 'K-12 Spring Open House & Shadow Days' },
+          { id: 'lead-noah', firstName: 'Noah', lastName: 'Chen', companyName: 'Lexington High School', email: 'noah.chen@lexington-hs.edu', phone: '+17815550192', status: 'NEW', leadSource: 'MktForm: Undergraduate Request for Information' }
+        ],
+        CrmContact: [
+          { id: 'cnt-meilin', firstName: 'Mei-Ling', lastName: 'Lin', fullName: 'Mei-Ling Lin', email: 'meiling.lin@linfamily.org', phoneE164: '+16175550142', title: 'Parent / Legal Guardian' },
+          { id: 'cnt-rajesh', firstName: 'Rajesh', lastName: 'Patel', fullName: 'Rajesh Patel', email: 'rajesh.patel@patelventures.com', phoneE164: '+14155550188', title: 'Alumni Parent (Class of 2004)' },
+          { id: 'cnt-sofia', firstName: 'Sofia', lastName: 'Morales', fullName: 'Sofia Morales', email: 'sofia.morales@moralesdesign.co', phoneE164: '+12125550174', title: 'Parent / Principal Architect' },
+          { id: 'cnt-chinedu', firstName: 'Chinedu', lastName: 'Okafor', fullName: 'Chinedu Okafor', email: 'chinedu.okafor@okafor-eng.ng', phoneE164: '+442079460821', title: 'Financial Sponsor & Father' },
+          { id: 'cnt-claire', firstName: 'Claire', lastName: 'Gallagher', fullName: 'Claire Gallagher', email: 'claire.gallagher@bostoncivic.org', phoneE164: '+16175550199', title: 'Mother / K-12 Custodial Guardian' },
+          { id: 'cnt-hannah', firstName: 'Hannah', lastName: 'Brooks', fullName: 'Hannah Brooks', email: 'hannah.brooks@northbridge-alum.org', phoneE164: '+16175550165', title: 'Alumni Guardian (Class of 2001)' },
+          { id: 'cnt-kenji', firstName: 'Kenji', lastName: 'Takahashi', fullName: 'Kenji Takahashi', email: 'k.takahashi@tokyo-robotics.jp', phoneE164: '+81355550132', title: 'Father / Financial Sponsor' },
+          { id: 'cnt-samuel', firstName: 'Samuel', lastName: 'Ortiz', fullName: 'Samuel Ortiz', email: 's.ortiz@northbridge.edu', phoneE164: '+16175550118', title: 'Professor of Computer Science (Staff Parent)' }
+        ],
+        EduStudentProfile: [
+          { id: 'stu-ethan', studentNumber: 'STU-2025-4410', firstName: 'Ethan', lastName: 'Lin', gradeLevelOrYear: 'Grade 11', enrollmentStatus: 'ACTIVE' },
+          { id: 'stu-noahg', studentNumber: 'STU-2025-4418', firstName: 'Noah', lastName: 'Gallagher', gradeLevelOrYear: 'Grade 8', enrollmentStatus: 'ACTIVE' },
+          { id: 'stu-priya', studentNumber: 'STU-2025-4429', firstName: 'Priya', lastName: 'Patel', gradeLevelOrYear: 'Grade 10', enrollmentStatus: 'ACTIVE' },
+          { id: 'stu-lucas', studentNumber: 'STU-2025-4435', firstName: 'Lucas', lastName: 'Morales', gradeLevelOrYear: 'Grade 7', enrollmentStatus: 'ACTIVE' },
+          { id: 'stu-chloe', studentNumber: 'STU-2026-8841', firstName: 'Chloe', lastName: 'Brooks', gradeLevelOrYear: 'Freshman (BS-BIO)', enrollmentStatus: 'MATRICULATED_INCOMING' }
+        ],
+        EduAdmissionsInquiry: [
+          { id: 'inq-maya', firstName: 'Maya', lastName: 'Lin', fullName: 'Maya Lin', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', crmLeadId: 'lead-maya', guardianContactId: 'cnt-meilin', territoryId: 'ter-ne', counselorEmployeeId: 'emp-marcus', sourceCampaignId: 'cmp-ea', email: 'maya.lin@student-mail.org', phoneE164: '+16175550211', entryGradeOrLevel: 'Undergraduate Freshman', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED', version: 3, status: 'ACTIVE' },
+          { id: 'inq-aarav', firstName: 'Aarav', lastName: 'Patel', fullName: 'Aarav Patel', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', crmLeadId: 'lead-aarav', guardianContactId: 'cnt-rajesh', territoryId: 'ter-west', counselorEmployeeId: 'emp-priya', sourceCampaignId: 'cmp-alum', email: 'aarav.patel@harker-alum.org', phoneE164: '+14155550224', entryGradeOrLevel: 'Undergraduate Freshman', priorityFlags: ['ALUMNI_LEGACY', 'SIBLING'], stage: 'APPLICATION_STARTED', version: 2, status: 'ACTIVE' },
+          { id: 'inq-mateo', firstName: 'Mateo', lastName: 'Morales', fullName: 'Mateo Morales', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', crmLeadId: 'lead-mateo', guardianContactId: 'cnt-sofia', territoryId: 'ter-ma', counselorEmployeeId: 'emp-daniel', sourceCampaignId: 'cmp-nef', email: 'mateo.morales@horacemann-stu.org', phoneE164: '+12125550237', entryGradeOrLevel: 'Undergraduate Freshman', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED', version: 2, status: 'ACTIVE' },
+          { id: 'inq-amara', firstName: 'Amara', lastName: 'Okafor', fullName: 'Amara Okafor', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', crmLeadId: 'lead-amara', guardianContactId: 'cnt-chinedu', territoryId: 'ter-intl', counselorEmployeeId: 'emp-elena', sourceCampaignId: 'cmp-apac', email: 'amara.okafor@ibscholar.org', phoneE164: '+442079460829', entryGradeOrLevel: 'Undergraduate Freshman (F-1)', priorityFlags: [], stage: 'APPLICATION_STARTED', version: 3, status: 'ACTIVE' },
+          { id: 'inq-liam', firstName: 'Liam', lastName: 'Gallagher', fullName: 'Liam Gallagher', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', crmLeadId: 'lead-liam', guardianContactId: 'cnt-claire', territoryId: 'ter-local', counselorEmployeeId: 'emp-rachel', sourceCampaignId: 'cmp-k12oh', email: 'liam.gallagher@brookline-fam.org', phoneE164: '+16175550248', entryGradeOrLevel: 'Grade 9', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED', version: 4, status: 'ACTIVE' },
+          { id: 'inq-chloe', firstName: 'Chloe', lastName: 'Brooks', fullName: 'Chloe Brooks', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', crmLeadId: 'lead-aarav', guardianContactId: 'cnt-hannah', territoryId: 'ter-ne', counselorEmployeeId: 'emp-marcus', sourceCampaignId: 'cmp-alum', email: 'chloe.brooks@brookline-prep.edu', phoneE164: '+16175550277', entryGradeOrLevel: 'Undergraduate Freshman', priorityFlags: ['ALUMNI_LEGACY'], stage: 'APPLICATION_STARTED', version: 4, status: 'ACTIVE' },
+          { id: 'inq-sora', firstName: 'Sora', lastName: 'Takahashi', fullName: 'Sora Takahashi', targetTermId: 'term-fall2026', targetProgramId: 'prog-msds', crmLeadId: 'lead-amara', guardianContactId: 'cnt-kenji', territoryId: 'ter-intl', counselorEmployeeId: 'emp-elena', sourceCampaignId: 'cmp-apac', email: 'sora.takahashi@waseda-alum.jp', phoneE164: '+81355550194', entryGradeOrLevel: 'Graduate Master (F-1)', priorityFlags: [], stage: 'APPLICATION_STARTED', version: 3, status: 'ACTIVE' },
+          { id: 'inq-zayd', firstName: 'Zayd', lastName: 'Al-Mansoor', fullName: 'Zayd Al-Mansoor', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', crmLeadId: 'lead-mateo', guardianContactId: 'cnt-chinedu', territoryId: 'ter-ma', counselorEmployeeId: 'emp-daniel', sourceCampaignId: 'cmp-nef', email: 'zayd.mansoor@oakridge-acad.org', phoneE164: '+12025550149', entryGradeOrLevel: 'Undergraduate Freshman', priorityFlags: [], stage: 'VISITED', version: 2, status: 'ACTIVE' },
+          { id: 'inq-elena', firstName: 'Elena', lastName: 'Ortiz', fullName: 'Elena Ortiz', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', crmLeadId: 'lead-liam', guardianContactId: 'cnt-samuel', territoryId: 'ter-local', counselorEmployeeId: 'emp-rachel', sourceCampaignId: 'cmp-alum', email: 'elena.ortiz@northbridge-fam.org', phoneE164: '+16175550119', entryGradeOrLevel: 'Grade 10', priorityFlags: ['STAFF_CHILD'], stage: 'NURTURING', version: 1, status: 'ACTIVE' },
+          { id: 'inq-noah', firstName: 'Noah', lastName: 'Chen', fullName: 'Noah Chen', targetTermId: 'term-spring2027', targetProgramId: 'prog-bscs', crmLeadId: 'lead-noah', guardianContactId: 'cnt-meilin', territoryId: 'ter-ne', counselorEmployeeId: 'emp-marcus', sourceCampaignId: 'cmp-ea', email: 'noah.chen@lexington-hs.edu', phoneE164: '+17815550192', entryGradeOrLevel: 'Undergraduate Transfer', priorityFlags: [], stage: 'NEW_INQUIRY', version: 1, status: 'ACTIVE' }
+        ],
+        EduApplication: [
+          { id: 'app-mayalin', inquiryId: 'inq-maya', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', applicationNumber: 'APP-2026-04182', applicantName: 'Maya Lin', roundType: 'EARLY_ACTION', stage: 'IN_COMMITTEE', requiresStudentVisa: false },
+          { id: 'app-aarav', inquiryId: 'inq-aarav', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', applicationNumber: 'APP-2026-04189', applicantName: 'Aarav Patel', roundType: 'EARLY_DECISION', stage: 'COMPLETE_READY_FOR_REVIEW', requiresStudentVisa: false },
+          { id: 'app-mateo', inquiryId: 'inq-mateo', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', applicationNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', roundType: 'REGULAR_DECISION', stage: 'AWAITING_CHECKLIST', requiresStudentVisa: false },
+          { id: 'app-amara', inquiryId: 'inq-amara', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', applicationNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', roundType: 'EARLY_ACTION', stage: 'DECISION_RELEASED', requiresStudentVisa: true },
+          { id: 'app-liam', inquiryId: 'inq-liam', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', applicationNumber: 'APP-2026-04211', applicantName: 'Liam Gallagher', roundType: 'K12_STANDARD', stage: 'MATRICULATED', requiresStudentVisa: false },
+          { id: 'app-chloe', inquiryId: 'inq-chloe', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', applicationNumber: 'APP-2026-04170', applicantName: 'Chloe Brooks', roundType: 'EARLY_DECISION', stage: 'MATRICULATED', requiresStudentVisa: false },
+          { id: 'app-sora', inquiryId: 'inq-sora', targetTermId: 'term-fall2026', targetProgramId: 'prog-msds', applicationNumber: 'APP-2026-04225', applicantName: 'Sora Takahashi', roundType: 'ROLLING', stage: 'DECISION_RELEASED', requiresStudentVisa: true },
+          { id: 'app-zayd', inquiryId: 'inq-zayd', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', applicationNumber: 'APP-2026-04238', applicantName: 'Zayd Al-Mansoor', roundType: 'REGULAR_DECISION', stage: 'DECISION_STAGED', requiresStudentVisa: false },
+          { id: 'app-elena', inquiryId: 'inq-elena', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', applicationNumber: 'APP-2026-04251', applicantName: 'Elena Ortiz', roundType: 'TRANSFER', stage: 'STARTED', requiresStudentVisa: false }
+        ],
+        EduAdmissionsVisit: [
+          { id: 'vis-maya', inquiryId: 'inq-maya', visitType: 'ADMISSIONS_INTERVIEW', attendanceStatus: 'CHECKED_IN' },
+          { id: 'vis-liam', inquiryId: 'inq-liam', visitType: 'SHADOW_DAY', attendanceStatus: 'CHECKED_IN' },
+          { id: 'vis-aarav', inquiryId: 'inq-aarav', visitType: 'OPEN_HOUSE', attendanceStatus: 'CHECKED_IN' },
+          { id: 'vis-zayd', inquiryId: 'inq-zayd', visitType: 'CAMPUS_TOUR', attendanceStatus: 'REGISTERED' },
+          { id: 'vis-amara', inquiryId: 'inq-amara', visitType: 'ADMISSIONS_INTERVIEW', attendanceStatus: 'CHECKED_IN' },
+          { id: 'vis-elena', inquiryId: 'inq-elena', visitType: 'SHADOW_DAY', attendanceStatus: 'REGISTERED' }
+        ]
+      };
+
+      var state = {
+        terms: [],
+        programs: [],
+        territories: [],
+        employees: [],
+        campaigns: [],
+        forms: [],
+        leads: [],
+        contacts: [],
+        students: [],
+        inquiries: [],
+        applications: [],
+        visits: [],
+        swrTotalCount: null,
+        pendingDeleteId: null,
+        detectedDedupeFlag: null,
+        filters: {
+          search: '',
+          territoryId: 'ALL',
+          termId: 'ALL',
+          campaignId: 'ALL',
+          stage: 'ALL',
+          priority: 'ALL',
+          programGroup: 'ALL',
+          phoneDigits: '',
+          nlLabel: ''
+        }
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          return;
+        }
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        el.innerHTML = '<i class="fas fa-info-circle"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      }
+      window.toast = toast;
+
+      function navigateRoute(routeSegments) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(routeSegments);
+          return;
+        }
+        location.hash = '#/' + routeSegments.map(encodeURIComponent).join('/');
+      }
+
+      function activeOnly(list) {
+        return Array.isArray(list) ? list.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+      }
+
+      function purgeSwrCache() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache();
+          }
+          var keysToRemove = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function saveFilterState() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(state.filters));
+        } catch (_) {}
+      }
+
+      function restoreFilterState() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            Object.assign(state.filters, parsed);
+          }
+        } catch (_) {}
+      }
+
+      function normalizeDigits(val) {
+        return String(val || '').replace(/\D/g, '');
+      }
+
+      function fmtPhoneE164(phone) {
+        var raw = String(phone || '').trim();
+        if (!raw) return '—';
+        var digits = normalizeDigits(raw);
+        if (raw.indexOf('+1') === 0 && digits.length === 11) {
+          return '+1 ' + digits.slice(1, 4) + '-' + digits.slice(4, 7) + '-' + digits.slice(7);
+        }
+        if (raw.indexOf('+44') === 0 && digits.length >= 12) {
+          return '+44 ' + digits.slice(2, 4) + ' ' + digits.slice(4, 8) + ' ' + digits.slice(8);
+        }
+        if (raw.indexOf('+81') === 0 && digits.length >= 11) {
+          return '+81 ' + digits.slice(2, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7);
+        }
+        return raw;
+      }
+
+      function initials(first, last) {
+        var f = String(first || '').trim().charAt(0);
+        var l = String(last || '').trim().charAt(0);
+        return (f + l).toUpperCase() || 'IN';
+      }
+
+      function buildMaps() {
+        var maps = {
+          termById: {},
+          progById: {},
+          terById: {},
+          empById: {},
+          cmpById: {},
+          leadById: {},
+          cntById: {},
+          appByInqId: {},
+          visitByInqId: {},
+          stuByLastName: {}
+        };
+        state.terms.forEach(function (t) { maps.termById[t.id] = t; });
+        state.programs.forEach(function (p) { maps.progById[p.id] = p; });
+        state.territories.forEach(function (t) { maps.terById[t.id] = t; });
+        state.employees.forEach(function (e) { maps.empById[e.id] = e; });
+        state.campaigns.forEach(function (c) { maps.cmpById[c.id] = c; });
+        state.leads.forEach(function (l) { maps.leadById[l.id] = l; });
+        state.contacts.forEach(function (c) { maps.cntById[c.id] = c; });
+        state.applications.forEach(function (a) {
+          if (a.inquiryId) maps.appByInqId[a.inquiryId] = a;
+        });
+        state.visits.forEach(function (v) {
+          if (v.inquiryId && !maps.visitByInqId[v.inquiryId]) maps.visitByInqId[v.inquiryId] = v;
+        });
+        state.students.forEach(function (s) {
+          var ln = String(s.lastName || '').toLowerCase();
+          if (ln) {
+            if (!maps.stuByLastName[ln]) maps.stuByLastName[ln] = [];
+            maps.stuByLastName[ln].push(s);
+          }
+        });
+        return maps;
+      }
+
+      function resolveLinkedSiblingLabel(inq, maps) {
+        var flags = Array.isArray(inq.priorityFlags) ? inq.priorityFlags : [];
+        if (flags.indexOf('STAFF_CHILD') > -1) {
+          var cnt = maps.cntById[inq.guardianContactId];
+          if (cnt) return 'Faculty Parent: ' + cnt.fullName;
+          return 'Northbridge Staff Household';
+        }
+        var lastName = String(inq.lastName || '').toLowerCase();
+        var candidates = maps.stuByLastName[lastName] || [];
+        var sibling = candidates.find(function (s) {
+          return String(s.firstName || '').toLowerCase() !== String(inq.firstName || '').toLowerCase();
+        });
+        if (sibling) {
+          return '#161 ' + sibling.studentNumber + ' · ' + sibling.firstName + ' ' + sibling.lastName + ' (' + sibling.gradeLevelOrYear + ')';
+        }
+        if (flags.indexOf('ALUMNI_LEGACY') > -1) {
+          var guardian = maps.cntById[inq.guardianContactId];
+          return guardian ? ('Alumni Guardian: ' + guardian.fullName) : 'Verified Alumni Legacy';
+        }
+        return '';
+      }
+
+      function getFilteredInquiries(maps) {
+        var f = state.filters;
+        var q = String(f.search || '').trim().toLowerCase();
+        var stemCodes = new Set(['BS-CS', 'BS-BIO', 'MS-DS']);
+
+        return state.inquiries.filter(function (inq) {
+          if (f.territoryId !== 'ALL' && inq.territoryId !== f.territoryId) return false;
+          if (f.termId !== 'ALL' && inq.targetTermId !== f.termId) return false;
+          if (f.campaignId !== 'ALL' && inq.sourceCampaignId !== f.campaignId) return false;
+          if (f.stage !== 'ALL' && inq.stage !== f.stage) return false;
+
+          var flags = Array.isArray(inq.priorityFlags) ? inq.priorityFlags : [];
+          if (f.priority === 'ANY_PRIORITY') {
+            if (flags.length === 0) return false;
+          } else if (f.priority !== 'ALL') {
+            if (flags.indexOf(f.priority) === -1) return false;
+          }
+
+          if (f.programGroup === 'STEM') {
+            var prog = maps.progById[inq.targetProgramId];
+            if (!prog || !stemCodes.has(prog.code)) return false;
+          }
+
+          if (f.phoneDigits) {
+            var inqDigits = normalizeDigits(inq.phoneE164);
+            if (inqDigits.indexOf(f.phoneDigits) === -1) return false;
+          }
+
+          if (q) {
+            var ter = maps.terById[inq.territoryId];
+            var emp = maps.empById[inq.counselorEmployeeId];
+            var cmp = maps.cmpById[inq.sourceCampaignId];
+            var progObj = maps.progById[inq.targetProgramId];
+            var lead = maps.leadById[inq.crmLeadId];
+            var app = maps.appByInqId[inq.id];
+            var hay = [
+              inq.fullName,
+              inq.firstName,
+              inq.lastName,
+              inq.email,
+              inq.phoneE164,
+              inq.entryGradeOrLevel,
+              ter ? ter.name : '',
+              emp ? emp.preferredName : '',
+              cmp ? (cmp.code + ' ' + cmp.name) : '',
+              progObj ? (progObj.code + ' ' + progObj.title) : '',
+              lead ? lead.companyName : '',
+              app ? app.applicationNumber : ''
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+
+          return true;
+        });
+      }
+
+      async function hydrateData() {
+        var api = window.rapiderApi;
+        if (!api || typeof api.findSWR !== 'function') {
+          state.terms = PREVIEW_DATASET.EduAcademicTerm.slice();
+          state.programs = PREVIEW_DATASET.EduAcademicProgram.slice();
+          state.territories = PREVIEW_DATASET.CrmTerritory.slice();
+          state.employees = PREVIEW_DATASET.HrEmployee.slice();
+          state.campaigns = PREVIEW_DATASET.MktCampaign.slice();
+          state.forms = PREVIEW_DATASET.MktForm.slice();
+          state.leads = PREVIEW_DATASET.CrmLead.slice();
+          state.contacts = PREVIEW_DATASET.CrmContact.slice();
+          state.students = PREVIEW_DATASET.EduStudentProfile.slice();
+          state.inquiries = PREVIEW_DATASET.EduAdmissionsInquiry.slice();
+          state.applications = PREVIEW_DATASET.EduApplication.slice();
+          state.visits = PREVIEW_DATASET.EduAdmissionsVisit.slice();
+          renderAll();
+          return;
+        }
+
+        var models = [
+          'EduAdmissionsInquiry', 'EduAcademicTerm', 'EduAcademicProgram', 'CrmTerritory',
+          'HrEmployee', 'MktCampaign', 'MktForm', 'CrmLead', 'CrmContact',
+          'EduStudentProfile', 'EduApplication', 'EduAdmissionsVisit'
+        ];
+        var findPromises = models.map(function (m) { return api.findSWR(m, {}); });
+        var countPromise = typeof api.countSWR === 'function'
+          ? api.countSWR('EduAdmissionsInquiry', {})
+          : Promise.resolve(null);
+
+        var results = await Promise.allSettled(findPromises);
+        var countRes = await Promise.allSettled([countPromise]);
+
+        function pick(idx, key) {
+          var res = results[idx];
+          if (res && res.status === 'fulfilled' && Array.isArray(res.value)) {
+            return activeOnly(res.value);
+          }
+          return PREVIEW_DATASET[key].slice();
+        }
+
+        state.inquiries = pick(0, 'EduAdmissionsInquiry');
+        state.terms = pick(1, 'EduAcademicTerm');
+        state.programs = pick(2, 'EduAcademicProgram');
+        state.territories = pick(3, 'CrmTerritory');
+        state.employees = pick(4, 'HrEmployee');
+        state.campaigns = pick(5, 'MktCampaign');
+        state.forms = pick(6, 'MktForm');
+        state.leads = pick(7, 'CrmLead');
+        state.contacts = pick(8, 'CrmContact');
+        state.students = pick(9, 'EduStudentProfile');
+        state.applications = pick(10, 'EduApplication');
+        state.visits = pick(11, 'EduAdmissionsVisit');
+
+        if (countRes[0] && countRes[0].status === 'fulfilled' && countRes[0].value != null) {
+          var rawCount = countRes[0].value;
+          state.swrTotalCount = Number(typeof rawCount === 'object' ? rawCount.count : rawCount);
+        }
+        renderAll();
+      }
+
+      function renderTerritoryStrip(maps) {
+        var strip = document.getElementById('territoryStrip');
+        if (!strip) return;
+
+        var totalActive = state.inquiries.filter(function (i) { return i.stage !== 'ARCHIVED'; }).length;
+        var totalPriority = state.inquiries.filter(function (i) { return Array.isArray(i.priorityFlags) && i.priorityFlags.length > 0; }).length;
+        var allApps = state.inquiries.filter(function (i) { return i.stage === 'APPLICATION_STARTED'; }).length;
+        var allPct = totalActive > 0 ? Math.round((allApps / totalActive) * 100) : 0;
+
+        var cardsHtml =
+          '<button type="button" class="ter-card' + (state.filters.territoryId === 'ALL' ? ' active' : '') + '" data-action="select-territory" data-territory="ALL">' +
+            '<div class="ter-top">' +
+              '<span class="ter-name">All Territories</span>' +
+              '<span class="ter-count tabular">' + totalActive + '</span>' +
+            '</div>' +
+            '<div class="ter-region">Global &amp; Local Feeder Network</div>' +
+            '<div class="ter-meter"><div class="ter-meter-fill" style="width:' + allPct + '%"></div></div>' +
+            '<div class="ter-foot"><span class="ter-counselor">' + state.territories.length + ' regions</span><span class="tabular">' + totalPriority + ' priority</span></div>' +
+          '</button>';
+
+        cardsHtml += state.territories.slice(0, 5).map(function (ter) {
+          var tInqs = state.inquiries.filter(function (i) { return i.territoryId === ter.id && i.stage !== 'ARCHIVED'; });
+          var first = tInqs[0] || state.inquiries.find(function (i) { return i.territoryId === ter.id; });
+          var counselor = first && maps.empById[first.counselorEmployeeId]
+            ? maps.empById[first.counselorEmployeeId].preferredName
+            : 'Unassigned';
+          var prioCount = tInqs.filter(function (i) { return Array.isArray(i.priorityFlags) && i.priorityFlags.length > 0; }).length;
+          var startedCount = tInqs.filter(function (i) { return i.stage === 'APPLICATION_STARTED'; }).length;
+          var pct = tInqs.length > 0 ? Math.max(12, Math.round((startedCount / tInqs.length) * 100)) : 0;
+          var isActive = state.filters.territoryId === ter.id;
+
+          return '<button type="button" class="ter-card' + (isActive ? ' active' : '') + '" data-action="select-territory" data-territory="' + esc(ter.id) + '">' +
+            '<div class="ter-top">' +
+              '<span class="ter-name">' + esc(ter.name) + '</span>' +
+              '<span class="ter-count tabular">' + tInqs.length + '</span>' +
+            '</div>' +
+            '<div class="ter-region">' + esc(ter.region || 'Regional Territory') + '</div>' +
+            '<div class="ter-meter"><div class="ter-meter-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="ter-foot"><span class="ter-counselor">' + esc(counselor) + '</span><span class="tabular">' + (prioCount > 0 ? prioCount + ' priority' : startedCount + ' apps') + '</span></div>' +
+          '</button>';
+        }).join('');
+
+        strip.innerHTML = cardsHtml;
+      }
+
+      function populateFilterSelects() {
+        var termSel = document.getElementById('filterTerm');
+        var cmpSel = document.getElementById('filterCampaign');
+        var stageSel = document.getElementById('filterStage');
+        var searchEl = document.getElementById('searchInput');
+
+        if (termSel) {
+          termSel.innerHTML = '<option value="ALL">All Intake Terms</option>' +
+            state.terms.filter(function (t) { return t.status !== 'COMPLETED'; }).map(function (t) {
+              return '<option value="' + esc(t.id) + '">' + esc(t.code + ' — ' + t.name) + '</option>';
+            }).join('');
+          termSel.value = state.filters.termId;
+        }
+        if (cmpSel) {
+          cmpSel.innerHTML = '<option value="ALL">All Campaigns</option>' +
+            state.campaigns.map(function (c) {
+              return '<option value="' + esc(c.id) + '">' + esc(c.code + ' · ' + c.name) + '</option>';
+            }).join('');
+          cmpSel.value = state.filters.campaignId;
+        }
+        if (stageSel) {
+          stageSel.value = state.filters.stage;
+        }
+        if (searchEl && searchEl.value !== state.filters.search) {
+          searchEl.value = state.filters.search;
+        }
+      }
+
+      function renderPriorityPills() {
+        var container = document.getElementById('priorityPills');
+        if (!container) return;
+
+        var countAll = state.inquiries.length;
+        var countAny = state.inquiries.filter(function (i) { return Array.isArray(i.priorityFlags) && i.priorityFlags.length > 0; }).length;
+        var countFlag = function (flag) {
+          return state.inquiries.filter(function (i) { return Array.isArray(i.priorityFlags) && i.priorityFlags.indexOf(flag) > -1; }).length;
+        };
+
+        var items = [
+          { key: 'ALL', label: 'All Priorities', count: countAll },
+          { key: 'ANY_PRIORITY', label: 'Any Priority', count: countAny },
+          { key: 'SIBLING', label: 'SIBLING', count: countFlag('SIBLING') },
+          { key: 'ALUMNI_LEGACY', label: 'ALUMNI_LEGACY', count: countFlag('ALUMNI_LEGACY') },
+          { key: 'STAFF_CHILD', label: 'STAFF_CHILD', count: countFlag('STAFF_CHILD') }
+        ];
+
+        container.innerHTML = '<span class="group-caption">Priority Flags</span>' +
+          items.map(function (it) {
+            var cls = state.filters.priority === it.key ? 'prio-pill active' : 'prio-pill';
+            return '<button type="button" class="' + cls + '" data-action="filter-priority" data-priority="' + esc(it.key) + '">' +
+              '<span>' + esc(it.label) + '</span>' +
+              '<span class="tabular" style="opacity:0.75;">(' + it.count + ')</span>' +
+            '</button>';
+          }).join('');
+      }
+
+      function renderActiveFilterTagsBar(maps) {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var list = document.getElementById('filterChipsList');
+        if (!bar || !list) return;
+
+        var chips = [];
+        var f = state.filters;
+
+        if (f.search) {
+          chips.push({ key: 'search', label: 'Search: "' + f.search + '"' });
+        }
+        if (f.territoryId !== 'ALL') {
+          var ter = maps.terById[f.territoryId];
+          chips.push({ key: 'territoryId', label: 'Territory: ' + (ter ? ter.name : 'Selected') });
+        }
+        if (f.termId !== 'ALL') {
+          var term = maps.termById[f.termId];
+          chips.push({ key: 'termId', label: 'Term: ' + (term ? term.code : 'Selected') });
+        }
+        if (f.campaignId !== 'ALL') {
+          var cmp = maps.cmpById[f.campaignId];
+          chips.push({ key: 'campaignId', label: 'Campaign: ' + (cmp ? cmp.code : 'Selected') });
+        }
+        if (f.stage !== 'ALL') {
+          chips.push({ key: 'stage', label: 'Stage: ' + f.stage });
+        }
+        if (f.priority !== 'ALL') {
+          chips.push({ key: 'priority', label: 'Priority: ' + (f.priority === 'ANY_PRIORITY' ? 'Sibling / Legacy / Staff' : f.priority) });
+        }
+        if (f.programGroup !== 'ALL') {
+          chips.push({ key: 'programGroup', label: 'Program Track: STEM (BS-CS / BS-BIO / MS-DS)' });
+        }
+        if (f.phoneDigits) {
+          chips.push({ key: 'phoneDigits', label: 'Phone E.164: +' + f.phoneDigits });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          list.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        list.innerHTML = chips.map(function (c) {
+          return '<span class="filter-chip">' +
+            '<span>' + esc(c.label) + '</span>' +
+            '<button type="button" data-action="remove-filter" data-filter-key="' + esc(c.key) + '" aria-label="Remove filter">✕</button>' +
+          '</span>';
+        }).join('');
+      }
+
+      function stageTagClass(stage) {
+        if (stage === 'APPLICATION_STARTED') return 'tag-ok';
+        if (stage === 'VISITED') return 'tag-info';
+        if (stage === 'NURTURING') return 'tag-warn';
+        if (stage === 'NEW_INQUIRY') return 'tag-primary';
+        return 'tag-neutral';
+      }
+
+      function renderTable(filtered, maps) {
+        var tbody = document.getElementById('inquiriesTbody');
+        var emptyEl = document.getElementById('inquiriesEmptyState');
+        var countTag = document.getElementById('rosterCountTag');
+        var prioBadge = document.getElementById('prioritySummaryBadge');
+        if (!tbody) return;
+
+        var totalAvail = state.swrTotalCount != null && state.swrTotalCount > 0 ? state.swrTotalCount : state.inquiries.length;
+        if (countTag) {
+          countTag.textContent = filtered.length + ' of ' + totalAvail + ' inquiries';
+        }
+        var prioHits = filtered.filter(function (i) { return Array.isArray(i.priorityFlags) && i.priorityFlags.length > 0; }).length;
+        if (prioBadge) {
+          prioBadge.textContent = prioHits + ' priority flag(s) in view';
+        }
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          if (emptyEl) emptyEl.classList.add('visible');
+          return;
+        }
+        if (emptyEl) emptyEl.classList.remove('visible');
+
+        tbody.innerHTML = filtered.map(function (inq) {
+          var term = maps.termById[inq.targetTermId];
+          var prog = maps.progById[inq.targetProgramId];
+          var ter = maps.terById[inq.territoryId];
+          var emp = maps.empById[inq.counselorEmployeeId];
+          var cmp = maps.cmpById[inq.sourceCampaignId];
+          var lead = maps.leadById[inq.crmLeadId];
+          var app = maps.appByInqId[inq.id];
+          var visit = maps.visitByInqId[inq.id];
+
+          var fullName = inq.fullName || ((inq.firstName || '') + ' ' + (inq.lastName || '')).trim() || 'Prospective Student';
+          var nameHtml = app
+            ? '<a class="prospect-link" href="#/application-reader-detail/' + encodeURIComponent(app.id) + '" data-record-code="' + esc(app.applicationNumber) + '">' + esc(fullName) + '</a>'
+            : '<button type="button" class="prospect-link-btn" data-action="edit-inquiry" data-id="' + esc(inq.id) + '">' + esc(fullName) + '</button>';
+
+          var flags = Array.isArray(inq.priorityFlags) ? inq.priorityFlags : [];
+          var flagBadges = flags.slice(0, 2).map(function (fl) {
+            var cls = fl === 'SIBLING' ? 'tag-primary' : (fl === 'ALUMNI_LEGACY' ? 'tag-info' : 'tag-warn');
+            return '<span class="tag ' + cls + '">' + esc(fl) + '</span>';
+          }).join('');
+          var siblingNote = resolveLinkedSiblingLabel(inq, maps);
+
+          var feederName = lead && lead.companyName ? lead.companyName : 'Direct RFI Inquiry';
+          var appCodePill = app ? '<span class="code-pill tabular">' + esc(app.applicationNumber) + '</span>' : '';
+
+          var stageNote = app
+            ? ('App: ' + app.stage.replace(/_/g, ' '))
+            : (visit ? ('Visit: ' + visit.visitType.replace(/_/g, ' ')) : 'Ready for tour or RFI follow-up');
+
+          return '<tr>' +
+            '<td>' +
+              '<div class="prospect-cell">' +
+                '<div class="avatar">' + esc(initials(inq.firstName, inq.lastName)) + '</div>' +
+                '<div>' +
+                  '<div class="prospect-name-row">' + nameHtml + appCodePill + '</div>' +
+                  '<div class="cell-sub">' + esc(inq.email || '—') + ' · ' + esc(feederName) + '</div>' +
+                  ((flagBadges || siblingNote)
+                    ? '<div class="cell-badges">' + flagBadges + (siblingNote ? '<span class="sis-link-note"><i class="fas fa-link"></i>' + esc(siblingNote) + '</span>' : '') + '</div>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                '<span class="tag tag-neutral tabular">' + esc(term ? term.code : 'FALL-2026') + '</span>' +
+                '<span class="code-pill tabular">' + esc(prog ? prog.code : 'TBD') + '</span>' +
+              '</div>' +
+              '<div class="cell-sub">' + esc(prog ? prog.title : '') + ' · ' + esc(inq.entryGradeOrLevel || 'Applicant') + '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div style="font-weight:600;color:var(--ink);">' + esc(ter ? ter.name : 'Unassigned Territory') + '</div>' +
+              '<div class="cell-sub"><i class="fas fa-user-tie" style="margin-right:4px;"></i>' + esc(emp ? emp.preferredName : 'Unassigned Counselor') + '</div>' +
+            '</td>' +
+            '<td class="tabular">' +
+              '<div style="font-weight:600;color:var(--ink);white-space:nowrap;">' + esc(fmtPhoneE164(inq.phoneE164)) + '</div>' +
+              '<div class="cell-sub">E.164 verified</div>' +
+            '</td>' +
+            '<td>' +
+              '<div><span class="code-pill">' + esc(cmp ? cmp.code : 'DIRECT') + '</span> <span style="font-weight:600;">' + esc(cmp ? cmp.name : 'Direct Capture') + '</span></div>' +
+              '<div class="cell-sub">' + esc(lead ? lead.leadSource : 'CRM Lead Deduped') + '</div>' +
+            '</td>' +
+            '<td>' +
+              '<span class="tag ' + stageTagClass(inq.stage) + '">' + esc(inq.stage) + '</span>' +
+              '<div class="cell-sub">' + esc(stageNote) + '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="actions-cell">' +
+                '<button type="button" class="btn btn-sm" data-action="edit-inquiry" data-id="' + esc(inq.id) + '"><i class="fas fa-edit mr-1"></i><span>Edit</span></button>' +
+                '<button type="button" class="btn btn-sm btn-icon-danger" data-action="delete-inquiry" data-id="' + esc(inq.id) + '" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt"></i></button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderRfiForms(maps) {
+        var list = document.getElementById('rfiFormsList');
+        var badge = document.getElementById('rfiCountBadge');
+        if (!list) return;
+
+        if (badge) badge.textContent = state.forms.length + ' published';
+        if (state.forms.length === 0) {
+          list.innerHTML = '<div class="intel-row"><div class="intel-main"><div class="intel-title">No published MktForm sources</div><div class="intel-sub">Connect an RFI form in MKT to route inquiries automatically.</div></div></div>';
+          return;
+        }
+
+        list.innerHTML = state.forms.map(function (frm) {
+          var cmp = maps.cmpById[frm.campaignId];
+          return '<div class="intel-row">' +
+            '<div class="intel-main">' +
+              '<div class="intel-title"><span class="code-pill">' + esc(frm.embedKey || 'RFI') + '</span> ' + esc(frm.name) + '</div>' +
+              '<div class="intel-sub">' + esc(frm.successAction || 'CREATE_ADMISSIONS_INQUIRY') + ' · Campaign: ' + esc(cmp ? cmp.code : 'DIRECT') + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm" data-action="open-inquiry-from-form" data-campaign="' + esc(frm.campaignId || '') + '">' +
+              '<i class="fas fa-plus"></i><span>Capture</span>' +
+            '</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderPriorityHouseholds(maps) {
+        var list = document.getElementById('priorityHouseholdList');
+        var badge = document.getElementById('householdMatchCount');
+        if (!list) return;
+
+        var prioInqs = state.inquiries.filter(function (i) {
+          return Array.isArray(i.priorityFlags) && i.priorityFlags.length > 0;
+        });
+        if (badge) badge.textContent = prioInqs.length + ' linked';
+
+        if (prioInqs.length === 0) {
+          list.innerHTML = '<div class="intel-row"><div class="intel-main"><div class="intel-title">No sibling, legacy, or staff-child links</div><div class="intel-sub">Automatic #161 SIS &amp; HR matching appears here.</div></div></div>';
+          return;
+        }
+
+        list.innerHTML = prioInqs.map(function (inq) {
+          var flags = Array.isArray(inq.priorityFlags) ? inq.priorityFlags : [];
+          var linkText = resolveLinkedSiblingLabel(inq, maps) || 'Matched household record';
+          var ter = maps.terById[inq.territoryId];
+          var fullName = inq.fullName || (inq.firstName + ' ' + inq.lastName);
+
+          return '<div class="intel-row">' +
+            '<div class="intel-main">' +
+              '<div class="intel-title">' + esc(fullName) + ' ' + flags.map(function (fl) { return '<span class="tag tag-primary">' + esc(fl) + '</span>'; }).join(' ') + '</div>' +
+              '<div class="intel-sub">' + esc(linkText) + ' · ' + esc(ter ? ter.name : '') + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm" data-action="filter-priority-person" data-name="' + esc(fullName) + '">' +
+              '<i class="fas fa-crosshairs"></i><span>Focus</span>' +
+            '</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function populateDrawerOptions() {
+        var termSel = document.getElementById('inqTerm');
+        var progSel = document.getElementById('inqProgram');
+        var terSel = document.getElementById('inqTerritory');
+        var empSel = document.getElementById('inqCounselor');
+        var cmpSel = document.getElementById('inqCampaign');
+        if (!termSel || !progSel || !terSel || !empSel || !cmpSel) return;
+
+        termSel.innerHTML = state.terms.filter(function (t) { return t.status !== 'COMPLETED'; }).map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.code + ' — ' + t.name) + '</option>';
+        }).join('');
+        progSel.innerHTML = state.programs.map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(p.code + ' — ' + p.title) + '</option>';
+        }).join('');
+        terSel.innerHTML = state.territories.map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>';
+        }).join('');
+        empSel.innerHTML = state.employees.map(function (e) {
+          return '<option value="' + esc(e.id) + '">' + esc(e.preferredName + ' (' + e.employeeNumber + ')') + '</option>';
+        }).join('');
+        cmpSel.innerHTML = state.campaigns.map(function (c) {
+          return '<option value="' + esc(c.id) + '">' + esc(c.code + ' — ' + c.name) + '</option>';
+        }).join('');
+      }
+
+      function renderAll() {
+        var maps = buildMaps();
+        populateFilterSelects();
+        populateDrawerOptions();
+        renderTerritoryStrip(maps);
+        renderPriorityPills();
+        renderActiveFilterTagsBar(maps);
+        var filtered = getFilteredInquiries(maps);
+        renderTable(filtered, maps);
+        renderRfiForms(maps);
+        renderPriorityHouseholds(maps);
+        saveFilterState();
+      }
+
+      function clearAllFilters() {
+        state.filters = {
+          search: '',
+          territoryId: 'ALL',
+          termId: 'ALL',
+          campaignId: 'ALL',
+          stage: 'ALL',
+          priority: 'ALL',
+          programGroup: 'ALL',
+          phoneDigits: '',
+          nlLabel: ''
+        };
+        var searchEl = document.getElementById('searchInput');
+        if (searchEl) searchEl.value = '';
+        var nlEl = document.getElementById('nlQueryInput');
+        if (nlEl) nlEl.value = '';
+        var phoneEl = document.getElementById('phoneLookupInput');
+        if (phoneEl) phoneEl.value = '';
+        var nlStatus = document.getElementById('nlResultStatus');
+        if (nlStatus) nlStatus.textContent = 'Translates plain English into editable filter chips below';
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function applyNaturalLanguageQuery(queryText) {
+        var raw = String(queryText || '').trim();
+        var q = raw.toLowerCase();
+        if (!q) {
+          clearAllFilters();
+          return;
+        }
+
+        // Reset before applying parsed facets cleanly
+        state.filters.search = '';
+        state.filters.territoryId = 'ALL';
+        state.filters.termId = 'ALL';
+        state.filters.campaignId = 'ALL';
+        state.filters.stage = 'ALL';
+        state.filters.priority = 'ALL';
+        state.filters.programGroup = 'ALL';
+        state.filters.phoneDigits = '';
+
+        var appliedLabels = [];
+
+        if (/sibling/i.test(q) && /legacy|alumni/i.test(q)) {
+          state.filters.priority = 'ANY_PRIORITY';
+          appliedLabels.push('Priority: Sibling / Legacy');
+        } else if (/sibling/i.test(q)) {
+          state.filters.priority = 'SIBLING';
+          appliedLabels.push('Priority: SIBLING');
+        } else if (/legacy|alumni/i.test(q)) {
+          state.filters.priority = 'ALUMNI_LEGACY';
+          appliedLabels.push('Priority: ALUMNI_LEGACY');
+        } else if (/staff|faculty/i.test(q)) {
+          state.filters.priority = 'STAFF_CHILD';
+          appliedLabels.push('Priority: STAFF_CHILD');
+        }
+
+        if (/northeast|new england|boston/i.test(q)) {
+          var ne = state.territories.find(function (t) { return /northeast/i.test(t.name); });
+          if (ne) { state.filters.territoryId = ne.id; appliedLabels.push('Territory: Northeast Metro'); }
+        } else if (/international|apac|europe|f-1|visa|i-20/i.test(q)) {
+          var intl = state.territories.find(function (t) { return /international/i.test(t.name); });
+          if (intl) { state.filters.territoryId = intl.id; appliedLabels.push('Territory: International'); }
+        } else if (/west coast|california/i.test(q)) {
+          var west = state.territories.find(function (t) { return /west/i.test(t.name); });
+          if (west) { state.filters.territoryId = west.id; appliedLabels.push('Territory: West Coast'); }
+        } else if (/mid-atlantic/i.test(q)) {
+          var ma = state.territories.find(function (t) { return /mid-atlantic/i.test(t.name); });
+          if (ma) { state.filters.territoryId = ma.id; appliedLabels.push('Territory: Mid-Atlantic'); }
+        } else if (/local|k-12|feeder/i.test(q)) {
+          var loc = state.territories.find(function (t) { return /local/i.test(t.name); });
+          if (loc) { state.filters.territoryId = loc.id; appliedLabels.push('Territory: Local K-12 Feeder'); }
+        }
+
+        if (/fall\s*2026/i.test(q)) {
+          var f26 = state.terms.find(function (t) { return t.code === 'FALL-2026'; });
+          if (f26) { state.filters.termId = f26.id; appliedLabels.push('Term: FALL-2026'); }
+        } else if (/spring\s*2027/i.test(q)) {
+          var s27 = state.terms.find(function (t) { return t.code === 'SPRING-2027'; });
+          if (s27) { state.filters.termId = s27.id; appliedLabels.push('Term: SPRING-2027'); }
+        }
+
+        if (/stem|computer|bio|data/i.test(q)) {
+          state.filters.programGroup = 'STEM';
+          appliedLabels.push('Programs: STEM');
+        }
+
+        if (/not\s+(?:yet\s+)?started|new\s+inquir/i.test(q)) {
+          state.filters.stage = 'NEW_INQUIRY';
+          appliedLabels.push('Stage: NEW_INQUIRY');
+        } else if (/nurturing/i.test(q)) {
+          state.filters.stage = 'NURTURING';
+          appliedLabels.push('Stage: NURTURING');
+        } else if (/visited|tour/i.test(q)) {
+          state.filters.stage = 'VISITED';
+          appliedLabels.push('Stage: VISITED');
+        } else if (/started\s+application|application\s+started/i.test(q)) {
+          state.filters.stage = 'APPLICATION_STARTED';
+          appliedLabels.push('Stage: APPLICATION_STARTED');
+        }
+
+        if (appliedLabels.length === 0) {
+          state.filters.search = raw;
+          appliedLabels.push('Search: "' + raw + '"');
+        }
+
+        var nlStatus = document.getElementById('nlResultStatus');
+        if (nlStatus) {
+          nlStatus.textContent = 'Applied: ' + appliedLabels.join(' · ');
+        }
+        renderAll();
+      }
+
+      function runDedupeCheck() {
+        var email = (document.getElementById('inqEmail')?.value || '').trim().toLowerCase();
+        var lastName = (document.getElementById('inqLastName')?.value || '').trim().toLowerCase();
+        var banner = document.getElementById('dedupeNotice');
+        var msg = document.getElementById('dedupeMessage');
+        var applyBtn = document.getElementById('btnApplyDedupeFlag');
+        if (!banner || !msg) return;
+
+        state.detectedDedupeFlag = null;
+
+        var matchedLead = email ? state.leads.find(function (l) { return String(l.email || '').toLowerCase() === email; }) : null;
+        var matchedSibling = lastName ? state.students.find(function (s) { return String(s.lastName || '').toLowerCase() === lastName; }) : null;
+        var matchedEmp = email ? state.employees.find(function (e) { return String(e.email || '').toLowerCase() === email || String(e.lastName || '').toLowerCase() === lastName; }) : null;
+        var matchedContact = (email || lastName) ? state.contacts.find(function (c) {
+          return (email && String(c.email || '').toLowerCase() === email) || (lastName && String(c.lastName || '').toLowerCase() === lastName);
+        }) : null;
+
+        if (matchedSibling) {
+          state.detectedDedupeFlag = 'SIBLING';
+          msg.textContent = 'Matches active #161 SIS student ' + matchedSibling.studentNumber + ' (' + matchedSibling.firstName + ' ' + matchedSibling.lastName + ', ' + matchedSibling.gradeLevelOrYear + ').';
+          if (applyBtn) applyBtn.style.display = 'inline-flex';
+          banner.classList.add('visible');
+        } else if (matchedEmp) {
+          state.detectedDedupeFlag = 'STAFF_CHILD';
+          msg.textContent = 'Matches Northbridge employee ' + matchedEmp.preferredName + ' (' + matchedEmp.employeeNumber + '). Suggest STAFF_CHILD flag.';
+          if (applyBtn) applyBtn.style.display = 'inline-flex';
+          banner.classList.add('visible');
+        } else if (matchedContact && /alumni/i.test(matchedContact.title || '')) {
+          state.detectedDedupeFlag = 'ALUMNI_LEGACY';
+          msg.textContent = 'Matches CRM alumni guardian ' + matchedContact.fullName + ' (' + matchedContact.title + ').';
+          if (applyBtn) applyBtn.style.display = 'inline-flex';
+          banner.classList.add('visible');
+        } else if (matchedLead) {
+          msg.textContent = 'Existing CrmLead found (' + matchedLead.firstName + ' ' + matchedLead.lastName + ' · ' + matchedLead.companyName + '). Will link without duplicating CRM.';
+          if (applyBtn) applyBtn.style.display = 'none';
+          banner.classList.add('visible');
+        } else {
+          banner.classList.remove('visible');
+        }
+      }
+
+      function openInquiryDrawer(inquiryId, presetCampaignId) {
+        var existing = inquiryId ? state.inquiries.find(function (i) { return i.id === inquiryId; }) : null;
+        if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+          window.rapiderApi.showPageDrawer({
+            route: 'inquiry-visit-drawer',
+            payload: { mode: 'inquiry', id: existing ? existing.id : null, sourceCampaignId: presetCampaignId || null },
+            title: existing ? ('Edit Inquiry · ' + (existing.fullName || existing.firstName)) : 'Log Prospective Inquiry',
+            placement: 'right',
+            width: '540px'
+          });
+          return;
+        }
+
+        populateDrawerOptions();
+        var form = document.getElementById('inquiryForm');
+        var title = document.getElementById('inquiryDrawerTitle');
+        var editIdEl = document.getElementById('editInquiryId');
+        if (form) form.reset();
+
+        if (existing) {
+          title.innerHTML = '<i class="fas fa-edit" style="color: var(--primary); margin-right: 6px;"></i> Edit Prospective Inquiry';
+          editIdEl.value = existing.id;
+          document.getElementById('inqFirstName').value = existing.firstName || '';
+          document.getElementById('inqLastName').value = existing.lastName || '';
+          document.getElementById('inqEmail').value = existing.email || '';
+          document.getElementById('inqPhoneInput').value = existing.phoneE164 || '';
+          if (existing.targetTermId) document.getElementById('inqTerm').value = existing.targetTermId;
+          if (existing.targetProgramId) document.getElementById('inqProgram').value = existing.targetProgramId;
+          if (existing.territoryId) document.getElementById('inqTerritory').value = existing.territoryId;
+          if (existing.counselorEmployeeId) document.getElementById('inqCounselor').value = existing.counselorEmployeeId;
+          if (existing.sourceCampaignId) document.getElementById('inqCampaign').value = existing.sourceCampaignId;
+          if (existing.stage) document.getElementById('inqStage').value = existing.stage;
+          document.getElementById('inqEntryLevel').value = existing.entryGradeOrLevel || 'Undergraduate Freshman';
+
+          var flags = Array.isArray(existing.priorityFlags) ? existing.priorityFlags : [];
+          document.querySelectorAll('input[name="inqPriorityFlags"]').forEach(function (cb) {
+            cb.checked = flags.indexOf(cb.value) > -1;
+          });
+        } else {
+          title.innerHTML = '<i class="fas fa-user-plus" style="color: var(--primary); margin-right: 6px;"></i> Log Prospective Inquiry';
+          editIdEl.value = '';
+          document.getElementById('inqPhoneInput').value = '';
+          document.getElementById('inqStage').value = 'NEW_INQUIRY';
+          document.getElementById('inqEntryLevel').value = 'Undergraduate Freshman';
+          if (presetCampaignId) {
+            var cmpSel = document.getElementById('inqCampaign');
+            if (cmpSel) cmpSel.value = presetCampaignId;
+          }
+          document.querySelectorAll('input[name="inqPriorityFlags"]').forEach(function (cb) { cb.checked = false; });
+        }
+
+        runDedupeCheck();
+        var backdrop = document.getElementById('inquiryDrawerBackdrop');
+        if (backdrop) {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      function closeInquiryDrawer() {
+        var backdrop = document.getElementById('inquiryDrawerBackdrop');
+        if (backdrop) {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function generateGroundedAiAnalysis() {
+        var out = document.getElementById('aiBriefOutput');
+        if (!out) return;
+        var maps = buildMaps();
+        var prompt = (document.getElementById('aiPromptInput')?.value || '').trim();
+
+        var ne = state.territories.find(function (t) { return /northeast/i.test(t.name); });
+        var priorityInqs = state.inquiries.filter(function (i) {
+          return Array.isArray(i.priorityFlags) && i.priorityFlags.length > 0;
+        });
+        var notStarted = state.inquiries.filter(function (i) {
+          return i.stage !== 'APPLICATION_STARTED' && i.stage !== 'ARCHIVED';
+        });
+        var nePriority = ne ? priorityInqs.filter(function (i) { return i.territoryId === ne.id; }) : priorityInqs;
+
+        out.innerHTML = '<strong>Grounded Territory &amp; Priority Findings</strong>' +
+          '<div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Query: "' + esc(prompt) + '"</div>' +
+          '<ul>' +
+            '<li><strong>Total Priority-Flagged Prospects:</strong> ' + priorityInqs.length + ' inquiries carry #161 SIS / Alumni / Staff priority (' + nePriority.length + ' in Northeast Metro).</li>' +
+            '<li><strong>Pre-Application Funnel:</strong> ' + notStarted.length + ' prospective inquiries have not yet started an application: ' +
+              notStarted.map(function (i) {
+                var ter = maps.terById[i.territoryId];
+                return esc(i.fullName) + ' (' + esc(i.stage) + ', ' + esc(ter ? ter.name : 'Territory') + ')';
+              }).join('; ') + '.</li>' +
+            '<li><strong>Recommended Counselor Follow-Up:</strong> Prioritize Elena Ortiz (STAFF_CHILD · NURTURING) and Noah Chen (NEW_INQUIRY · Northeast Metro · SPRING-2027) for campus tour scheduling.</li>' +
+          '</ul>';
+      }
+
+      function openAiDrawer() {
+        var el = document.getElementById('aiDrawerBackdrop');
+        if (el) {
+          el.classList.add('open');
+          el.setAttribute('aria-hidden', 'false');
+        }
+        generateGroundedAiAnalysis();
+      }
+
+      function closeAiDrawer() {
+        var el = document.getElementById('aiDrawerBackdrop');
+        if (el) {
+          el.classList.remove('open');
+          el.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function openDeleteModal(inquiryId) {
+        var target = state.inquiries.find(function (i) { return i.id === inquiryId; });
+        if (!target) return;
+        var fullName = target.fullName || (target.firstName + ' ' + target.lastName);
+
+        if (window.rapiderApi && typeof window.rapiderApi.showConfirmModal === 'function') {
+          window.rapiderApi.showConfirmModal({
+            title: 'Delete Prospective Inquiry',
+            message: 'Are you sure you want to delete "' + fullName + '"? This soft-deletes the inquiry from active recruitment.',
+            okText: 'Delete Inquiry',
+            cancelText: 'Cancel',
+            isDanger: true,
+            onConfirm: async function () {
+              await performSoftDelete(inquiryId, fullName);
+            }
+          });
+          return;
+        }
+
+        state.pendingDeleteId = inquiryId;
+        var msgEl = document.getElementById('rapiderConfirmMessage');
+        if (msgEl) {
+          msgEl.textContent = 'Are you sure you want to delete "' + fullName + '"? This soft-deletes the inquiry from active recruitment.';
+        }
+        var modal = document.getElementById('rapiderConfirmModal');
+        if (modal) {
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      function closeDeleteModal() {
+        state.pendingDeleteId = null;
+        var modal = document.getElementById('rapiderConfirmModal');
+        if (modal) {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      async function performSoftDelete(inquiryId, fullName) {
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        var origHtml = okBtn ? okBtn.innerHTML : '';
+        if (okBtn) {
+          okBtn.disabled = true;
+          okBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Deleting...</span>';
+        }
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+            await window.rapiderApi.deleteById('EduAdmissionsInquiry', inquiryId);
+          }
+          state.inquiries = state.inquiries.filter(function (i) { return i.id !== inquiryId; });
+          if (state.swrTotalCount != null && state.swrTotalCount > 0) state.swrTotalCount--;
+          purgeSwrCache();
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('EDU_ADMISSIONS_UPDATED', { model: 'EduAdmissionsInquiry', action: 'delete', id: inquiryId });
+          }
+          closeDeleteModal();
+          renderAll();
+          toast('Deleted inquiry for ' + fullName, 'success');
+        } catch (err) {
+          toast('Unable to delete inquiry: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          if (okBtn) {
+            okBtn.disabled = false;
+            okBtn.innerHTML = origHtml;
+          }
+        }
+      }
+
+      function toggleMobileMenu(open) {
+        var aside = document.getElementById('suiteSidebar');
+        var shade = document.getElementById('sidebarShade');
+        if (aside) aside.classList.toggle('open', open);
+        if (shade) shade.classList.toggle('open', open);
+      }
+
+      document.addEventListener('click', function (ev) {
+        var target = ev.target.closest('[data-action]');
+        if (!target) return;
+        var action = target.dataset.action;
+
+        if (action === 'go-pulse') {
+          navigateRoute(['admissions-pulse']);
+        } else if (action === 'menu') {
+          toggleMobileMenu(true);
+        } else if (action === 'close-menu') {
+          toggleMobileMenu(false);
+        } else if (action === 'scroll-rfi') {
+          var panel = document.getElementById('rfiFormsPanel');
+          if (panel && typeof panel.scrollIntoView === 'function') panel.scrollIntoView({ behavior: 'smooth' });
+        } else if (action === 'nl-preset') {
+          var q = target.dataset.query || '';
+          var input = document.getElementById('nlQueryInput');
+          if (input) input.value = q;
+          applyNaturalLanguageQuery(q);
+        } else if (action === 'select-territory') {
+          var tid = target.dataset.territory || 'ALL';
+          state.filters.territoryId = (state.filters.territoryId === tid && tid !== 'ALL') ? 'ALL' : tid;
+          renderAll();
+        } else if (action === 'filter-priority') {
+          var pk = target.dataset.priority || 'ALL';
+          state.filters.priority = (state.filters.priority === pk && pk !== 'ALL') ? 'ALL' : pk;
+          renderAll();
+        } else if (action === 'filter-priority-person') {
+          state.filters.search = target.dataset.name || '';
+          renderAll();
+        } else if (action === 'clear-phone') {
+          state.filters.phoneDigits = '';
+          var phoneEl = document.getElementById('phoneLookupInput');
+          if (phoneEl) phoneEl.value = '';
+          renderAll();
+        } else if (action === 'remove-filter') {
+          var key = target.dataset.filterKey;
+          if (key === 'search') {
+            state.filters.search = '';
+            var sEl = document.getElementById('searchInput');
+            if (sEl) sEl.value = '';
+          } else if (key === 'phoneDigits') {
+            state.filters.phoneDigits = '';
+            var pEl = document.getElementById('phoneLookupInput');
+            if (pEl) pEl.value = '';
+          } else if (key && key in state.filters) {
+            state.filters[key] = 'ALL';
+          }
+          renderAll();
+        } else if (action === 'clear-all-filters') {
+          clearAllFilters();
+        } else if (action === 'open-inquiry-drawer') {
+          openInquiryDrawer(null, null);
+        } else if (action === 'open-inquiry-from-form') {
+          openInquiryDrawer(null, target.dataset.campaign || null);
+        } else if (action === 'edit-inquiry') {
+          openInquiryDrawer(target.dataset.id, null);
+        } else if (action === 'delete-inquiry') {
+          openDeleteModal(target.dataset.id);
+        } else if (action === 'close-inquiry') {
+          closeInquiryDrawer();
+        } else if (action === 'apply-dedupe-flag') {
+          if (state.detectedDedupeFlag) {
+            var cb = document.querySelector('input[name="inqPriorityFlags"][value="' + state.detectedDedupeFlag + '"]');
+            if (cb) cb.checked = true;
+            toast('Applied ' + state.detectedDedupeFlag + ' priority flag', 'success');
+          }
+        } else if (action === 'open-ai') {
+          openAiDrawer();
+        } else if (action === 'close-ai') {
+          closeAiDrawer();
+        } else if (action === 'run-ai') {
+          var promptVal = (document.getElementById('aiPromptInput')?.value || '').trim();
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              route: 'inquiries-prospects',
+              prompt: promptVal
+            });
+          }
+          generateGroundedAiAnalysis();
+          toast('Grounded territory analysis refreshed', 'success');
+        } else if (action === 'apply-ai-filter') {
+          var pVal = (document.getElementById('aiPromptInput')?.value || '').trim();
+          closeAiDrawer();
+          applyNaturalLanguageQuery(pVal);
+        } else if (action === 'cancel-delete') {
+          closeDeleteModal();
+        } else if (action === 'execute-delete') {
+          if (state.pendingDeleteId) {
+            var rec = state.inquiries.find(function (i) { return i.id === state.pendingDeleteId; });
+            var name = rec ? (rec.fullName || (rec.firstName + ' ' + rec.lastName)) : 'Inquiry';
+            performSoftDelete(state.pendingDeleteId, name);
+          }
+        }
+      });
+
+      document.getElementById('nlQueryForm')?.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var val = (document.getElementById('nlQueryInput')?.value || '').trim();
+        applyNaturalLanguageQuery(val);
+      });
+
+      document.getElementById('searchInput')?.addEventListener('input', function (ev) {
+        state.filters.search = ev.target.value || '';
+        renderAll();
+      });
+
+      document.getElementById('filterTerm')?.addEventListener('change', function (ev) {
+        state.filters.termId = ev.target.value || 'ALL';
+        renderAll();
+      });
+
+      document.getElementById('filterCampaign')?.addEventListener('change', function (ev) {
+        state.filters.campaignId = ev.target.value || 'ALL';
+        renderAll();
+      });
+
+      document.getElementById('filterStage')?.addEventListener('change', function (ev) {
+        state.filters.stage = ev.target.value || 'ALL';
+        renderAll();
+      });
+
+      function bindPhoneLookupListener() {
+        var phoneLookup = document.getElementById('phoneLookupInput');
+        if (!phoneLookup) return;
+        var handler = function () {
+          state.filters.phoneDigits = normalizeDigits(phoneLookup.value);
+          renderAll();
+        };
+        phoneLookup.addEventListener('input', handler);
+        phoneLookup.addEventListener('change', handler);
+        phoneLookup.addEventListener('valueChange', handler);
+      }
+
+      document.getElementById('inqEmail')?.addEventListener('input', runDedupeCheck);
+      document.getElementById('inqLastName')?.addEventListener('input', runDedupeCheck);
+
+      document.getElementById('inqTerritory')?.addEventListener('change', function (ev) {
+        var tid = ev.target.value;
+        var matchInq = state.inquiries.find(function (i) { return i.territoryId === tid && i.counselorEmployeeId; });
+        var empSel = document.getElementById('inqCounselor');
+        if (matchInq && empSel) empSel.value = matchInq.counselorEmployeeId;
+      });
+
+      document.getElementById('inquiryForm')?.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        var btn = document.getElementById('btnSaveInquiry');
+        var origHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+        }
+        try {
+          var editId = (document.getElementById('editInquiryId')?.value || '').trim();
+          var firstName = (document.getElementById('inqFirstName').value || '').trim();
+          var lastName = (document.getElementById('inqLastName').value || '').trim();
+          var email = (document.getElementById('inqEmail').value || '').trim();
+          var phoneRaw = (document.getElementById('inqPhoneInput')?.value || '').trim();
+          var phoneE164 = phoneRaw ? ('+' + normalizeDigits(phoneRaw)) : '+16175550190';
+          var flags = [];
+          document.querySelectorAll('input[name="inqPriorityFlags"]:checked').forEach(function (cb) {
+            flags.push(cb.value);
+          });
+
+          var payload = {
+            firstName: firstName,
+            lastName: lastName,
+            fullName: (firstName + ' ' + lastName).trim(),
+            email: email,
+            phoneE164: phoneE164,
+            targetTermId: document.getElementById('inqTerm').value,
+            targetProgramId: document.getElementById('inqProgram').value,
+            territoryId: document.getElementById('inqTerritory').value,
+            counselorEmployeeId: document.getElementById('inqCounselor').value,
+            sourceCampaignId: document.getElementById('inqCampaign').value,
+            entryGradeOrLevel: (document.getElementById('inqEntryLevel').value || '').trim() || 'Undergraduate Freshman',
+            priorityFlags: flags,
+            stage: document.getElementById('inqStage').value || 'NEW_INQUIRY',
+            status: 'ACTIVE'
+          };
+
+          if (editId) {
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              var updated = await window.rapiderApi.updateById('EduAdmissionsInquiry', editId, payload);
+              state.inquiries = state.inquiries.map(function (i) { return i.id === editId ? Object.assign({}, i, updated || payload) : i; });
+            } else {
+              state.inquiries = state.inquiries.map(function (i) { return i.id === editId ? Object.assign({}, i, payload) : i; });
+            }
+            toast('Updated inquiry for ' + payload.fullName, 'success');
+          } else {
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              var created = await window.rapiderApi.create('EduAdmissionsInquiry', payload);
+              state.inquiries.unshift(created || Object.assign({ id: 'inq-' + Date.now() }, payload));
+            } else {
+              payload.id = 'inq-' + Date.now();
+              state.inquiries.unshift(payload);
+            }
+            if (state.swrTotalCount != null) state.swrTotalCount++;
+            toast('Logged inquiry for ' + payload.fullName, 'success');
+          }
+
+          purgeSwrCache();
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('EDU_ADMISSIONS_UPDATED', { model: 'EduAdmissionsInquiry' });
+          }
+          closeInquiryDrawer();
+          renderAll();
+        } catch (err) {
+          toast('Unable to save inquiry: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        }
+      });
+
+      if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+        window.rapiderApi.on('EDU_ADMISSIONS_UPDATED', function () {
+          purgeSwrCache();
+          hydrateData();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        ensureRapiderPhoneInputFallback();
+        restoreFilterState();
+        bindPhoneLookupListener();
+        hydrateData();
+      });
+    })();
+  </script>
+</body>
+</html>
