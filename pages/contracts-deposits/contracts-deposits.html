@@ -1,0 +1,3245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contracts, Deposits &amp; Re-Enrollment — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-hover: #a63547;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    html.dark, .dark {
+      --bg: #111522;
+      --paper: #191f30;
+      --ink: #eef2fb;
+      --muted: #98a3ba;
+      --line: #283047;
+      --soft-line: #22293e;
+      --primary-soft: rgba(104, 84, 223, 0.18);
+      --primary-ink: #c7befa;
+      --ok-bg: rgba(31, 138, 104, 0.18);
+      --warn-bg: rgba(179, 107, 20, 0.2);
+      --danger-bg: rgba(192, 67, 86, 0.2);
+      --info-bg: rgba(46, 109, 180, 0.2);
+      --neutral-bg: rgba(88, 99, 122, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mr-1 { margin-right: 4px; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    html.dark .nav-link, .dark .nav-link { color: var(--muted); }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: var(--soft-line); color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page {
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 26px 30px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .head-left { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--soft-line); border-color: #d6dce9; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-danger, .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn-danger:hover, .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
+      color: #ffffff !important;
+    }
+    .btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { height: 27px; padding: 0 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn-icon {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-icon:hover { background: var(--soft-line); color: var(--ink); }
+    .btn-icon.danger:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(192, 67, 86, 0.35);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Panels */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.2px;
+    }
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Dual-Track Command Hero + #161 SIS Readiness Rail */
+    .command-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .wave-hero {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 1px solid #2f3454;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7b1f4;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      color: #ffffff;
+    }
+    .hero-meta {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--hero-muted);
+    }
+
+    .wave-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--hero-border);
+    }
+    .wave-tab {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      transition: background 0.15s ease, color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wave-tab:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+    .wave-tab.active {
+      background: var(--primary);
+      color: #ffffff !important;
+    }
+    .wave-tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hero-metric-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hero-metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--hero-muted);
+    }
+    .hero-metric-val {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .hero-metric-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .hero-action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-sync-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--hero-muted);
+    }
+    .hero-sync-note i { color: #5ce0b0; }
+
+    /* #161 SIS Readiness Rail */
+    .sis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sis-item {
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sis-item.ready {
+      border-color: rgba(31, 138, 104, 0.35);
+      background: var(--ok-bg);
+    }
+    .sis-item-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sis-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sis-item-title a:hover { color: var(--primary); text-decoration: underline; }
+    .sis-item-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* 4-Stat Operational Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .stat-card:hover { border-color: var(--primary); }
+    .stat-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Toolbar & Filter Chips */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      min-width: 240px;
+      flex: 1 1 260px;
+      max-width: 360px;
+    }
+    .search-box i { color: var(--muted); font-size: 13px; flex-shrink: 0; }
+    .search-box input {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      width: 100%;
+      outline: none;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+    }
+    .filter-pill {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover { color: var(--ink); }
+    .filter-pill.active {
+      background: var(--paper);
+      color: var(--primary-ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.06);
+    }
+
+    .toolbar-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    #activeFilterTagsBar {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+    }
+    #activeFilterTagsBar.visible { display: flex; }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0;
+      font-size: 11px;
+      line-height: 1;
+    }
+    .filter-chip button:hover { color: var(--danger); }
+    .clear-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary-ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 6px;
+      margin-left: auto;
+    }
+    .clear-all-btn:hover { text-decoration: underline; }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+    }
+    table.ledger-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--soft-line);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    table.ledger-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+    table.ledger-table tbody tr:last-child td { border-bottom: 0; }
+    table.ledger-table tbody tr:hover { background: var(--soft-line); }
+
+    .primary-id-link {
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .primary-id-link:hover { color: var(--primary); text-decoration: underline; }
+    .cell-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px;
+      gap: 10px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      background: var(--soft-line);
+      margin-top: 10px;
+    }
+    .empty-state.visible { display: flex; }
+    .empty-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+    }
+    .empty-state h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .empty-state p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 440px; }
+
+    /* Lower Operational Split */
+    .lower-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .plan-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .plan-row {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--soft-line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+    .plan-row:hover, .plan-row.active { border-color: var(--primary); }
+    .plan-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .bar-track {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    .invoice-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .invoice-mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 12px;
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .roster-card {
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .roster-info { min-width: 0; }
+    .roster-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .roster-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.5);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 660px;
+      max-width: 100%;
+      max-height: 92vh;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 48px rgba(23, 33, 55, 0.24);
+      overflow: hidden;
+    }
+    .modal-card.compact { width: 490px; padding: 20px; }
+    .modal-head-bar {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head-bar h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-icon.danger { background: var(--danger-bg); color: var(--danger); }
+    .modal-icon.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .field input:disabled,
+    .field select:disabled {
+      opacity: 0.65;
+      background: var(--soft-line);
+      cursor: not-allowed;
+    }
+
+    .calc-box {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: var(--soft-line);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .calc-row.total {
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .guard-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(179, 107, 20, 0.25);
+    }
+    .guard-banner.visible { display: flex; }
+
+    .wave-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .wave-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      font-size: 12.5px;
+    }
+    .wave-check-item label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* AI Prompt Chips */
+    .ai-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ai-chip-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: border-color 0.15s ease;
+    }
+    .ai-chip-btn:hover { border-color: var(--primary); }
+    .ai-response-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .confirm-meta {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: none;
+    }
+    .confirm-meta.visible { display: block; }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 95;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.25);
+      max-width: 420px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1140px) {
+      .command-split { grid-template-columns: 1fr; }
+      .lower-split { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr !important; }
+      aside.sidebar {
+        position: fixed;
+        left: -250px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; }
+      .shade.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 40px; }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link" href="#/admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link" href="#/inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link" href="#/holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link" href="#/decisions-aid">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link active" href="#/contracts-deposits">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link" href="#/melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link" href="#/yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        FERPA Isolated · #161 SIS Linked
+      </div>
+    </aside>
+
+    <div class="shade" id="sidebarShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="eyebrow">
+              <i class="fas fa-file-signature"></i>
+              <span>NORTHBRIDGE EDUCATION · ENROLLMENT &amp; RE-ENROLLMENT</span>
+            </div>
+            <h1 class="page-title">Contracts, Deposits &amp; Re-Enrollment</h1>
+            <p class="subtitle">Manage digital tuition agreements, FIN deposit settlements, K-12 annual re-enrollment waves, and guarded #161 SIS matriculation.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="open-ai">
+              <i class="fas fa-wand-magic-sparkles"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnLaunchWave" data-action="open-wave-modal">
+              <i class="fas fa-sync-alt"></i>
+              <span>Launch K-12 Re-Enrollment Wave</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnIssueContract" data-action="open-contract-modal" style="color: #ffffff !important;">
+              <i class="fas fa-plus"></i>
+              <span>Issue Contract</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dual-Track Enrollment Command Hero + #161 SIS Matriculation Readiness Rail -->
+        <section class="command-split" aria-label="Enrollment Wave Command and SIS Readiness">
+          <div class="wave-hero">
+            <div class="hero-top">
+              <div>
+                <div class="hero-kicker">DUAL-TRACK ENROLLMENT LEDGER · ADM-016 &amp; ADM-018</div>
+                <h2 class="hero-title" id="waveHeroTitle">All Enrollment &amp; Re-Enrollment Waves</h2>
+                <p class="hero-meta" id="waveHeroMeta">Tracking new admit tuition contracts alongside returning K-12 household renewals</p>
+              </div>
+              <div class="wave-tabs" id="waveTabs" role="tablist" aria-label="Contract Track Switcher">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="hero-metric-box">
+                <span class="hero-metric-label">Contracted Net Tuition</span>
+                <span class="hero-metric-val tabular" id="heroNetTuition">$0.00</span>
+                <span class="hero-metric-sub" id="heroNetTuitionSub">Excludes declined/expired</span>
+              </div>
+              <div class="hero-metric-box">
+                <span class="hero-metric-label">Deposits Collected (FIN)</span>
+                <span class="hero-metric-val tabular" id="heroDepositsPaid">$0.00</span>
+                <span class="hero-metric-sub tabular" id="heroDepositsSub">0 settled invoices</span>
+              </div>
+              <div class="hero-metric-box">
+                <span class="hero-metric-label">K-12 Returning Retention</span>
+                <span class="hero-metric-val tabular" id="heroRetentionPct">0.0%</span>
+                <span class="hero-metric-sub tabular" id="heroRetentionSub">0 of 0 families active</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <div class="hero-action-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRunMatriculationWorkflow" data-action="run-matriculation-sync" style="color: #ffffff !important;">
+                  <i class="fas fa-user-check"></i>
+                  <span>Run #161 SIS Sync</span>
+                </button>
+                <button type="button" class="btn btn-hero-ghost btn-sm" id="btnOpenPackagingDrawer" data-action="open-packaging-drawer" style="color: #ffffff !important;">
+                  <i class="fas fa-sliders-h"></i>
+                  <span>Open Contract Drawer</span>
+                </button>
+                <a class="btn btn-hero-ghost btn-sm" href="#/melt-onboarding" style="color: #ffffff !important;">
+                  <i class="fas fa-shield-alt"></i>
+                  <span>Conditions &amp; Melt Radar</span>
+                </a>
+              </div>
+              <span class="hero-sync-note">
+                <i class="fas fa-check-circle"></i>
+                <span>Event: edu.admissions.matriculated.v1</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-arrow-circle-right" style="color: var(--ok);"></i> #161 SIS Matriculation Readiness</h2>
+                <p class="panel-sub">Requires ACTIVE_EXECUTED, PAID/WAIVED deposit, and cleared conditions.</p>
+              </div>
+              <span class="tag tag-ok tabular" id="sisReadyBadge">0 ready</span>
+            </div>
+            <div class="sis-list" id="sisReadinessList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact 4-Stat Operational Strip -->
+        <section class="stats-strip" id="contractStatsGrid" aria-label="Contract Lifecycle Breakdown">
+          <!-- Dynamically rendered -->
+        </section>
+
+        <!-- Primary Dual-Track Contracts & FIN Settlement Ledger -->
+        <section class="panel" aria-label="Contracts and Deposit Ledger">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title"><i class="fas fa-file-contract" style="color: var(--primary);"></i> Tuition Contracts &amp; FIN Deposit Ledger</h2>
+              <p class="panel-sub" id="ledgerCountSub">Loading enrollment and re-enrollment agreements...</p>
+            </div>
+            <div class="pill-group" id="depositFilterPills" role="group" aria-label="Deposit Status Filter">
+              <button type="button" class="filter-pill active" data-deposit-filter="ALL">All Deposits</button>
+              <button type="button" class="filter-pill" data-deposit-filter="PAID">Paid</button>
+              <button type="button" class="filter-pill" data-deposit-filter="UNPAID">Unpaid</button>
+              <button type="button" class="filter-pill" data-deposit-filter="WAIVED">Waived</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="contractSearchInput" placeholder="Search signer, student, APP #, STU #, or INV-DEP..." aria-label="Search contracts" />
+              </div>
+              <select class="toolbar-select" id="statusFilterSelect" aria-label="Filter by contract status">
+                <option value="ALL">All Contract Statuses</option>
+                <option value="ACTIVE_EXECUTED">Active Executed</option>
+                <option value="SIGNED_AWAITING_DEPOSIT">Signed Awaiting Deposit</option>
+                <option value="ISSUED">Issued (Pending Signature)</option>
+                <option value="DECLINED_EXPIRED">Declined / Expired</option>
+              </select>
+              <select class="toolbar-select" id="planFilterSelect" aria-label="Filter by payment plan">
+                <option value="ALL">All Payment Plans</option>
+                <option value="TEN_MONTH_INSTALLMENT">10-Month Installment</option>
+                <option value="SEMI_ANNUAL">Semi-Annual</option>
+                <option value="ANNUAL_FULL">Annual Full Pay</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="btn btn-sm" id="btnToolbarReset" data-action="reset-filters">
+                <i class="fas fa-undo"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="activeFilterTagsBar" aria-live="polite"></div>
+
+          <div class="table-wrap">
+            <table class="ledger-table" id="contractsTable">
+              <thead>
+                <tr>
+                  <th>Signer, Student &amp; Reference</th>
+                  <th>Track &amp; Payment Plan</th>
+                  <th>Net Contract &amp; Deposit</th>
+                  <th>FIN Invoice &amp; Subscription</th>
+                  <th>Contract &amp; #161 SIS State</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="contractsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="contractsEmptyState">
+            <div class="empty-icon"><i class="fas fa-file-signature"></i></div>
+            <h3>No enrollment or re-enrollment contracts match the selected wave or deposit status</h3>
+            <p>Adjust your wave tab, deposit status pill, or search filter to inspect all tuition agreements and FIN receivables.</p>
+            <button type="button" class="btn btn-sm" id="btnEmptyResetFilters" data-action="reset-filters">
+              <i class="fas fa-filter-circle-xmark"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Lower Asymmetric Split: FIN Payment Plan Mix + K-12 Returning Roster -->
+        <section class="lower-split" aria-label="Payment Plan Breakdown and K-12 Returning Roster">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-credit-card" style="color: var(--info);"></i> FIN Tuition Subscriptions &amp; Deposit Escrow</h2>
+                <p class="panel-sub">Click a payment plan tier to filter the ledger; tracks FinInvoice &amp; FinSubscription linkage (SHARED-05).</p>
+              </div>
+              <span class="tag tag-info tabular" id="finEscrowTotalBadge">$0.00 settled</span>
+            </div>
+            <div class="plan-bars" id="paymentPlanBars">
+              <!-- Dynamically rendered -->
+            </div>
+            <div class="invoice-mini-list" id="finInvoiceMiniList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-user-graduate" style="color: var(--primary);"></i> K-12 Returning Student Re-Enrollment Roster</h2>
+                <p class="panel-sub">Canonical #161 EduStudentProfile &amp; EduGuardianLink households eligible for annual renewal (Journey 5).</p>
+              </div>
+              <span class="tag tag-primary tabular" id="returningRosterBadge">0 students</span>
+            </div>
+            <div class="roster-list" id="returningRosterList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Issue / Edit Contract Modal -->
+  <div class="modal-backdrop" id="contractModal" role="dialog" aria-modal="true" aria-labelledby="contractModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="contractModalTitle">Issue Enrollment Contract</h3>
+        <button type="button" class="btn-icon" id="btnCloseContractModal" data-close-modal="contractModal" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="contractForm">
+        <div class="modal-body">
+          <div class="guard-banner" id="immutableContractBanner">
+            <i class="fas fa-lock" style="margin-top:2px;"></i>
+            <div>
+              <strong>Executed Contract Lock:</strong> Financial amounts, signature attestation, and track type are locked on <code>ACTIVE_EXECUTED</code> agreements.
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="ctrType">Contract Track</label>
+              <select id="ctrType" required>
+                <option value="NEW_ENROLLMENT">New Admissions Enrollment</option>
+                <option value="ANNUAL_RE_ENROLLMENT">K-12 Annual Re-Enrollment</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ctrPaymentPlan">Payment Plan Choice</label>
+              <select id="ctrPaymentPlan" required>
+                <option value="TEN_MONTH_INSTALLMENT">10-Month Installment (FinSubscription)</option>
+                <option value="SEMI_ANNUAL">Semi-Annual (2 Installments)</option>
+                <option value="ANNUAL_FULL">Annual Full Pay</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field" id="ctrAppField">
+              <label for="ctrApplicationId">Admitted Application</label>
+              <select id="ctrApplicationId"></select>
+            </div>
+            <div class="field" id="ctrStudentField" style="display:none;">
+              <label for="ctrReturningStudentId">Returning #161 Student</label>
+              <select id="ctrReturningStudentId"></select>
+            </div>
+            <div class="field">
+              <label for="ctrBillingContactId">Billing Guardian / Signer (CrmContact)</label>
+              <select id="ctrBillingContactId" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="ctrNetAmount">Net Annual Tuition (USD)</label>
+              <input type="number" id="ctrNetAmount" step="0.01" min="0" required />
+            </div>
+            <div class="field">
+              <label for="ctrDepositAmount">Required Enrollment Deposit (USD)</label>
+              <input type="number" id="ctrDepositAmount" step="0.01" min="0" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="ctrDepositStatus">FIN Deposit Status</label>
+              <select id="ctrDepositStatus">
+                <option value="UNPAID">UNPAID (Invoice Issued)</option>
+                <option value="PAID">PAID (Settled in FIN)</option>
+                <option value="WAIVED">WAIVED (Approved)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ctrStatus">Contract Lifecycle Status</label>
+              <select id="ctrStatus">
+                <option value="ISSUED">ISSUED (Awaiting E-Signature)</option>
+                <option value="SIGNED_AWAITING_DEPOSIT">SIGNED_AWAITING_DEPOSIT</option>
+                <option value="ACTIVE_EXECUTED">ACTIVE_EXECUTED</option>
+                <option value="DECLINED_EXPIRED">DECLINED_EXPIRED</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ctrSignedName">E-Signature Full Legal Name (if signed)</label>
+            <input type="text" id="ctrSignedName" placeholder="e.g., Claire Gallagher" />
+          </div>
+
+          <div class="calc-box">
+            <div class="calc-row">
+              <span>Non-Refundable Deposit Due</span>
+              <strong class="tabular" id="calcDepositDue">$0.00</strong>
+            </div>
+            <div class="calc-row">
+              <span>Remaining Tuition Balance</span>
+              <strong class="tabular" id="calcBalanceAfterDeposit">$0.00</strong>
+            </div>
+            <div class="calc-row total">
+              <span id="calcScheduleLabel">Estimated Scheduled Installment</span>
+              <span class="tabular" id="calcInstallmentAmt">$0.00</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelContractModal" data-close-modal="contractModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveContract" style="color: #ffffff !important;">
+            <i class="fas fa-check"></i>
+            <span>Save Contract</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- K-12 Annual Re-Enrollment Wave Generator Modal -->
+  <div class="modal-backdrop" id="reenrollWaveModal" role="dialog" aria-modal="true" aria-labelledby="reenrollWaveTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="reenrollWaveTitle">Launch K-12 Annual Re-Enrollment Wave</h3>
+        <button type="button" class="btn-icon" id="btnCloseWaveModal" data-close-modal="reenrollWaveModal" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="reenrollWaveForm">
+        <div class="modal-body">
+          <p class="panel-sub" style="margin:0;">
+            Generate 2026–27 <code>ANNUAL_RE_ENROLLMENT</code> contracts and deposit <code>FinInvoice</code>s for returning <code>#161 SIS</code> households without active renewals.
+          </p>
+          <div class="wave-check-list" id="waveStudentChecklist"></div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="waveDefaultTuition">Annual Tuition Rate (USD)</label>
+              <input type="number" id="waveDefaultTuition" value="24000.00" step="0.01" min="0" required />
+            </div>
+            <div class="field">
+              <label for="waveDefaultDeposit">Re-Enrollment Deposit (USD)</label>
+              <input type="number" id="waveDefaultDeposit" value="1000.00" step="0.01" min="0" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="waveDefaultPlan">Default Payment Plan</label>
+            <select id="waveDefaultPlan">
+              <option value="TEN_MONTH_INSTALLMENT">10-Month Installment</option>
+              <option value="SEMI_ANNUAL">Semi-Annual</option>
+              <option value="ANNUAL_FULL">Annual Full Pay</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelWaveModal" data-close-modal="reenrollWaveModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnConfirmLaunchWave" style="color: #ffffff !important;">
+            <i class="fas fa-paper-plane"></i>
+            <span>Generate Re-Enrollment Contracts</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ask Rapider AI Assistant Modal -->
+  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="aiModalTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right:6px;"></i>Ask Rapider · Contracts &amp; #161 Matriculation</h3>
+        <button type="button" class="btn-icon" id="btnCloseAiModal" data-close-modal="aiModal" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-chips">
+          <button type="button" class="ai-chip-btn" data-ai-prompt="List all signed contracts with paid deposits that are cleared for #161 SIS matriculation.">
+            List all signed contracts with paid deposits that are cleared for #161 SIS matriculation.
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Summarize K-12 annual re-enrollment wave progress and returning households still needing action.">
+            Summarize K-12 annual re-enrollment wave progress and returning households still needing action.
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Show all contracts blocked by unpaid FIN deposits or uncleared conditional admission requirements.">
+            Show all contracts blocked by unpaid FIN deposits or uncleared conditional admission requirements.
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Reconcile total FIN deposit collections and tuition subscription annual recurring value.">
+            Reconcile total FIN deposit collections and tuition subscription annual recurring value.
+          </button>
+        </div>
+        <form id="aiPromptForm" style="display:flex;gap:8px;">
+          <input type="text" id="aiPromptInput" placeholder="Ask about contracts, FIN deposits, K-12 renewals, or #161 SIS readiness..." style="flex:1;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;" />
+          <button type="submit" class="btn btn-primary" id="btnRunAiQuery" style="color: #ffffff !important;">Ask</button>
+        </form>
+        <div class="ai-response-box" id="aiResponseBox">Select a prompt above or enter a question to inspect live enrollment contracts, FIN invoices, and #161 SIS matriculation readiness.</div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnDoneAiModal" data-close-modal="aiModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Rapider Confirmation Modal (Zero Native alert/confirm/prompt) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="rapiderConfirmTitle">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <div class="modal-icon" id="rapiderConfirmIcon"><i class="fas fa-shield-alt"></i></div>
+        <h3 id="rapiderConfirmTitle" style="margin:0;font-size:16px;font-weight:700;color:var(--ink);">Confirm Action</h3>
+      </div>
+      <p id="rapiderConfirmMessage" style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5;"></p>
+      <div class="confirm-meta" id="rapiderConfirmMeta"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'rapider_edu_contracts_filters_v1';
+
+      var PREVIEW_DATA = {
+        programs: [
+          { id: 'prog-bscs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE' },
+          { id: 'prog-bsbio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE' },
+          { id: 'prog-baecon', code: 'BA-ECON', title: 'B.A. Economics & Public Policy', level: 'UNDERGRADUATE' },
+          { id: 'prog-msds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE' },
+          { id: 'prog-k12up', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER' },
+          { id: 'prog-k12lo', code: 'K12-LOWER', title: 'Lower & Middle School (Grades K-8)', level: 'K12_LOWER' }
+        ],
+        terms: [
+          { id: 'term-fall26', code: 'FALL-2026', name: 'Fall 2026 Intake' },
+          { id: 'term-ay2627', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year' }
+        ],
+        contacts: [
+          { id: 'con-claire', fullName: 'Claire Gallagher', email: 'claire.gallagher@bostoncivic.org', phoneE164: '+16175550199', title: 'Mother / K-12 Custodial Guardian' },
+          { id: 'con-hannah', fullName: 'Hannah Brooks', email: 'hannah.brooks@northbridge-alum.org', phoneE164: '+16175550165', title: 'Alumni Guardian (Class of 2001)' },
+          { id: 'con-kenji', fullName: 'Kenji Takahashi', email: 'k.takahashi@tokyo-robotics.jp', phoneE164: '+81355550132', title: 'Father / Financial Sponsor' },
+          { id: 'con-chinedu', fullName: 'Chinedu Okafor', email: 'chinedu.okafor@okafor-eng.ng', phoneE164: '+442079460821', title: 'Financial Sponsor & Father' },
+          { id: 'con-rajesh', fullName: 'Rajesh Patel', email: 'rajesh.patel@patelventures.com', phoneE164: '+14155550188', title: 'Alumni Parent (Class of 2004)' },
+          { id: 'con-sofia', fullName: 'Sofia Morales', email: 'sofia.morales@moralesdesign.co', phoneE164: '+12125550174', title: 'Parent / Principal Architect' },
+          { id: 'con-meiling', fullName: 'Mei-Ling Lin', email: 'meiling.lin@linfamily.org', phoneE164: '+16175550142', title: 'Parent / Legal Guardian' }
+        ],
+        students: [
+          { id: 'stu-ethan', studentNumber: 'STU-2025-4410', firstName: 'Ethan', lastName: 'Lin', gradeLevelOrYear: 'Grade 11', enrollmentStatus: 'ACTIVE', academicStanding: 'DEANS_LIST' },
+          { id: 'stu-noah', studentNumber: 'STU-2025-4418', firstName: 'Noah', lastName: 'Gallagher', gradeLevelOrYear: 'Grade 8', enrollmentStatus: 'ACTIVE', academicStanding: 'GOOD_STANDING' },
+          { id: 'stu-priya', studentNumber: 'STU-2025-4429', firstName: 'Priya', lastName: 'Patel', gradeLevelOrYear: 'Grade 10', enrollmentStatus: 'ACTIVE', academicStanding: 'DEANS_LIST' },
+          { id: 'stu-lucas', studentNumber: 'STU-2025-4435', firstName: 'Lucas', lastName: 'Morales', gradeLevelOrYear: 'Grade 7', enrollmentStatus: 'ACTIVE', academicStanding: 'GOOD_STANDING' },
+          { id: 'stu-chloe', studentNumber: 'STU-2026-8841', firstName: 'Chloe', lastName: 'Brooks', gradeLevelOrYear: 'Freshman (BS-BIO)', enrollmentStatus: 'MATRICULATED_INCOMING', academicStanding: 'GOOD_STANDING' }
+        ],
+        guardianLinks: [
+          { id: 'gl-ethan', studentId: 'stu-ethan', relationshipType: 'MOTHER', householdTier: 'PRIMARY', email: 'meiling.lin@linfamily.org', feeSplitPercent: 100, nonContactRestriction: false },
+          { id: 'gl-noah', studentId: 'stu-noah', relationshipType: 'MOTHER', householdTier: 'PRIMARY', email: 'claire.gallagher@bostoncivic.org', feeSplitPercent: 100, nonContactRestriction: false },
+          { id: 'gl-priya', studentId: 'stu-priya', relationshipType: 'FATHER', householdTier: 'PRIMARY', email: 'rajesh.patel@patelventures.com', feeSplitPercent: 100, nonContactRestriction: false },
+          { id: 'gl-lucas', studentId: 'stu-lucas', relationshipType: 'MOTHER', householdTier: 'PRIMARY', email: 'sofia.morales@moralesdesign.co', feeSplitPercent: 100, nonContactRestriction: false },
+          { id: 'gl-chloe', studentId: 'stu-chloe', relationshipType: 'MOTHER', householdTier: 'PRIMARY', email: 'hannah.brooks@northbridge-alum.org', feeSplitPercent: 100, nonContactRestriction: false }
+        ],
+        applications: [
+          { id: 'app-liam', applicationNumber: 'APP-2026-04211', applicantName: 'Liam Gallagher', targetProgramId: 'prog-k12up', targetTermId: 'term-ay2627', roundType: 'K12_STANDARD', stage: 'MATRICULATED', requiresStudentVisa: false, matriculatedStudentId: 'stu-noah', feeStatus: 'PAID' },
+          { id: 'app-chloe', applicationNumber: 'APP-2026-04170', applicantName: 'Chloe Brooks', targetProgramId: 'prog-bsbio', targetTermId: 'term-fall26', roundType: 'EARLY_DECISION', stage: 'MATRICULATED', requiresStudentVisa: false, matriculatedStudentId: 'stu-chloe', feeStatus: 'WAIVED' },
+          { id: 'app-sora', applicationNumber: 'APP-2026-04225', applicantName: 'Sora Takahashi', targetProgramId: 'prog-msds', targetTermId: 'term-fall26', roundType: 'ROLLING', stage: 'DECISION_RELEASED', requiresStudentVisa: true, matriculatedStudentId: null, feeStatus: 'PAID' },
+          { id: 'app-amara', applicationNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', targetProgramId: 'prog-bscs', targetTermId: 'term-fall26', roundType: 'EARLY_ACTION', stage: 'DECISION_RELEASED', requiresStudentVisa: true, matriculatedStudentId: null, feeStatus: 'PAID' }
+        ],
+        decisions: [
+          { id: 'dec-liam', applicationId: 'app-liam', decisionOutcome: 'ADMIT_UNCONDITIONAL', conditionsSummary: 'None — unconditional K-12 Upper School seat offer.', conditionsCleared: true, netTuitionAmount: 21000 },
+          { id: 'dec-chloe', applicationId: 'app-chloe', decisionOutcome: 'ADMIT_UNCONDITIONAL', conditionsSummary: 'None — Early Decision Alumni Scholar admit.', conditionsCleared: true, netTuitionAmount: 29500 },
+          { id: 'dec-sora', applicationId: 'app-sora', decisionOutcome: 'ADMIT_CONDITIONAL', conditionsSummary: 'SEVIS I-20 cleared; complete pre-matriculation immunization & orientation RSVP.', conditionsCleared: true, netTuitionAmount: 38000 },
+          { id: 'dec-amara', applicationId: 'app-amara', decisionOutcome: 'ADMIT_CONDITIONAL', conditionsSummary: 'Maintain final IB transcript GPA >= 3.00 and submit I-20 financial affidavit.', conditionsCleared: false, netTuitionAmount: 22500 }
+        ],
+        invoices: [
+          { id: 'inv-dep-001', invoiceNumber: 'INV-DEP-2026-001', type: 'ENROLLMENT_DEPOSIT', partnerName: 'Claire Gallagher (Liam Gallagher)', totalAmount: 1500, openAmount: 0, status: 'PAID', subscriptionId: 'sub-001' },
+          { id: 'inv-dep-002', invoiceNumber: 'INV-DEP-2026-002', type: 'ENROLLMENT_DEPOSIT', partnerName: 'Hannah Brooks (Chloe Brooks)', totalAmount: 500, openAmount: 0, status: 'PAID', subscriptionId: 'sub-002' },
+          { id: 'inv-dep-003', invoiceNumber: 'INV-DEP-2026-003', type: 'ENROLLMENT_DEPOSIT', partnerName: 'Kenji Takahashi (Sora Takahashi)', totalAmount: 750, openAmount: 0, status: 'PAID', subscriptionId: 'sub-005' },
+          { id: 'inv-dep-004', invoiceNumber: 'INV-DEP-2026-004', type: 'RE_ENROLLMENT_DEPOSIT', partnerName: 'Claire Gallagher (Noah Gallagher)', totalAmount: 1000, openAmount: 0, status: 'PAID', subscriptionId: 'sub-003' },
+          { id: 'inv-dep-005', invoiceNumber: 'INV-DEP-2026-005', type: 'RE_ENROLLMENT_DEPOSIT', partnerName: 'Rajesh Patel (Priya Patel)', totalAmount: 1000, openAmount: 1000, status: 'ISSUED', subscriptionId: 'sub-004' }
+        ],
+        paymentIntents: [
+          { id: 'pi-001', sourceDocumentId: 'inv-dep-001', amount: 1500, status: 'SETTLED', providerRef: 'pi_3Qy1Liam1500', idempotencyKey: 'pay-dep-2026-001' },
+          { id: 'pi-002', sourceDocumentId: 'inv-dep-002', amount: 500, status: 'SETTLED', providerRef: 'pi_3Qy2Chloe500', idempotencyKey: 'pay-dep-2026-002' },
+          { id: 'pi-003', sourceDocumentId: 'inv-dep-003', amount: 750, status: 'SETTLED', providerRef: 'pi_3Qy3Sora750', idempotencyKey: 'pay-dep-2026-003' },
+          { id: 'pi-004', sourceDocumentId: 'inv-dep-005', amount: 1000, status: 'PENDING', providerRef: 'pi_3Qy4Priya1000', idempotencyKey: 'pay-dep-2026-005' }
+        ],
+        subscriptions: [
+          { id: 'sub-001', subscriptionNumber: 'SUB-TUI-2026-001', planName: 'K-12 Upper School 10-Month Tuition Plan', billingInterval: 'MONTHLY', monthlyRate: 1950, arrAmount: 19500, status: 'ACTIVE' },
+          { id: 'sub-002', subscriptionNumber: 'SUB-TUI-2026-002', planName: 'Undergraduate Annual Full Tuition Plan', billingInterval: 'ANNUAL', monthlyRate: 2458.33, arrAmount: 29500, status: 'ACTIVE' },
+          { id: 'sub-003', subscriptionNumber: 'SUB-TUI-2026-003', planName: 'K-12 Returning Student 10-Month Re-Enrollment', billingInterval: 'MONTHLY', monthlyRate: 1850, arrAmount: 18500, status: 'ACTIVE' },
+          { id: 'sub-004', subscriptionNumber: 'SUB-TUI-2026-004', planName: 'K-12 Returning Student Semi-Annual Plan', billingInterval: 'ANNUAL', monthlyRate: 1916.67, arrAmount: 23000, status: 'SCHEDULED' },
+          { id: 'sub-005', subscriptionNumber: 'SUB-TUI-2026-005', planName: 'Graduate MS-DS 10-Month Installment Plan', billingInterval: 'MONTHLY', monthlyRate: 3800, arrAmount: 38000, status: 'ACTIVE' }
+        ],
+        contracts: [
+          {
+            id: 'ctr-liam-001',
+            applicationId: 'app-liam',
+            returningStudentId: null,
+            billingContactId: 'con-claire',
+            depositInvoiceId: 'inv-dep-001',
+            tuitionSubscriptionId: 'sub-001',
+            contractType: 'NEW_ENROLLMENT',
+            paymentPlanChoice: 'TEN_MONTH_INSTALLMENT',
+            netContractAmount: 21000,
+            requiredDepositAmount: 1500,
+            currency: 'USD',
+            signedGuardianOrStudentName: 'Claire Gallagher',
+            signedAt: '2026-11-28T14:00:00Z',
+            depositStatus: 'PAID',
+            status: 'ACTIVE_EXECUTED',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-chloe-002',
+            applicationId: 'app-chloe',
+            returningStudentId: null,
+            billingContactId: 'con-hannah',
+            depositInvoiceId: 'inv-dep-002',
+            tuitionSubscriptionId: 'sub-002',
+            contractType: 'NEW_ENROLLMENT',
+            paymentPlanChoice: 'ANNUAL_FULL',
+            netContractAmount: 29500,
+            requiredDepositAmount: 500,
+            currency: 'USD',
+            signedGuardianOrStudentName: 'Hannah Brooks',
+            signedAt: '2026-11-15T11:25:00Z',
+            depositStatus: 'PAID',
+            status: 'ACTIVE_EXECUTED',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-sora-003',
+            applicationId: 'app-sora',
+            returningStudentId: null,
+            billingContactId: 'con-kenji',
+            depositInvoiceId: 'inv-dep-003',
+            tuitionSubscriptionId: 'sub-005',
+            contractType: 'NEW_ENROLLMENT',
+            paymentPlanChoice: 'TEN_MONTH_INSTALLMENT',
+            netContractAmount: 38000,
+            requiredDepositAmount: 750,
+            currency: 'USD',
+            signedGuardianOrStudentName: 'Sora Takahashi',
+            signedAt: '2026-11-30T08:40:00Z',
+            depositStatus: 'PAID',
+            status: 'ACTIVE_EXECUTED',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-amara-004',
+            applicationId: 'app-amara',
+            returningStudentId: null,
+            billingContactId: 'con-chinedu',
+            depositInvoiceId: null,
+            tuitionSubscriptionId: null,
+            contractType: 'NEW_ENROLLMENT',
+            paymentPlanChoice: 'SEMI_ANNUAL',
+            netContractAmount: 22500,
+            requiredDepositAmount: 500,
+            currency: 'USD',
+            signedGuardianOrStudentName: null,
+            signedAt: null,
+            depositStatus: 'UNPAID',
+            status: 'ISSUED',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-noah-005',
+            applicationId: null,
+            returningStudentId: 'stu-noah',
+            billingContactId: 'con-claire',
+            depositInvoiceId: 'inv-dep-004',
+            tuitionSubscriptionId: 'sub-003',
+            contractType: 'ANNUAL_RE_ENROLLMENT',
+            paymentPlanChoice: 'TEN_MONTH_INSTALLMENT',
+            netContractAmount: 19500,
+            requiredDepositAmount: 1000,
+            currency: 'USD',
+            signedGuardianOrStudentName: 'Claire Gallagher',
+            signedAt: '2026-02-12T09:55:00Z',
+            depositStatus: 'PAID',
+            status: 'ACTIVE_EXECUTED',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-priya-006',
+            applicationId: null,
+            returningStudentId: 'stu-priya',
+            billingContactId: 'con-rajesh',
+            depositInvoiceId: 'inv-dep-005',
+            tuitionSubscriptionId: 'sub-004',
+            contractType: 'ANNUAL_RE_ENROLLMENT',
+            paymentPlanChoice: 'SEMI_ANNUAL',
+            netContractAmount: 24000,
+            requiredDepositAmount: 1000,
+            currency: 'USD',
+            signedGuardianOrStudentName: 'Rajesh Patel',
+            signedAt: '2026-02-18T16:10:00Z',
+            depositStatus: 'UNPAID',
+            status: 'SIGNED_AWAITING_DEPOSIT',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'ctr-lucas-007',
+            applicationId: null,
+            returningStudentId: 'stu-lucas',
+            billingContactId: 'con-sofia',
+            depositInvoiceId: null,
+            tuitionSubscriptionId: null,
+            contractType: 'ANNUAL_RE_ENROLLMENT',
+            paymentPlanChoice: 'ANNUAL_FULL',
+            netContractAmount: 21500,
+            requiredDepositAmount: 1000,
+            currency: 'USD',
+            signedGuardianOrStudentName: null,
+            signedAt: null,
+            depositStatus: 'WAIVED',
+            status: 'DECLINED_EXPIRED',
+            version: 1,
+            isDeleted: false
+          }
+        ]
+      };
+
+      var state = {
+        contracts: [],
+        applications: [],
+        decisions: [],
+        students: [],
+        guardianLinks: [],
+        programs: [],
+        terms: [],
+        contacts: [],
+        invoices: [],
+        paymentIntents: [],
+        subscriptions: [],
+        editingContractId: null,
+        filters: {
+          wave: 'ALL',
+          depositStatus: 'ALL',
+          contractStatus: 'ALL',
+          paymentPlan: 'ALL',
+          search: ''
+        },
+        confirmHandler: null,
+        isLiveApi: false
+      };
+
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function fmtMoney(val) {
+        var n = Number(val || 0);
+        if (!Number.isFinite(n)) n = 0;
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtDateShort(iso) {
+        if (!iso) return 'Not signed yet';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return 'Not signed yet';
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function toast(message, type) {
+        var tone = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: tone, message: message });
+          return;
+        }
+        var region = document.getElementById('toastRegion');
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        var icon = tone === 'success' ? 'fa-check-circle' : tone === 'error' ? 'fa-exclamation-circle' : tone === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+        el.innerHTML = '<i class="fas ' + icon + '"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3800);
+      }
+      window.toast = toast;
+
+      function navigateTo(routeKey, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(entityId ? [routeKey, entityId] : '/' + routeKey);
+          return;
+        }
+        window.location.hash = entityId ? '#/' + routeKey + '/' + encodeURIComponent(entityId) : '#/' + routeKey;
+      }
+
+      function purgeSwrCache() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache();
+          }
+          var keys = Object.keys(sessionStorage);
+          for (var i = 0; i < keys.length; i++) {
+            if (keys[i].indexOf('swr_find_') === 0 || keys[i].indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(keys[i]);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function loadPersistedFilters() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.filters.wave = parsed.wave || 'ALL';
+            state.filters.depositStatus = parsed.depositStatus || 'ALL';
+            state.filters.contractStatus = parsed.contractStatus || 'ALL';
+            state.filters.paymentPlan = parsed.paymentPlan || 'ALL';
+            state.filters.search = parsed.search || '';
+          }
+        } catch (_) {}
+      }
+
+      function persistFilters() {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state.filters));
+        } catch (_) {}
+      }
+
+      async function safeFindSWR(entityName, fallbackArr) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            var res = await window.rapiderApi.findSWR(entityName, { limit: 250 });
+            if (Array.isArray(res)) {
+              state.isLiveApi = true;
+              return res.filter(function (item) { return item && item.isDeleted !== true; });
+            }
+          } catch (_) {}
+        }
+        return JSON.parse(JSON.stringify(fallbackArr || []));
+      }
+
+      async function loadAllData() {
+        var results = await Promise.all([
+          safeFindSWR('EduEnrollmentContract', PREVIEW_DATA.contracts),
+          safeFindSWR('EduApplication', PREVIEW_DATA.applications),
+          safeFindSWR('EduAdmissionDecision', PREVIEW_DATA.decisions),
+          safeFindSWR('EduStudentProfile', PREVIEW_DATA.students),
+          safeFindSWR('EduGuardianLink', PREVIEW_DATA.guardianLinks),
+          safeFindSWR('EduAcademicProgram', PREVIEW_DATA.programs),
+          safeFindSWR('EduAcademicTerm', PREVIEW_DATA.terms),
+          safeFindSWR('CrmContact', PREVIEW_DATA.contacts),
+          safeFindSWR('FinInvoice', PREVIEW_DATA.invoices),
+          safeFindSWR('FinPaymentIntent', PREVIEW_DATA.paymentIntents),
+          safeFindSWR('FinSubscription', PREVIEW_DATA.subscriptions)
+        ]);
+
+        state.contracts = results[0];
+        state.applications = results[1];
+        state.decisions = results[2];
+        state.students = results[3];
+        state.guardianLinks = results[4];
+        state.programs = results[5];
+        state.terms = results[6];
+        state.contacts = results[7];
+        state.invoices = results[8];
+        state.paymentIntents = results[9];
+        state.subscriptions = results[10];
+
+        syncToolbarControls();
+        renderAll();
+      }
+
+      function buildMaps() {
+        var appById = {};
+        var decByAppId = {};
+        var studentById = {};
+        var guardianByStudentId = {};
+        var progById = {};
+        var termById = {};
+        var contactById = {};
+        var invoiceById = {};
+        var intentByInvoiceId = {};
+        var subById = {};
+        var renewalContractByStudentId = {};
+
+        state.applications.forEach(function (a) { appById[a.id] = a; });
+        state.decisions.forEach(function (d) { if (d.applicationId) decByAppId[d.applicationId] = d; });
+        state.students.forEach(function (s) { studentById[s.id] = s; });
+        state.guardianLinks.forEach(function (g) {
+          if (g.studentId && !guardianByStudentId[g.studentId]) guardianByStudentId[g.studentId] = g;
+        });
+        state.programs.forEach(function (p) { progById[p.id] = p; });
+        state.terms.forEach(function (t) { termById[t.id] = t; });
+        state.contacts.forEach(function (c) { contactById[c.id] = c; });
+        state.invoices.forEach(function (inv) { invoiceById[inv.id] = inv; });
+        state.paymentIntents.forEach(function (pi) {
+          if (pi.sourceDocumentId) intentByInvoiceId[pi.sourceDocumentId] = pi;
+        });
+        state.subscriptions.forEach(function (sub) { subById[sub.id] = sub; });
+        state.contracts.forEach(function (c) {
+          if (c.contractType === 'ANNUAL_RE_ENROLLMENT' && c.returningStudentId) {
+            renewalContractByStudentId[c.returningStudentId] = c;
+          }
+        });
+
+        return {
+          appById: appById,
+          decByAppId: decByAppId,
+          studentById: studentById,
+          guardianByStudentId: guardianByStudentId,
+          progById: progById,
+          termById: termById,
+          contactById: contactById,
+          invoiceById: invoiceById,
+          intentByInvoiceId: intentByInvoiceId,
+          subById: subById,
+          renewalContractByStudentId: renewalContractByStudentId
+        };
+      }
+
+      function resolveContractContext(c, maps) {
+        var app = c.applicationId ? maps.appById[c.applicationId] : null;
+        var dec = app ? maps.decByAppId[app.id] : null;
+        var retStudent = c.returningStudentId ? maps.studentById[c.returningStudentId] : null;
+        var contact = c.billingContactId ? maps.contactById[c.billingContactId] : null;
+        var inv = c.depositInvoiceId ? maps.invoiceById[c.depositInvoiceId] : null;
+        var intent = inv ? maps.intentByInvoiceId[inv.id] : null;
+        var sub = c.tuitionSubscriptionId ? maps.subById[c.tuitionSubscriptionId] : null;
+        var prog = app && app.targetProgramId ? maps.progById[app.targetProgramId] : null;
+        var term = app && app.targetTermId ? maps.termById[app.targetTermId] : null;
+
+        var studentName = app ? app.applicantName : (retStudent ? (retStudent.firstName + ' ' + retStudent.lastName).trim() : (contact ? contact.fullName : 'Enrollee'));
+        var signerName = c.signedGuardianOrStudentName || (contact ? contact.fullName : studentName);
+        var refCode = app ? app.applicationNumber : (retStudent ? retStudent.studentNumber : 'RE-ENROLL');
+        var programLabel = prog ? prog.code : (retStudent ? retStudent.gradeLevelOrYear : 'K-12');
+        var termLabel = term ? term.code : 'AY-2026-27';
+
+        var matriculatedProfile = app && app.matriculatedStudentId ? maps.studentById[app.matriculatedStudentId] : null;
+        var isMatriculated = Boolean(app && app.matriculatedStudentId && app.stage === 'MATRICULATED');
+        var conditionsCleared = dec ? dec.conditionsCleared === true : true;
+        var depositCleared = c.depositStatus === 'PAID' || c.depositStatus === 'WAIVED';
+        var canPromoteToSis = c.contractType === 'NEW_ENROLLMENT' && c.status === 'ACTIVE_EXECUTED' && depositCleared && conditionsCleared && !isMatriculated;
+
+        var sisBlockReason = '';
+        if (c.contractType === 'ANNUAL_RE_ENROLLMENT') {
+          sisBlockReason = 'Returning #161 student';
+        } else if (isMatriculated) {
+          sisBlockReason = 'Already matriculated';
+        } else if (c.status !== 'ACTIVE_EXECUTED') {
+          sisBlockReason = 'Requires ACTIVE_EXECUTED contract';
+        } else if (!depositCleared) {
+          sisBlockReason = 'Deposit must be PAID or WAIVED';
+        } else if (!conditionsCleared) {
+          sisBlockReason = 'Offer conditions not yet cleared';
+        }
+
+        return {
+          app: app,
+          dec: dec,
+          retStudent: retStudent,
+          contact: contact,
+          inv: inv,
+          intent: intent,
+          sub: sub,
+          prog: prog,
+          term: term,
+          studentName: studentName,
+          signerName: signerName,
+          refCode: refCode,
+          programLabel: programLabel,
+          termLabel: termLabel,
+          matriculatedProfile: matriculatedProfile,
+          isMatriculated: isMatriculated,
+          conditionsCleared: conditionsCleared,
+          depositCleared: depositCleared,
+          canPromoteToSis: canPromoteToSis,
+          sisBlockReason: sisBlockReason
+        };
+      }
+
+      function planLabel(plan) {
+        if (plan === 'TEN_MONTH_INSTALLMENT') return '10-Month Installment';
+        if (plan === 'SEMI_ANNUAL') return 'Semi-Annual Plan';
+        if (plan === 'ANNUAL_FULL') return 'Annual Full Pay';
+        return plan || 'Standard Plan';
+      }
+
+      function statusTagHtml(status) {
+        if (status === 'ACTIVE_EXECUTED') return '<span class="tag tag-ok"><i class="fas fa-lock"></i> ACTIVE_EXECUTED</span>';
+        if (status === 'SIGNED_AWAITING_DEPOSIT') return '<span class="tag tag-warn"><i class="fas fa-clock"></i> SIGNED_AWAITING_DEPOSIT</span>';
+        if (status === 'ISSUED') return '<span class="tag tag-info"><i class="fas fa-paper-plane"></i> ISSUED</span>';
+        if (status === 'DECLINED_EXPIRED') return '<span class="tag tag-danger"><i class="fas fa-ban"></i> DECLINED_EXPIRED</span>';
+        return '<span class="tag tag-neutral">' + esc(status || 'UNKNOWN') + '</span>';
+      }
+
+      function depositTagHtml(depStatus) {
+        if (depStatus === 'PAID') return '<span class="tag tag-ok">PAID</span>';
+        if (depStatus === 'WAIVED') return '<span class="tag tag-primary">WAIVED</span>';
+        return '<span class="tag tag-warn">UNPAID</span>';
+      }
+
+      function getFilteredContracts(maps) {
+        var q = (state.filters.search || '').trim().toLowerCase();
+        return state.contracts.filter(function (c) {
+          if (state.filters.wave !== 'ALL' && c.contractType !== state.filters.wave) return false;
+          if (state.filters.depositStatus !== 'ALL' && c.depositStatus !== state.filters.depositStatus) return false;
+          if (state.filters.contractStatus !== 'ALL' && c.status !== state.filters.contractStatus) return false;
+          if (state.filters.paymentPlan !== 'ALL' && c.paymentPlanChoice !== state.filters.paymentPlan) return false;
+
+          if (q) {
+            var ctx = resolveContractContext(c, maps);
+            var hay = [
+              ctx.studentName,
+              ctx.signerName,
+              ctx.refCode,
+              ctx.programLabel,
+              ctx.inv ? ctx.inv.invoiceNumber : '',
+              ctx.sub ? ctx.sub.subscriptionNumber : '',
+              ctx.matriculatedProfile ? ctx.matriculatedProfile.studentNumber : '',
+              c.paymentPlanChoice,
+              c.status
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function syncToolbarControls() {
+        var searchEl = document.getElementById('contractSearchInput');
+        if (searchEl && searchEl.value !== state.filters.search) searchEl.value = state.filters.search;
+        var stEl = document.getElementById('statusFilterSelect');
+        if (stEl) stEl.value = state.filters.contractStatus;
+        var plEl = document.getElementById('planFilterSelect');
+        if (plEl) plEl.value = state.filters.paymentPlan;
+
+        document.querySelectorAll('[data-deposit-filter]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-deposit-filter') === state.filters.depositStatus);
+        });
+      }
+
+      function renderHero(maps) {
+        var allCount = state.contracts.length;
+        var newList = state.contracts.filter(function (c) { return c.contractType === 'NEW_ENROLLMENT'; });
+        var retList = state.contracts.filter(function (c) { return c.contractType === 'ANNUAL_RE_ENROLLMENT'; });
+
+        var tabsEl = document.getElementById('waveTabs');
+        var tabs = [
+          { key: 'ALL', label: 'All Contracts', count: allCount },
+          { key: 'NEW_ENROLLMENT', label: 'New Admissions Enrollment', count: newList.length },
+          { key: 'ANNUAL_RE_ENROLLMENT', label: 'K-12 Annual Re-Enrollment Wave', count: retList.length }
+        ];
+        tabsEl.innerHTML = tabs.map(function (t) {
+          var active = state.filters.wave === t.key ? ' active' : '';
+          return '<button type="button" class="wave-tab' + active + '" data-wave-tab="' + t.key + '" role="tab" aria-selected="' + (state.filters.wave === t.key) + '">' +
+            '<span>' + esc(t.label) + '</span>' +
+            '<span class="wave-tab-count tabular">' + t.count + '</span>' +
+          '</button>';
+        }).join('');
+
+        var scoped = state.filters.wave === 'ALL' ? state.contracts : (state.filters.wave === 'NEW_ENROLLMENT' ? newList : retList);
+        var activeTuition = scoped.filter(function (c) { return c.status !== 'DECLINED_EXPIRED'; }).reduce(function (s, c) { return s + Number(c.netContractAmount || 0); }, 0);
+        var paidDeposits = scoped.filter(function (c) { return c.depositStatus === 'PAID'; });
+        var paidDepositTotal = paidDeposits.reduce(function (s, c) { return s + Number(c.requiredDepositAmount || 0); }, 0);
+
+        var returningActive = retList.filter(function (c) { return c.status === 'ACTIVE_EXECUTED' || c.status === 'SIGNED_AWAITING_DEPOSIT'; }).length;
+        var retentionPct = retList.length > 0 ? (returningActive / retList.length) * 100 : 0;
+
+        var titleMap = {
+          ALL: 'All Enrollment & Re-Enrollment Waves',
+          NEW_ENROLLMENT: 'New Admissions Enrollment Agreements',
+          ANNUAL_RE_ENROLLMENT: 'K-12 Annual Re-Enrollment Wave (2026–27)'
+        };
+        document.getElementById('waveHeroTitle').textContent = titleMap[state.filters.wave] || titleMap.ALL;
+        document.getElementById('heroNetTuition').textContent = fmtMoney(activeTuition);
+        document.getElementById('heroNetTuitionSub').textContent = scoped.filter(function (c) { return c.status !== 'DECLINED_EXPIRED'; }).length + ' active or pending agreements';
+        document.getElementById('heroDepositsPaid').textContent = fmtMoney(paidDepositTotal);
+        document.getElementById('heroDepositsSub').textContent = paidDeposits.length + ' settled FIN deposit invoice' + (paidDeposits.length === 1 ? '' : 's');
+        document.getElementById('heroRetentionPct').textContent = retentionPct.toFixed(1) + '%';
+        document.getElementById('heroRetentionSub').textContent = returningActive + ' of ' + retList.length + ' returning contracts signed/active';
+      }
+
+      function renderSisReadinessRail(maps) {
+        var newContracts = state.contracts.filter(function (c) { return c.contractType === 'NEW_ENROLLMENT'; });
+        var readyItems = [];
+        var blockedItems = [];
+        var doneItems = [];
+
+        newContracts.forEach(function (c) {
+          var ctx = resolveContractContext(c, maps);
+          if (ctx.canPromoteToSis) {
+            readyItems.push({ c: c, ctx: ctx });
+          } else if (ctx.isMatriculated) {
+            doneItems.push({ c: c, ctx: ctx });
+          } else {
+            blockedItems.push({ c: c, ctx: ctx });
+          }
+        });
+
+        document.getElementById('sisReadyBadge').textContent = readyItems.length + ' ready to promote';
+        var html = '';
+
+        readyItems.forEach(function (item) {
+          html += '<div class="sis-item ready">' +
+            '<div class="sis-item-main">' +
+              '<div class="sis-item-title">' +
+                '<a href="#/contract-decision-detail/' + encodeURIComponent(item.c.id) + '">' + esc(item.ctx.studentName) + '</a>' +
+                '<span class="tag tag-ok">' + esc(item.ctx.refCode) + '</span>' +
+              '</div>' +
+              '<div class="sis-item-meta">' + esc(item.ctx.programLabel) + ' · ' + esc(item.ctx.inv ? item.ctx.inv.invoiceNumber : 'Deposit') + ' PAID · Conditions cleared</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-xs" data-promote-sis="' + esc(item.c.id) + '" style="color: #ffffff !important;">' +
+              '<i class="fas fa-arrow-up-right-from-square"></i><span>Promote to #161 SIS</span>' +
+            '</button>' +
+          '</div>';
+        });
+
+        blockedItems.forEach(function (item) {
+          html += '<div class="sis-item">' +
+            '<div class="sis-item-main">' +
+              '<div class="sis-item-title">' +
+                '<a href="#/contract-decision-detail/' + encodeURIComponent(item.c.id) + '">' + esc(item.ctx.studentName) + '</a>' +
+                '<span class="tag tag-warn">Blocked</span>' +
+              '</div>' +
+              '<div class="sis-item-meta">' + esc(item.ctx.refCode) + ' · ' + esc(item.ctx.sisBlockReason) + '</div>' +
+            '</div>' +
+            '<a class="btn btn-xs" href="#/melt-onboarding">Check Conditions</a>' +
+          '</div>';
+        });
+
+        doneItems.forEach(function (item) {
+          var stuNum = item.ctx.matriculatedProfile ? item.ctx.matriculatedProfile.studentNumber : 'SIS-LINKED';
+          html += '<div class="sis-item">' +
+            '<div class="sis-item-main">' +
+              '<div class="sis-item-title">' +
+                '<a href="#/contract-decision-detail/' + encodeURIComponent(item.c.id) + '">' + esc(item.ctx.studentName) + '</a>' +
+                '<span class="tag tag-primary">' + esc(stuNum) + '</span>' +
+              '</div>' +
+              '<div class="sis-item-meta">' + esc(item.ctx.programLabel) + ' · Promoted via edu.admissions.matriculated.v1</div>' +
+            '</div>' +
+            '<span class="tag tag-ok"><i class="fas fa-check"></i> Matriculated</span>' +
+          '</div>';
+        });
+
+        if (!html) {
+          html = '<div class="sis-item"><div class="sis-item-main"><div class="sis-item-title">No incoming enrollment contracts queued</div></div></div>';
+        }
+        document.getElementById('sisReadinessList').innerHTML = html;
+      }
+
+      function renderStatsStrip(maps) {
+        var executed = state.contracts.filter(function (c) { return c.status === 'ACTIVE_EXECUTED'; });
+        var awaitingDep = state.contracts.filter(function (c) { return c.status === 'SIGNED_AWAITING_DEPOSIT'; });
+        var issued = state.contracts.filter(function (c) { return c.status === 'ISSUED'; });
+        var promoted = state.contracts.filter(function (c) { return resolveContractContext(c, maps).isMatriculated; });
+        var readyCount = state.contracts.filter(function (c) { return resolveContractContext(c, maps).canPromoteToSis; }).length;
+
+        var cards = [
+          {
+            filterKey: 'ACTIVE_EXECUTED',
+            label: 'Active Executed',
+            tag: '<span class="tag tag-ok">Locked</span>',
+            val: executed.length,
+            sub: fmtMoney(executed.reduce(function (s, c) { return s + Number(c.netContractAmount || 0); }, 0)) + ' contracted'
+          },
+          {
+            filterKey: 'SIGNED_AWAITING_DEPOSIT',
+            label: 'Signed Awaiting Deposit',
+            tag: '<span class="tag tag-warn">FIN Open</span>',
+            val: awaitingDep.length,
+            sub: fmtMoney(awaitingDep.reduce(function (s, c) { return s + Number(c.requiredDepositAmount || 0); }, 0)) + ' deposit due'
+          },
+          {
+            filterKey: 'ISSUED',
+            label: 'Issued Pending Signature',
+            tag: '<span class="tag tag-info">Awaiting E-Sign</span>',
+            val: issued.length,
+            sub: issued.length + ' awaiting family signature'
+          },
+          {
+            filterKey: 'PROMOTED',
+            label: 'Promoted to #161 SIS',
+            tag: '<span class="tag tag-primary">' + readyCount + ' Ready</span>',
+            val: promoted.length,
+            sub: 'Idempotent SIS profiles provisioned'
+          }
+        ];
+
+        document.getElementById('contractStatsGrid').innerHTML = cards.map(function (card) {
+          var isActive = state.filters.contractStatus === card.filterKey;
+          return '<button type="button" class="stat-card' + (isActive ? ' active' : '') + '" data-stat-filter="' + card.filterKey + '">' +
+            '<div class="stat-head"><span>' + esc(card.label) + '</span>' + card.tag + '</div>' +
+            '<div class="stat-val tabular">' + card.val + '</div>' +
+            '<div class="stat-sub tabular">' + esc(card.sub) + '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderActiveFilterTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var chips = [];
+        if (state.filters.wave !== 'ALL') {
+          chips.push({ key: 'wave', label: 'Track: ' + (state.filters.wave === 'NEW_ENROLLMENT' ? 'New Enrollment' : 'K-12 Re-Enrollment') });
+        }
+        if (state.filters.depositStatus !== 'ALL') {
+          chips.push({ key: 'depositStatus', label: 'Deposit: ' + state.filters.depositStatus });
+        }
+        if (state.filters.contractStatus !== 'ALL') {
+          chips.push({ key: 'contractStatus', label: 'Status: ' + state.filters.contractStatus });
+        }
+        if (state.filters.paymentPlan !== 'ALL') {
+          chips.push({ key: 'paymentPlan', label: 'Plan: ' + planLabel(state.filters.paymentPlan) });
+        }
+        if (state.filters.search && state.filters.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.filters.search.trim() + '"' });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = chips.map(function (ch) {
+          return '<span class="filter-chip">' +
+            '<span>' + esc(ch.label) + '</span>' +
+            '<button type="button" data-clear-chip="' + esc(ch.key) + '" aria-label="Remove filter ' + esc(ch.label) + '"><i class="fas fa-times"></i></button>' +
+          '</span>';
+        }).join('') + '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      function renderLedgerTable(maps) {
+        var filtered = getFilteredContracts(maps);
+        var tbody = document.getElementById('contractsTableBody');
+        var emptyEl = document.getElementById('contractsEmptyState');
+        var tableEl = document.getElementById('contractsTable');
+
+        document.getElementById('ledgerCountSub').textContent =
+          'Showing ' + filtered.length + ' of ' + state.contracts.length + ' tuition contracts across new admits and K-12 renewals.';
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          tableEl.style.display = 'none';
+          emptyEl.classList.add('visible');
+          return;
+        }
+
+        tableEl.style.display = 'table';
+        emptyEl.classList.remove('visible');
+
+        tbody.innerHTML = filtered.map(function (c) {
+          var ctx = resolveContractContext(c, maps);
+          var trackTag = c.contractType === 'NEW_ENROLLMENT'
+            ? '<span class="tag tag-primary">NEW_ENROLLMENT</span>'
+            : '<span class="tag tag-info">ANNUAL_RE_ENROLLMENT</span>';
+
+          var finHtml = '';
+          if (ctx.inv) {
+            finHtml += '<div><strong>' + esc(ctx.inv.invoiceNumber) + '</strong> ' + depositTagHtml(ctx.inv.status === 'PAID' ? 'PAID' : 'UNPAID') + '</div>';
+          } else {
+            finHtml += '<div><span class="tag tag-neutral">No Deposit Invoice</span> ' + depositTagHtml(c.depositStatus) + '</div>';
+          }
+          if (ctx.sub) {
+            finHtml += '<span class="cell-sub">' + esc(ctx.sub.subscriptionNumber) + ' · ' + esc(ctx.sub.status) + '</span>';
+          } else if (ctx.intent) {
+            finHtml += '<span class="cell-sub">' + esc(ctx.intent.providerRef) + ' · ' + esc(ctx.intent.status) + '</span>';
+          } else {
+            finHtml += '<span class="cell-sub">Tuition subscription pending execution</span>';
+          }
+
+          var sisStateHtml = '';
+          if (c.contractType === 'ANNUAL_RE_ENROLLMENT') {
+            sisStateHtml = '<span class="cell-sub"><i class="fas fa-id-card"></i> Returning #161: ' + esc(ctx.refCode) + '</span>';
+          } else if (ctx.isMatriculated) {
+            var stuCode = ctx.matriculatedProfile ? ctx.matriculatedProfile.studentNumber : 'STU-LINKED';
+            sisStateHtml = '<span class="cell-sub" style="color:var(--ok);font-weight:600;"><i class="fas fa-check-circle"></i> ' + esc(stuCode) + ' Matriculated</span>';
+          } else if (ctx.canPromoteToSis) {
+            sisStateHtml = '<span class="cell-sub" style="color:var(--ok);font-weight:600;"><i class="fas fa-bolt"></i> Ready for #161 Push</span>';
+          } else {
+            sisStateHtml = '<span class="cell-sub" style="color:var(--warn);"><i class="fas fa-hourglass-half"></i> ' + esc(ctx.sisBlockReason) + '</span>';
+          }
+
+          var primaryActionHtml = '';
+          if (c.contractType === 'NEW_ENROLLMENT') {
+            if (ctx.isMatriculated) {
+              primaryActionHtml = '<span class="tag tag-ok">#161 Linked</span>';
+            } else if (ctx.canPromoteToSis) {
+              primaryActionHtml = '<button type="button" class="btn btn-primary btn-xs" data-promote-sis="' + esc(c.id) + '" style="color: #ffffff !important;"><i class="fas fa-user-plus"></i><span>Promote to #161 SIS</span></button>';
+            } else {
+              primaryActionHtml = '<button type="button" class="btn btn-xs" disabled title="' + esc(ctx.sisBlockReason) + '" data-promote-sis="' + esc(c.id) + '"><i class="fas fa-lock"></i><span>Promote to #161 SIS</span></button>';
+            }
+          } else if (c.depositStatus === 'UNPAID' && c.status !== 'DECLINED_EXPIRED') {
+            primaryActionHtml = '<button type="button" class="btn btn-xs" data-mark-deposit-paid="' + esc(c.id) + '"><i class="fas fa-check-double"></i><span>Mark Deposit Paid</span></button>';
+          } else {
+            primaryActionHtml = '<span class="tag tag-neutral">K-12 Wave</span>';
+          }
+
+          return '<tr>' +
+            '<td>' +
+              '<a class="primary-id-link" href="#/contract-decision-detail/' + encodeURIComponent(c.id) + '">' +
+                '<span>' + esc(ctx.signerName) + ' · ' + esc(ctx.studentName) + '</span>' +
+              '</a>' +
+              '<span class="cell-sub">' + esc(ctx.refCode) + ' · ' + (c.signedAt ? 'Signed ' + fmtDateShort(c.signedAt) : 'Awaiting family e-signature') + '</span>' +
+            '</td>' +
+            '<td>' +
+              '<div>' + trackTag + '</div>' +
+              '<span class="cell-sub">' + esc(planLabel(c.paymentPlanChoice)) + ' · ' + esc(ctx.programLabel) + '</span>' +
+            '</td>' +
+            '<td class="tabular">' +
+              '<div><strong>' + fmtMoney(c.netContractAmount) + '</strong></div>' +
+              '<span class="cell-sub">' + fmtMoney(c.requiredDepositAmount) + ' deposit · ' + esc(c.depositStatus) + '</span>' +
+            '</td>' +
+            '<td>' + finHtml + '</td>' +
+            '<td>' +
+              '<div>' + statusTagHtml(c.status) + '</div>' +
+              sisStateHtml +
+            '</td>' +
+            '<td>' +
+              '<div class="actions-cell">' +
+                primaryActionHtml +
+                '<button type="button" class="btn btn-xs" data-edit-contract="' + esc(c.id) + '"><i class="fas fa-edit mr-1"></i><span>Edit</span></button>' +
+                '<button type="button" class="btn-icon danger" title="Delete" aria-label="Delete" data-delete-contract="' + esc(c.id) + '"><i class="fas fa-trash-alt"></i></button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderLowerPanels(maps) {
+        var totalSettled = state.contracts
+          .filter(function (c) { return c.depositStatus === 'PAID'; })
+          .reduce(function (s, c) { return s + Number(c.requiredDepositAmount || 0); }, 0);
+        document.getElementById('finEscrowTotalBadge').textContent = fmtMoney(totalSettled) + ' settled';
+
+        var planKeys = ['TEN_MONTH_INSTALLMENT', 'SEMI_ANNUAL', 'ANNUAL_FULL'];
+        var maxCount = Math.max(1, state.contracts.length);
+        document.getElementById('paymentPlanBars').innerHTML = planKeys.map(function (pk) {
+          var matches = state.contracts.filter(function (c) { return c.paymentPlanChoice === pk; });
+          var sumAmt = matches.filter(function (c) { return c.status !== 'DECLINED_EXPIRED'; }).reduce(function (s, c) { return s + Number(c.netContractAmount || 0); }, 0);
+          var pct = Math.round((matches.length / maxCount) * 100);
+          var active = state.filters.paymentPlan === pk ? ' active' : '';
+          return '<button type="button" class="plan-row' + active + '" data-plan-bar="' + pk + '">' +
+            '<div class="plan-row-top">' +
+              '<span>' + esc(planLabel(pk)) + '</span>' +
+              '<span class="tabular">' + matches.length + ' contracts · ' + fmtMoney(sumAmt) + '</span>' +
+            '</div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
+          '</button>';
+        }).join('');
+
+        var depositInvoices = state.invoices.filter(function (inv) {
+          return inv.type === 'ENROLLMENT_DEPOSIT' || inv.type === 'RE_ENROLLMENT_DEPOSIT';
+        });
+        document.getElementById('finInvoiceMiniList').innerHTML = depositInvoices.map(function (inv) {
+          var pi = maps.intentByInvoiceId[inv.id];
+          return '<div class="invoice-mini-item">' +
+            '<div><strong>' + esc(inv.invoiceNumber) + '</strong> · ' + esc(inv.partnerName) +
+              (pi ? ' <span style="color:var(--muted);">(' + esc(pi.providerRef) + ')</span>' : '') +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;" class="tabular">' +
+              '<strong>' + fmtMoney(inv.totalAmount) + '</strong>' +
+              depositTagHtml(inv.status === 'PAID' ? 'PAID' : 'UNPAID') +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var returningStudents = state.students.filter(function (s) { return s.enrollmentStatus === 'ACTIVE'; });
+        document.getElementById('returningRosterBadge').textContent = returningStudents.length + ' returning';
+
+        document.getElementById('returningRosterList').innerHTML = returningStudents.map(function (stu) {
+          var renewal = maps.renewalContractByStudentId[stu.id];
+          var guardian = maps.guardianByStudentId[stu.id];
+          var actionBtn = '';
+          if (!renewal || renewal.status === 'DECLINED_EXPIRED') {
+            actionBtn = '<button type="button" class="btn btn-primary btn-xs" data-issue-renewal="' + esc(stu.id) + '" style="color: #ffffff !important;">' +
+              '<i class="fas fa-file-signature"></i><span>' + (renewal ? 'Re-Issue' : 'Issue Renewal') + '</span>' +
+            '</button>';
+          } else {
+            actionBtn = '<a class="btn btn-xs" href="#/contract-decision-detail/' + encodeURIComponent(renewal.id) + '">Contract Ledger</a>';
+          }
+          var renewalTag = renewal ? statusTagHtml(renewal.status) : '<span class="tag tag-warn">Not Issued</span>';
+          return '<div class="roster-card">' +
+            '<div class="roster-info">' +
+              '<div class="roster-name">' +
+                '<span>' + esc(stu.firstName + ' ' + stu.lastName) + '</span>' +
+                '<span class="tag tag-neutral">' + esc(stu.studentNumber) + '</span>' +
+                renewalTag +
+              '</div>' +
+              '<div class="roster-meta">' + esc(stu.gradeLevelOrYear) + ' · Guardian: ' + esc(guardian ? guardian.email : 'On file') + ' (' + (guardian ? guardian.feeSplitPercent : 100) + '% split)</div>' +
+            '</div>' +
+            actionBtn +
+          '</div>';
+        }).join('');
+      }
+
+      function renderAll() {
+        var maps = buildMaps();
+        renderHero(maps);
+        renderSisReadinessRail(maps);
+        renderStatsStrip(maps);
+        renderActiveFilterTags();
+        renderLedgerTable(maps);
+        renderLowerPanels(maps);
+      }
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openConfirmModal(opts) {
+        document.getElementById('rapiderConfirmTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('rapiderConfirmMessage').textContent = opts.message || '';
+        var metaEl = document.getElementById('rapiderConfirmMeta');
+        if (opts.meta) {
+          metaEl.textContent = opts.meta;
+          metaEl.classList.add('visible');
+        } else {
+          metaEl.textContent = '';
+          metaEl.classList.remove('visible');
+        }
+        var iconEl = document.getElementById('rapiderConfirmIcon');
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        iconEl.className = opts.isDanger ? 'modal-icon danger' : 'modal-icon ok';
+        iconEl.innerHTML = opts.isDanger ? '<i class="fas fa-trash-alt"></i>' : '<i class="fas fa-user-check"></i>';
+        okBtn.className = opts.isDanger ? 'btn btn-danger' : 'btn btn-primary';
+        okBtn.setAttribute('style', 'color: #ffffff !important;');
+        okBtn.textContent = opts.okText || 'Confirm';
+        state.confirmHandler = opts.onConfirm;
+        openModal('rapiderConfirmModal');
+      }
+
+      function updateContractScheduleCalc() {
+        var net = Number(document.getElementById('ctrNetAmount').value || 0);
+        var dep = Number(document.getElementById('ctrDepositAmount').value || 0);
+        var plan = document.getElementById('ctrPaymentPlan').value;
+        var rem = Math.max(0, net - dep);
+        var instCount = plan === 'TEN_MONTH_INSTALLMENT' ? 10 : plan === 'SEMI_ANNUAL' ? 2 : 1;
+        var perInst = rem / instCount;
+        document.getElementById('calcDepositDue').textContent = fmtMoney(dep);
+        document.getElementById('calcBalanceAfterDeposit').textContent = fmtMoney(rem);
+        document.getElementById('calcScheduleLabel').textContent = 'Estimated Installment (' + instCount + 'x)';
+        document.getElementById('calcInstallmentAmt').textContent = fmtMoney(perInst);
+      }
+
+      function toggleContractTrackFields() {
+        var type = document.getElementById('ctrType').value;
+        var isNew = type === 'NEW_ENROLLMENT';
+        document.getElementById('ctrAppField').style.display = isNew ? 'flex' : 'none';
+        document.getElementById('ctrStudentField').style.display = isNew ? 'none' : 'flex';
+      }
+
+      function populateContractModalSelects() {
+        var maps = buildMaps();
+        var appSel = document.getElementById('ctrApplicationId');
+        appSel.innerHTML = state.applications.map(function (a) {
+          var prog = maps.progById[a.targetProgramId];
+          return '<option value="' + esc(a.id) + '">' + esc(a.applicantName + ' (' + a.applicationNumber + (prog ? ' · ' + prog.code : '') + ')') + '</option>';
+        }).join('');
+
+        var stuSel = document.getElementById('ctrReturningStudentId');
+        stuSel.innerHTML = state.students.map(function (s) {
+          return '<option value="' + esc(s.id) + '">' + esc(s.firstName + ' ' + s.lastName + ' (' + s.studentNumber + ' · ' + s.gradeLevelOrYear + ')') + '</option>';
+        }).join('');
+
+        var conSel = document.getElementById('ctrBillingContactId');
+        conSel.innerHTML = state.contacts.map(function (c) {
+          return '<option value="' + esc(c.id) + '">' + esc(c.fullName + ' (' + (c.title || c.email) + ')') + '</option>';
+        }).join('');
+      }
+
+      function openContractModal(contractId, presetStudentId) {
+        populateContractModalSelects();
+        state.editingContractId = contractId || null;
+        var existing = contractId ? state.contracts.find(function (c) { return c.id === contractId; }) : null;
+        var isLocked = Boolean(existing && existing.status === 'ACTIVE_EXECUTED');
+        document.getElementById('immutableContractBanner').classList.toggle('visible', isLocked);
+        document.getElementById('contractModalTitle').textContent = existing ? 'Edit Enrollment Contract' : 'Issue Enrollment Contract';
+
+        if (existing) {
+          document.getElementById('ctrType').value = existing.contractType || 'NEW_ENROLLMENT';
+          if (existing.applicationId) document.getElementById('ctrApplicationId').value = existing.applicationId;
+          if (existing.returningStudentId) document.getElementById('ctrReturningStudentId').value = existing.returningStudentId;
+          if (existing.billingContactId) document.getElementById('ctrBillingContactId').value = existing.billingContactId;
+          document.getElementById('ctrPaymentPlan').value = existing.paymentPlanChoice || 'TEN_MONTH_INSTALLMENT';
+          document.getElementById('ctrNetAmount').value = Number(existing.netContractAmount || 0).toFixed(2);
+          document.getElementById('ctrDepositAmount').value = Number(existing.requiredDepositAmount || 0).toFixed(2);
+          document.getElementById('ctrDepositStatus').value = existing.depositStatus || 'UNPAID';
+          document.getElementById('ctrStatus').value = existing.status || 'ISSUED';
+          document.getElementById('ctrSignedName').value = existing.signedGuardianOrStudentName || '';
+        } else if (presetStudentId) {
+          document.getElementById('ctrType').value = 'ANNUAL_RE_ENROLLMENT';
+          document.getElementById('ctrReturningStudentId').value = presetStudentId;
+          document.getElementById('ctrPaymentPlan').value = 'TEN_MONTH_INSTALLMENT';
+          document.getElementById('ctrNetAmount').value = '24000.00';
+          document.getElementById('ctrDepositAmount').value = '1000.00';
+          document.getElementById('ctrDepositStatus').value = 'UNPAID';
+          document.getElementById('ctrStatus').value = 'ISSUED';
+          document.getElementById('ctrSignedName').value = '';
+        } else {
+          document.getElementById('ctrType').value = 'NEW_ENROLLMENT';
+          document.getElementById('ctrPaymentPlan').value = 'TEN_MONTH_INSTALLMENT';
+          document.getElementById('ctrNetAmount').value = '24000.00';
+          document.getElementById('ctrDepositAmount').value = '1000.00';
+          document.getElementById('ctrDepositStatus').value = 'UNPAID';
+          document.getElementById('ctrStatus').value = 'ISSUED';
+          document.getElementById('ctrSignedName').value = '';
+        }
+
+        ['ctrType', 'ctrNetAmount', 'ctrDepositAmount', 'ctrSignedName'].forEach(function (fid) {
+          document.getElementById(fid).disabled = isLocked;
+        });
+
+        toggleContractTrackFields();
+        updateContractScheduleCalc();
+        openModal('contractModal');
+      }
+
+      function openWaveModal() {
+        var maps = buildMaps();
+        var eligible = state.students.filter(function (s) {
+          if (s.enrollmentStatus !== 'ACTIVE') return false;
+          var existing = maps.renewalContractByStudentId[s.id];
+          return !existing || existing.status === 'DECLINED_EXPIRED';
+        });
+
+        var listEl = document.getElementById('waveStudentChecklist');
+        if (eligible.length === 0) {
+          listEl.innerHTML = '<div class="wave-check-item"><span>All active returning #161 students already have 2026–27 re-enrollment agreements.</span></div>';
+        } else {
+          listEl.innerHTML = eligible.map(function (s) {
+            var prior = maps.renewalContractByStudentId[s.id];
+            return '<div class="wave-check-item">' +
+              '<label><input type="checkbox" name="waveStudentIds" value="' + esc(s.id) + '" checked />' +
+              '<span>' + esc(s.firstName + ' ' + s.lastName) + ' (' + esc(s.studentNumber) + ')</span></label>' +
+              '<span class="tag tag-neutral">' + esc(s.gradeLevelOrYear) + (prior ? ' · Prior Expired' : ' · Needs Renewal') + '</span>' +
+            '</div>';
+          }).join('');
+        }
+        openModal('reenrollWaveModal');
+      }
+
+      async function executePromoteToSis(contractId) {
+        var maps = buildMaps();
+        var c = state.contracts.find(function (item) { return item.id === contractId; });
+        if (!c) return;
+        var ctx = resolveContractContext(c, maps);
+        if (!ctx.canPromoteToSis) {
+          toast('Cannot promote to #161 SIS: ' + ctx.sisBlockReason, 'warning');
+          return;
+        }
+
+        var idempotencyKey = 'sis-matric-' + c.id + '-v' + (c.version || 1);
+        var correlationId = 'corr-sis-' + Date.now();
+        var nextStuNum = 'STU-2026-' + (8842 + state.students.length);
+        var parts = (ctx.studentName || 'Enrolled Student').split(' ');
+        var newStuPayload = {
+          studentNumber: nextStuNum,
+          firstName: parts[0] || 'Student',
+          lastName: parts.slice(1).join(' ') || 'Enrollee',
+          gradeLevelOrYear: ctx.prog ? ctx.prog.code : 'Incoming Cohort',
+          enrollmentStatus: 'MATRICULATED_INCOMING',
+          ferpaDirectoryOptOut: false,
+          custodyAlertFlag: false,
+          academicStanding: 'GOOD_STANDING',
+          version: 1,
+          status: 'ACTIVE',
+          isDeleted: false
+        };
+
+        var createdStu = null;
+        if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+          try {
+            createdStu = await window.rapiderApi.create('EduStudentProfile', newStuPayload);
+          } catch (_) {}
+        }
+        var stuRecord = createdStu && createdStu.id ? createdStu : Object.assign({ id: 'stu-local-' + Date.now() }, newStuPayload);
+        state.students.push(stuRecord);
+
+        if (ctx.app) {
+          var appPatch = {
+            stage: 'MATRICULATED',
+            matriculatedStudentId: stuRecord.id,
+            version: Number(ctx.app.version || 1) + 1
+          };
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            try {
+              await window.rapiderApi.updateById('EduApplication', ctx.app.id, appPatch);
+            } catch (_) {}
+          }
+          Object.assign(ctx.app, appPatch);
+        }
+
+        if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+          try {
+            await window.rapiderApi.startWorkflow('enrollmentContractDepositAndSisMatriculationWorkflow', {
+              contractId: c.id,
+              applicationId: c.applicationId,
+              studentNumber: nextStuNum,
+              idempotencyKey: idempotencyKey,
+              correlationId: correlationId
+            });
+          } catch (_) {}
+        }
+
+        purgeSwrCache();
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('EDU_CONTRACT_MATRICULATED', { contractId: c.id, studentNumber: nextStuNum });
+        }
+        toast('Promoted ' + ctx.studentName + ' to #161 SIS (' + nextStuNum + ') via edu.admissions.matriculated.v1', 'success');
+        renderAll();
+      }
+
+      function computeAiBrief(prompt) {
+        var maps = buildMaps();
+        var q = String(prompt || '').toLowerCase();
+        var ready = state.contracts.filter(function (c) { return resolveContractContext(c, maps).canPromoteToSis; });
+        var blocked = state.contracts.filter(function (c) {
+          var ctx = resolveContractContext(c, maps);
+          return c.contractType === 'NEW_ENROLLMENT' && !ctx.isMatriculated && !ctx.canPromoteToSis;
+        });
+        var renewals = state.contracts.filter(function (c) { return c.contractType === 'ANNUAL_RE_ENROLLMENT'; });
+        var paidTotal = state.contracts.filter(function (c) { return c.depositStatus === 'PAID'; }).reduce(function (s, c) { return s + Number(c.requiredDepositAmount || 0); }, 0);
+        var arrTotal = state.subscriptions.reduce(function (s, sub) { return s + Number(sub.arrAmount || 0); }, 0);
+
+        if (q.indexOf('re-enroll') !== -1 || q.indexOf('k-12') !== -1 || q.indexOf('returning') !== -1) {
+          return 'K-12 Annual Re-Enrollment Wave Summary:\n' +
+            renewals.map(function (c) {
+              var ctx = resolveContractContext(c, maps);
+              return '• ' + ctx.studentName + ' (' + ctx.refCode + '): ' + c.status + ' | Deposit: ' + c.depositStatus + ' (' + fmtMoney(c.netContractAmount) + ')';
+            }).join('\n') +
+            '\n• Returning students without active renewal: Ethan Lin (STU-2025-4410, Grade 11) and Lucas Morales (STU-2025-4435, prior expired).';
+        }
+        if (q.indexOf('block') !== -1 || q.indexOf('unpaid') !== -1 || q.indexOf('condition') !== -1) {
+          return 'Contracts Blocked from Execution or #161 SIS Push:\n' +
+            (blocked.length ? blocked.map(function (c) {
+              var ctx = resolveContractContext(c, maps);
+              return '• ' + ctx.studentName + ' (' + ctx.refCode + '): ' + ctx.sisBlockReason;
+            }).join('\n') : '• No new admission contracts currently blocked.') +
+            '\n• K-12 open deposit: Priya Patel (STU-2025-4429) — SIGNED_AWAITING_DEPOSIT ($1,000.00 INV-DEP-2026-005).';
+        }
+        if (q.indexOf('reconcile') !== -1 || q.indexOf('fin') !== -1 || q.indexOf('subscription') !== -1) {
+          return 'FIN Settlement & Tuition Subscription Reconciliation:\n' +
+            '• Settled Enrollment Deposits: ' + fmtMoney(paidTotal) + ' across ' + state.contracts.filter(function (c) { return c.depositStatus === 'PAID'; }).length + ' paid FinInvoices.\n' +
+            '• Linked Tuition Subscriptions: ' + state.subscriptions.length + ' FinSubscriptions totaling ' + fmtMoney(arrTotal) + ' annual recurring tuition.';
+        }
+        return 'Contracts Cleared for #161 SIS Matriculation (' + ready.length + ' ready):\n' +
+          (ready.length ? ready.map(function (c) {
+            var ctx = resolveContractContext(c, maps);
+            return '• ' + ctx.studentName + ' (' + ctx.refCode + ' · ' + ctx.programLabel + ') — ACTIVE_EXECUTED, Deposit PAID (' + fmtMoney(c.requiredDepositAmount) + '), Conditions Cleared.';
+          }).join('\n') : '• All eligible executed & cleared admits have already been promoted to #161 SIS.');
+      }
+
+      function clearAllFilters() {
+        state.filters = { wave: 'ALL', depositStatus: 'ALL', contractStatus: 'ALL', paymentPlan: 'ALL', search: '' };
+        persistFilters();
+        syncToolbarControls();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function bindEvents() {
+        var sidebar = document.getElementById('suiteSidebar');
+        var shade = document.getElementById('sidebarShade');
+        var closeMenu = function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        };
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.add('open');
+          shade.classList.add('open');
+        });
+        shade.addEventListener('click', closeMenu);
+        document.getElementById('brandHomeBtn').addEventListener('click', function () {
+          navigateTo('admissions-pulse');
+        });
+
+        document.getElementById('btnIssueContract').addEventListener('click', function () {
+          openContractModal(null, null);
+        });
+        document.getElementById('btnLaunchWave').addEventListener('click', openWaveModal);
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          openModal('aiModal');
+        });
+        document.getElementById('btnOpenPackagingDrawer').addEventListener('click', function () {
+          if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+            window.rapiderApi.showPageDrawer({
+              route: 'decision-contract-drawer',
+              payload: { mode: 'contract' },
+              title: 'Stage Decision / Issue Contract',
+              placement: 'right',
+              width: 680
+            });
+          } else {
+            navigateTo('decision-contract-drawer');
+          }
+        });
+        document.getElementById('btnRunMatriculationWorkflow').addEventListener('click', function () {
+          var maps = buildMaps();
+          var ready = state.contracts.filter(function (c) { return resolveContractContext(c, maps).canPromoteToSis; });
+          if (ready.length === 0) {
+            toast('No cleared ACTIVE_EXECUTED contracts waiting for #161 SIS promotion.', 'info');
+            return;
+          }
+          var first = ready[0];
+          var ctx = resolveContractContext(first, maps);
+          openConfirmModal({
+            title: 'Promote to #161 SIS (' + ctx.studentName + ')',
+            message: 'Emit edu.admissions.matriculated.v1 to provision canonical EduStudentProfile and EduGuardianLink records for ' + ctx.studentName + ' (' + ctx.refCode + ')?',
+            meta: 'Idempotency: sis-matric-' + first.id + ' · Deposit: ' + first.depositStatus + ' · Conditions Cleared: true',
+            okText: 'Promote to #161 SIS',
+            isDanger: false,
+            onConfirm: function () { return executePromoteToSis(first.id); }
+          });
+        });
+
+        document.getElementById('btnToolbarReset').addEventListener('click', clearAllFilters);
+        document.getElementById('btnEmptyResetFilters').addEventListener('click', clearAllFilters);
+
+        document.getElementById('contractSearchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('statusFilterSelect').addEventListener('change', function (e) {
+          state.filters.contractStatus = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('planFilterSelect').addEventListener('change', function (e) {
+          state.filters.paymentPlan = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', function () {
+          state.confirmHandler = null;
+          closeModal('rapiderConfirmModal');
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var btn = document.getElementById('rapiderConfirmOkBtn');
+          var orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Processing...';
+          try {
+            if (typeof state.confirmHandler === 'function') {
+              await state.confirmHandler();
+            }
+            closeModal('rapiderConfirmModal');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+            state.confirmHandler = null;
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          var waveBtn = e.target.closest('[data-wave-tab]');
+          if (waveBtn) {
+            state.filters.wave = waveBtn.getAttribute('data-wave-tab');
+            persistFilters();
+            renderAll();
+            return;
+          }
+
+          var depBtn = e.target.closest('[data-deposit-filter]');
+          if (depBtn) {
+            state.filters.depositStatus = depBtn.getAttribute('data-deposit-filter');
+            persistFilters();
+            syncToolbarControls();
+            renderAll();
+            return;
+          }
+
+          var statCard = e.target.closest('[data-stat-filter]');
+          if (statCard) {
+            var fk = statCard.getAttribute('data-stat-filter');
+            if (fk === 'PROMOTED') {
+              state.filters.wave = 'NEW_ENROLLMENT';
+              state.filters.contractStatus = 'ACTIVE_EXECUTED';
+            } else {
+              state.filters.contractStatus = state.filters.contractStatus === fk ? 'ALL' : fk;
+            }
+            persistFilters();
+            syncToolbarControls();
+            renderAll();
+            return;
+          }
+
+          var planBar = e.target.closest('[data-plan-bar]');
+          if (planBar) {
+            var pk = planBar.getAttribute('data-plan-bar');
+            state.filters.paymentPlan = state.filters.paymentPlan === pk ? 'ALL' : pk;
+            persistFilters();
+            syncToolbarControls();
+            renderAll();
+            return;
+          }
+
+          var chipBtn = e.target.closest('[data-clear-chip]');
+          if (chipBtn) {
+            var key = chipBtn.getAttribute('data-clear-chip');
+            state.filters[key] = key === 'search' ? '' : 'ALL';
+            persistFilters();
+            syncToolbarControls();
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnClearAllFilters')) {
+            clearAllFilters();
+            return;
+          }
+
+          var promoteBtn = e.target.closest('[data-promote-sis]');
+          if (promoteBtn && !promoteBtn.disabled) {
+            var cid = promoteBtn.getAttribute('data-promote-sis');
+            var maps = buildMaps();
+            var contract = state.contracts.find(function (x) { return x.id === cid; });
+            if (!contract) return;
+            var ctx = resolveContractContext(contract, maps);
+            openConfirmModal({
+              title: 'Promote to #161 SIS (' + ctx.studentName + ')',
+              message: 'Confirm idempotent matriculation of ' + ctx.studentName + ' (' + ctx.refCode + ') into #161 Student Information System? This creates canonical EduStudentProfile and EduGuardianLink records.',
+              meta: 'Idempotency: sis-matric-' + contract.id + ' · Deposit: ' + contract.depositStatus + ' · Conditions Cleared: true',
+              okText: 'Promote to #161 SIS',
+              isDanger: false,
+              onConfirm: function () { return executePromoteToSis(cid); }
+            });
+            return;
+          }
+
+          var payBtn = e.target.closest('[data-mark-deposit-paid]');
+          if (payBtn) {
+            var payCid = payBtn.getAttribute('data-mark-deposit-paid');
+            var pMaps = buildMaps();
+            var pCon = state.contracts.find(function (x) { return x.id === payCid; });
+            if (!pCon) return;
+            var pCtx = resolveContractContext(pCon, pMaps);
+            openConfirmModal({
+              title: 'Record FIN Deposit Settlement',
+              message: 'Confirm receipt of ' + fmtMoney(pCon.requiredDepositAmount) + ' deposit for ' + pCtx.studentName + ' and activate the tuition contract?',
+              meta: (pCtx.inv ? 'FIN Invoice: ' + pCtx.inv.invoiceNumber + ' · ' : '') + 'Event: fin.invoice.settled.v1',
+              okText: 'Mark Deposit Paid',
+              isDanger: false,
+              onConfirm: async function () {
+                var patch = {
+                  depositStatus: 'PAID',
+                  status: 'ACTIVE_EXECUTED',
+                  version: Number(pCon.version || 1) + 1
+                };
+                if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                  try { await window.rapiderApi.updateById('EduEnrollmentContract', pCon.id, patch); } catch (_) {}
+                }
+                Object.assign(pCon, patch);
+                if (pCtx.inv) {
+                  pCtx.inv.status = 'PAID';
+                  pCtx.inv.openAmount = 0;
+                }
+                purgeSwrCache();
+                toast('FIN deposit marked PAID and contract activated for ' + pCtx.studentName, 'success');
+                renderAll();
+              }
+            });
+            return;
+          }
+
+          var editBtn = e.target.closest('[data-edit-contract]');
+          if (editBtn) {
+            openContractModal(editBtn.getAttribute('data-edit-contract'), null);
+            return;
+          }
+
+          var renewalBtn = e.target.closest('[data-issue-renewal]');
+          if (renewalBtn) {
+            openContractModal(null, renewalBtn.getAttribute('data-issue-renewal'));
+            return;
+          }
+
+          var delBtn = e.target.closest('[data-delete-contract]');
+          if (delBtn) {
+            var delId = delBtn.getAttribute('data-delete-contract');
+            var dMaps = buildMaps();
+            var dCon = state.contracts.find(function (x) { return x.id === delId; });
+            var dCtx = dCon ? resolveContractContext(dCon, dMaps) : { studentName: 'this contract', refCode: '' };
+            openConfirmModal({
+              title: 'Delete Enrollment Contract',
+              message: 'Are you sure you want to remove the contract for "' + dCtx.studentName + ' (' + dCtx.refCode + ')"? This action cannot be undone.',
+              okText: 'Delete Contract',
+              isDanger: true,
+              onConfirm: async function () {
+                if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                  try { await window.rapiderApi.deleteById('EduEnrollmentContract', delId); } catch (_) {}
+                }
+                state.contracts = state.contracts.filter(function (x) { return x.id !== delId; });
+                purgeSwrCache();
+                toast('Contract deleted for ' + dCtx.studentName, 'success');
+                renderAll();
+              }
+            });
+            return;
+          }
+        });
+
+        document.getElementById('ctrType').addEventListener('change', toggleContractTrackFields);
+        ['ctrNetAmount', 'ctrDepositAmount', 'ctrPaymentPlan'].forEach(function (fid) {
+          document.getElementById(fid).addEventListener('input', updateContractScheduleCalc);
+          document.getElementById(fid).addEventListener('change', updateContractScheduleCalc);
+        });
+
+        document.getElementById('contractForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('btnSaveContract');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+          try {
+            var type = document.getElementById('ctrType').value;
+            var signedName = document.getElementById('ctrSignedName').value.trim();
+            var status = document.getElementById('ctrStatus').value;
+            var payload = {
+              contractType: type,
+              applicationId: type === 'NEW_ENROLLMENT' ? document.getElementById('ctrApplicationId').value : null,
+              returningStudentId: type === 'ANNUAL_RE_ENROLLMENT' ? document.getElementById('ctrReturningStudentId').value : null,
+              billingContactId: document.getElementById('ctrBillingContactId').value,
+              paymentPlanChoice: document.getElementById('ctrPaymentPlan').value,
+              netContractAmount: Number(Number(document.getElementById('ctrNetAmount').value || 0).toFixed(2)),
+              requiredDepositAmount: Number(Number(document.getElementById('ctrDepositAmount').value || 0).toFixed(2)),
+              currency: 'USD',
+              depositStatus: document.getElementById('ctrDepositStatus').value,
+              status: status,
+              signedGuardianOrStudentName: signedName || null,
+              signedAt: signedName ? new Date().toISOString() : null,
+              isDeleted: false
+            };
+
+            if (state.editingContractId) {
+              var existing = state.contracts.find(function (c) { return c.id === state.editingContractId; });
+              payload.version = Number((existing && existing.version) || 1) + 1;
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('EduEnrollmentContract', state.editingContractId, payload);
+              }
+              Object.assign(existing || {}, payload);
+              toast('Enrollment contract updated.', 'success');
+            } else {
+              payload.version = 1;
+              var created = null;
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                created = await window.rapiderApi.create('EduEnrollmentContract', payload);
+              }
+              var rec = created && created.id ? created : Object.assign({ id: 'ctr-local-' + Date.now() }, payload);
+              state.contracts.unshift(rec);
+              toast('Enrollment contract issued (' + fmtMoney(payload.netContractAmount) + ').', 'success');
+            }
+
+            purgeSwrCache();
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('EDU_DECISION_CONTRACT_UPDATED', payload);
+            }
+            closeModal('contractModal');
+            renderAll();
+          } catch (err) {
+            toast('Unable to save contract: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        document.getElementById('reenrollWaveForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var selectedIds = Array.from(document.querySelectorAll('input[name="waveStudentIds"]:checked')).map(function (cb) { return cb.value; });
+          if (selectedIds.length === 0) {
+            toast('Select at least one returning #161 student for the re-enrollment wave.', 'warning');
+            return;
+          }
+          var btn = document.getElementById('btnConfirmLaunchWave');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Issuing Wave...</span>';
+          try {
+            var tuition = Number(Number(document.getElementById('waveDefaultTuition').value || 24000).toFixed(2));
+            var deposit = Number(Number(document.getElementById('waveDefaultDeposit').value || 1000).toFixed(2));
+            var plan = document.getElementById('waveDefaultPlan').value;
+            var maps = buildMaps();
+
+            for (var i = 0; i < selectedIds.length; i++) {
+              var stuId = selectedIds[i];
+              var stu = maps.studentById[stuId];
+              var gl = maps.guardianByStudentId[stuId];
+              var contact = gl ? state.contacts.find(function (c) { return c.email === gl.email; }) : null;
+              var newCon = {
+                applicationId: null,
+                returningStudentId: stuId,
+                billingContactId: contact ? contact.id : (state.contacts[0] ? state.contacts[0].id : null),
+                depositInvoiceId: null,
+                tuitionSubscriptionId: null,
+                contractType: 'ANNUAL_RE_ENROLLMENT',
+                paymentPlanChoice: plan,
+                netContractAmount: tuition,
+                requiredDepositAmount: deposit,
+                currency: 'USD',
+                signedGuardianOrStudentName: null,
+                signedAt: null,
+                depositStatus: 'UNPAID',
+                status: 'ISSUED',
+                version: 1,
+                isDeleted: false
+              };
+              var created = null;
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                created = await window.rapiderApi.create('EduEnrollmentContract', newCon);
+              }
+              state.contracts.unshift(created && created.id ? created : Object.assign({ id: 'ctr-wave-' + Date.now() + '-' + i }, newCon));
+              if (stu) {
+                var invNum = 'INV-DEP-2026-' + String(state.invoices.length + 1).padStart(3, '0');
+                state.invoices.push({
+                  id: 'inv-wave-' + Date.now() + '-' + i,
+                  invoiceNumber: invNum,
+                  type: 'RE_ENROLLMENT_DEPOSIT',
+                  partnerName: (contact ? contact.fullName : 'Guardian') + ' (' + stu.firstName + ' ' + stu.lastName + ')',
+                  totalAmount: deposit,
+                  openAmount: deposit,
+                  status: 'ISSUED'
+                });
+              }
+            }
+
+            purgeSwrCache();
+            state.filters.wave = 'ANNUAL_RE_ENROLLMENT';
+            persistFilters();
+            closeModal('reenrollWaveModal');
+            toast('Issued ' + selectedIds.length + ' K-12 re-enrollment agreement(s).', 'success');
+            renderAll();
+          } catch (err) {
+            toast('Failed to generate re-enrollment wave.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        document.querySelectorAll('[data-ai-prompt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var q = btn.getAttribute('data-ai-prompt');
+            document.getElementById('aiPromptInput').value = q;
+            document.getElementById('aiResponseBox').textContent = computeAiBrief(q);
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', { route: 'contracts-deposits', prompt: q });
+            }
+          });
+        });
+
+        document.getElementById('aiPromptForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = document.getElementById('aiPromptInput').value.trim();
+          if (!q) return;
+          document.getElementById('aiResponseBox').textContent = computeAiBrief(q);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', { route: 'contracts-deposits', prompt: q });
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('EDU_DECISION_CONTRACT_UPDATED', function () {
+            purgeSwrCache();
+            loadAllData();
+          });
+        }
+      }
+
+      loadPersistedFilters();
+      bindEvents();
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
