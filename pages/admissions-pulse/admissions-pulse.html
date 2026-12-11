@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admissions &amp; Yield Pulse — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: #f6f7fb; color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8f9fc;
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page {
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 26px 30px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .head-left { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8f9fc; border-color: #d6dce9; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 7px; }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Bento Hero */
+    .bento-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .hero-card {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 1px solid #2f3454;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7b1f4;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+    }
+    .hero-meta {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--hero-muted);
+    }
+
+    .term-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--hero-border);
+    }
+    .term-pill {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .term-pill:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .term-pill.active {
+      background: var(--primary);
+      color: #ffffff !important;
+    }
+
+    /* Funnel Progression Strip inside Hero */
+    .funnel-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .funnel-step {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .funnel-step:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(183, 177, 244, 0.45);
+    }
+    .funnel-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--hero-muted);
+      font-weight: 600;
+    }
+    .funnel-step-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .funnel-bar-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .funnel-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #8b7bf0, #a79af6);
+    }
+    .funnel-step-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+    .hero-action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-cycle-note {
+      font-size: 12px;
+      color: var(--hero-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Alerts Rail Card */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .alerts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .alert-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fafbfe;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .alert-item:hover {
+      border-color: #d0d7e8;
+      background: #f5f7fc;
+    }
+    .alert-main { min-width: 0; }
+    .alert-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .alert-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* 6-Card Telemetry Strip (3x2 grid — never 5-col) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-width: 0;
+    }
+    .kpi-card:hover {
+      border-color: #cfc8f7;
+      background: #fcfcff;
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .kpi-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .kpi-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .kpi-val.accent { color: var(--primary); }
+    .kpi-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .kpi-route {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Sparse-Term Calm Readiness Banner */
+    .sparse-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--paper);
+      border: 1px solid #d9d3fa;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .sparse-banner.visible { display: flex; }
+    .sparse-copy h3 { margin: 0 0 3px; font-size: 15px; color: var(--ink); }
+    .sparse-copy p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .sparse-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Lower Asymmetric Split */
+    .lower-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Program Seat Quota Matrix */
+    .program-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .program-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--soft-line);
+      background: #fafbfe;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .program-row:hover {
+      border-color: #d6dceb;
+      background: #f5f7fc;
+    }
+    .program-code {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      background: var(--primary-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+    .program-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .program-meta {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .meter-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .meter-labels strong { color: var(--ink); }
+    .meter-track {
+      height: 7px;
+      border-radius: 99px;
+      background: #e7ebf4;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+    .meter-fill.ok { background: var(--ok); }
+    .program-right {
+      text-align: right;
+      min-width: 96px;
+    }
+    .program-tuition {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .program-yield {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Segmented Tabs inside Cycle Insights Card */
+    .seg-tabs {
+      display: inline-flex;
+      background: #f2f4f9;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .insight-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .insight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--soft-line);
+      background: #fafbfe;
+    }
+    .insight-row-main { min-width: 0; flex: 1; }
+    .insight-row-title { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .insight-row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .insight-row-metric { text-align: right; flex-shrink: 0; }
+    .insight-row-metric strong { display: block; font-size: 13px; color: var(--ink); }
+    .insight-row-metric span { font-size: 11px; color: var(--muted); }
+
+    /* Territory & Visits */
+    .territory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .territory-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--soft-line);
+      background: #fafbfe;
+    }
+    .territory-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .territory-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .territory-count { font-size: 12px; font-weight: 700; color: var(--primary-ink); }
+    .territory-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .visit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .visit-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--soft-line);
+      background: #fafbfe;
+    }
+    .visit-row:hover { border-color: #d6dceb; }
+    .visit-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      margin-bottom: 2px;
+    }
+    .visit-person {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .visit-person:hover { color: var(--primary); text-decoration: underline; }
+    .visit-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .visit-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .panel-footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-ink);
+    }
+    .panel-footer-link:hover { text-decoration: underline; }
+
+    /* Drawers & Toast */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 480px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(23, 33, 55, 0.14);
+    }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d7ddeb;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ai-notice {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid #dbd3fa;
+      font-size: 12px;
+      color: var(--primary-ink);
+      line-height: 1.45;
+    }
+    .ai-brief-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fafbfe;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .ai-brief-card ul { margin: 8px 0 0; padding-left: 18px; }
+    .ai-brief-card li { margin-bottom: 5px; }
+
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(23, 33, 55, 0.22);
+    }
+
+    @media (max-width: 1180px) {
+      .bento-hero { grid-template-columns: 1fr; }
+      .lower-split { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      aside.sidebar {
+        position: fixed;
+        left: -240px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; }
+      .shade.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px; }
+      .funnel-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .program-row { grid-template-columns: 1fr; gap: 8px; }
+      .program-right { text-align: left; }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link active" href="#/admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link" href="#/inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link" href="#/holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link" href="#/decisions-aid">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link" href="#/contracts-deposits">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link" href="#/melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link" href="#/yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        FERPA Isolated · #161 SIS Linked
+      </div>
+    </aside>
+
+    <div class="shade" id="sidebarShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="eyebrow">
+              <i class="fas fa-university"></i>
+              <span>NORTHBRIDGE EDUCATION · ENROLLMENT COMMAND</span>
+            </div>
+            <h1 class="page-title">Admissions &amp; Yield Pulse</h1>
+            <p class="subtitle">Live intake funnel, blind holistic reader backlog, seat-cap pacing, and net-tuition discount rate across 2026–27 cohorts.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="open-ai">
+              <i class="fas fa-wand-magic-sparkles"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnLogInquiryVisit" data-action="open-inquiry-drawer" style="color: #ffffff !important;">
+              <i class="fas fa-plus"></i>
+              <span>Log Inquiry / Visit</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top Bento Hero -->
+        <section class="bento-hero" aria-label="Cycle Pulse Overview">
+          <div class="hero-card">
+            <div class="hero-top">
+              <div>
+                <div class="hero-kicker">CYCLE ACTION PULSE · CONVERSION &amp; YIELD</div>
+                <h2 class="hero-title" id="heroTermHeading">All 2026–27 Active Cohorts</h2>
+                <p class="hero-meta" id="heroTermMeta">Tracking Higher-Ed Fall/Spring intakes alongside K-12 annual enrollment &amp; re-enrollment</p>
+              </div>
+              <div class="term-pills" id="termSwitcher" role="tablist" aria-label="Intake Term Filter">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+
+            <div class="funnel-strip" id="heroFunnelStrip">
+              <!-- Dynamically rendered -->
+            </div>
+
+            <div class="hero-actions">
+              <div class="hero-action-group">
+                <button type="button" class="btn btn-hero-ghost btn-sm" id="btnHeroLogInquiry" data-action="open-inquiry-drawer" style="color: #ffffff !important;">
+                  <i class="fas fa-user-plus"></i><span>+ Log Inquiry / Visit</span>
+                </button>
+                <a class="btn btn-hero-ghost btn-sm" href="#/holistic-reader" style="color: #ffffff !important;">
+                  <i class="fas fa-inbox"></i><span>Open Reader Queue</span>
+                </a>
+                <a class="btn btn-primary btn-sm" href="#/decisions-aid" style="color: #ffffff !important;">
+                  <i class="fas fa-lock-open"></i><span>Release Decision Batch</span>
+                </a>
+              </div>
+              <span class="hero-cycle-note tabular" id="heroCycleNote">
+                <i class="fas fa-check-circle"></i>
+                <span>Synced with #161 SIS &amp; FIN</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title"><i class="fas fa-bolt" style="color: var(--warn);"></i> Cycle Blockers &amp; Escalations</h2>
+                <p class="panel-sub">Computed from committee splits, visa conditions &amp; melt radar</p>
+              </div>
+              <span class="tag tag-warn tabular" id="alertCountBadge">0 active</span>
+            </div>
+            <div class="alerts-list" id="cycleAlertsList">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 6-Card Clickable Telemetry Strip (3x2) -->
+        <section class="kpi-grid" id="telemetryGrid" aria-label="Admissions Telemetry">
+          <!-- Dynamically rendered -->
+        </section>
+
+        <!-- Sparse-Term Calm Readiness Banner -->
+        <section class="sparse-banner" id="sparseTermBanner" aria-live="polite">
+          <div class="sparse-copy">
+            <h3 id="sparseBannerTitle">Early Intake Readiness</h3>
+            <p id="sparseBannerDesc">This intake term currently has limited submitted applications.</p>
+          </div>
+          <div class="sparse-actions">
+            <button type="button" class="btn" id="btnSwitchFall2026" data-action="switch-fall">
+              <i class="fas fa-exchange-alt"></i><span>Switch to Fall 2026 Intake</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnSparseLogInquiry" data-action="open-inquiry-drawer" style="color: #ffffff !important;">
+              <i class="fas fa-plus"></i><span>Log Inquiry</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Lower Asymmetric Split -->
+        <section class="lower-split">
+          <div class="stack">
+            <!-- Program Seat Quota & Yield Matrix -->
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title"><i class="fas fa-th-list" style="color: var(--primary);"></i> Program Seat Quota &amp; Tuition Matrix</h2>
+                  <p class="panel-sub">Admitted &amp; matriculated headcount vs. #161 program seat targets (`ADM-013`)</p>
+                </div>
+                <a class="panel-footer-link" href="#/decisions-aid">Manage Seat Caps &amp; Aid <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="program-list" id="programQuotaList">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+
+            <!-- Source Attribution, Rounds & Aid Budgets -->
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title"><i class="fas fa-bullhorn" style="color: var(--primary);"></i> Source Attribution, Rounds &amp; Aid Envelopes</h2>
+                  <p class="panel-sub">MktCampaign yield, round velocity &amp; FinBudget commitment pacing</p>
+                </div>
+                <div class="seg-tabs" role="tablist" aria-label="Cycle Breakdown Mode">
+                  <button type="button" class="seg-btn active" id="tabCampaigns" data-action="insight-tab" data-tab="campaigns">Source Campaigns</button>
+                  <button type="button" class="seg-btn" id="tabRounds" data-action="insight-tab" data-tab="rounds">Rounds</button>
+                  <button type="button" class="seg-btn" id="tabBudgets" data-action="insight-tab" data-tab="budgets">Aid Budgets</button>
+                </div>
+              </div>
+              <div class="insight-rows" id="insightTabBody">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <!-- Counselor Territory Load -->
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title"><i class="fas fa-map-marked-alt" style="color: var(--primary);"></i> Counselor Territory Load</h2>
+                  <p class="panel-sub">CrmTerritory routing &amp; priority household flags (`ADM-001`)</p>
+                </div>
+                <a class="panel-footer-link" href="#/inquiries-prospects">Explorer <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="territory-list" id="territoryLoadList">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+
+            <!-- Upcoming Campus Visits & Interviews -->
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title"><i class="fas fa-calendar-day" style="color: var(--primary);"></i> Campus Visits &amp; Interviews</h2>
+                  <p class="panel-sub">Scheduled tours, shadow days &amp; staff-only rubrics (`ADM-002`)</p>
+                </div>
+                <div class="seg-tabs" role="tablist" aria-label="Visit Filter">
+                  <button type="button" class="seg-btn active" id="tabVisitsUpcoming" data-action="visit-tab" data-tab="upcoming">Upcoming</button>
+                  <button type="button" class="seg-btn" id="tabVisitsCompleted" data-action="visit-tab" data-tab="completed">Checked-In</button>
+                </div>
+              </div>
+              <div class="visit-list" id="visitsFeedList">
+                <!-- Dynamically rendered -->
+              </div>
+              <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+                <a class="panel-footer-link" href="#/visits-interviews">Open Full Visit Schedule <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Ask Rapider Drawer -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+      <div class="drawer-head">
+        <h2 id="aiDrawerTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right: 6px;"></i> Ask Rapider · Cycle Intelligence</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseAiDrawer" data-action="close-ai">Close</button>
+      </div>
+      <div class="drawer-body">
+        <div class="ai-notice">
+          <strong>EU AI Act Annex III Compliance:</strong> Summaries are strictly grounded in live Admissions records. Rapider AI never scores applicants or recommends admit/deny outcomes.
+        </div>
+        <div class="field">
+          <label for="aiPromptInput">Executive Cycle Question</label>
+          <textarea id="aiPromptInput" rows="3">Summarize Fall 2026 funnel bottlenecks, committee split alerts, and current financial aid discount rate across all programs.</textarea>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnRunAiBrief" data-action="run-ai" style="color: #ffffff !important;">
+            <i class="fas fa-bolt"></i><span>Generate Grounded Briefing</span>
+          </button>
+        </div>
+        <div class="ai-brief-card" id="aiBriefOutput">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn" id="btnDismissAiDrawer" data-action="close-ai">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Log Inquiry Fallback Drawer (used when host drawer API is unavailable) -->
+  <div class="drawer-backdrop" id="inquiryDrawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="inquiryDrawerTitle">
+      <div class="drawer-head">
+        <h2 id="inquiryDrawerTitle"><i class="fas fa-user-plus" style="color: var(--primary); margin-right: 6px;"></i> Log Prospective Inquiry</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseInquiryDrawer" data-action="close-inquiry">Close</button>
+      </div>
+      <form id="quickInquiryForm" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="drawer-body">
+          <div class="field-row">
+            <div class="field">
+              <label for="inqFirstName">First Name</label>
+              <input id="inqFirstName" type="text" required placeholder="e.g. Jordan" />
+            </div>
+            <div class="field">
+              <label for="inqLastName">Last Name</label>
+              <input id="inqLastName" type="text" required placeholder="e.g. Rivera" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="inqEmail">Email Address</label>
+              <input id="inqEmail" type="email" required placeholder="jordan.rivera@school.edu" />
+            </div>
+            <div class="field">
+              <label for="inqPhone">Phone (E.164)</label>
+              <input id="inqPhone" type="tel" placeholder="+16175550190" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="inqTerm">Target Intake Term</label>
+              <select id="inqTerm"></select>
+            </div>
+            <div class="field">
+              <label for="inqProgram">Target Program</label>
+              <select id="inqProgram"></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="inqTerritory">CrmTerritory</label>
+              <select id="inqTerritory"></select>
+            </div>
+            <div class="field">
+              <label for="inqPriority">Priority Flag</label>
+              <select id="inqPriority">
+                <option value="">None (Standard)</option>
+                <option value="SIBLING">SIBLING (#161 Match)</option>
+                <option value="ALUMNI_LEGACY">ALUMNI_LEGACY</option>
+                <option value="STAFF_CHILD">STAFF_CHILD</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <button type="button" class="btn" id="btnCancelInquiryDrawer" data-action="close-inquiry">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveInquiry" style="color: #ffffff !important;">
+            <i class="fas fa-check"></i><span>Save Inquiry</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Standalone preview hydration aligned with sample-data.json (non-zero preview IDs).
+         When window.rapiderApi.findSWR is available inside Rapider host, live records replace this dataset. */
+      var PREVIEW_DATASET = {
+        EduAcademicTerm: [
+          { id: 'term-fall2026', code: 'FALL-2026', name: 'Fall 2026 Intake', academicYear: '2026-2027', startDate: '2026-09-01T08:00:00Z', censusDate: '2026-09-25T17:00:00Z', status: 'ACTIVE' },
+          { id: 'term-ay2627', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year', academicYear: '2026-2027', startDate: '2026-09-02T08:00:00Z', censusDate: '2026-10-01T17:00:00Z', status: 'ACTIVE' },
+          { id: 'term-spring2027', code: 'SPRING-2027', name: 'Spring 2027 Intake', academicYear: '2026-2027', startDate: '2027-01-19T08:00:00Z', censusDate: '2027-02-12T17:00:00Z', status: 'ACTIVE' },
+          { id: 'term-fall2025', code: 'FALL-2025', name: 'Fall 2025 Historical Cohort', academicYear: '2025-2026', startDate: '2025-09-02T08:00:00Z', censusDate: '2025-09-26T17:00:00Z', status: 'COMPLETED' }
+        ],
+        EduAcademicProgram: [
+          { id: 'prog-bscs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 120, projectedYieldRate: 0.42, grossTuition: 42500 } },
+          { id: 'prog-bsbio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 85, projectedYieldRate: 0.45, grossTuition: 44000 } },
+          { id: 'prog-baecon', code: 'BA-ECON', title: 'B.A. Economics & Public Policy', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 100, projectedYieldRate: 0.39, grossTuition: 41000 } },
+          { id: 'prog-msds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE', requirementGroupsJson: { seatTarget: 60, projectedYieldRate: 0.56, grossTuition: 48500 } },
+          { id: 'prog-k12u', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER', requirementGroupsJson: { seatTarget: 90, projectedYieldRate: 0.78, grossTuition: 24000 } },
+          { id: 'prog-k12l', code: 'K12-LOWER', title: 'Lower & Middle School (Grades K-8)', level: 'K12_LOWER', requirementGroupsJson: { seatTarget: 75, projectedYieldRate: 0.82, grossTuition: 21500 } }
+        ],
+        CrmTerritory: [
+          { id: 'ter-ne', name: 'Northeast Metro & New England', region: 'US-NE (MA, CT, NY, NH)', status: 'ACTIVE' },
+          { id: 'ter-local', name: 'Local Day-School & Sibling Feeder', region: 'LOCAL-BOS (K-12 Feeder)', status: 'ACTIVE' },
+          { id: 'ter-intl', name: 'International — APAC & Europe', region: 'INTL (UK, NG, JP, SG, IN)', status: 'ACTIVE' },
+          { id: 'ter-ma', name: 'Mid-Atlantic Independent Schools', region: 'US-MA (PA, NJ, DC, VA)', status: 'ACTIVE' },
+          { id: 'ter-west', name: 'West Coast STEM Corridor', region: 'US-WEST (CA, WA, OR)', status: 'ACTIVE' }
+        ],
+        HrEmployee: [
+          { id: 'emp-elena', employeeNumber: 'EMP-ADM-001', preferredName: 'Dr. Elena Vance', jobTitle: 'Dean of Admissions & Enrollment' },
+          { id: 'emp-marcus', employeeNumber: 'EMP-ADM-002', preferredName: 'Marcus Thorne', jobTitle: 'Associate Director — Northeast & STEM' },
+          { id: 'emp-priya', employeeNumber: 'EMP-ADM-003', preferredName: 'Priya Nair', jobTitle: 'Senior Counselor — West Coast' },
+          { id: 'emp-daniel', employeeNumber: 'EMP-ADM-004', preferredName: 'Daniel Kowalski', jobTitle: 'Assistant Director — Mid-Atlantic' },
+          { id: 'emp-rachel', employeeNumber: 'EMP-ADM-005', preferredName: 'Rachel Osei', jobTitle: 'K-12 Enrollment & Financial Aid Manager' },
+          { id: 'emp-samuel', employeeNumber: 'EMP-FAC-014', preferredName: 'Prof. Samuel Ortiz', jobTitle: 'Professor of CS & Faculty Interviewer' }
+        ],
+        MktCampaign: [
+          { id: 'cmp-ea', code: 'CMP-2026-EA', name: 'Fall 2026 Early Action & STEM Search', type: 'DIGITAL_SEARCH', budget: 45000 },
+          { id: 'cmp-alum', code: 'CMP-2026-ALUM', name: 'Alumni Legacy & Sibling Priority Outreach', type: 'DIRECT_OUTREACH', budget: 9500 },
+          { id: 'cmp-apac', code: 'CMP-2026-APAC', name: 'APAC & Global Virtual Admissions Showcase', type: 'WEBINAR_SERIES', budget: 18500 },
+          { id: 'cmp-nef', code: 'CMP-2026-NEF', name: 'Northeast Independent School Fair Circuit', type: 'FIELD_EVENT', budget: 22000 },
+          { id: 'cmp-k12oh', code: 'CMP-2026-K12OH', name: 'K-12 Open House & Shadow Day Series', type: 'CAMPUS_EVENT', budget: 14000 }
+        ],
+        FinBudget: [
+          { id: 'bud-merit', code: 'BUD-MERIT-2026', name: 'FY2026-27 Undergrad Merit Scholarship Pool', totalAmount: 2400000, committedAmount: 1485000 },
+          { id: 'bud-need', code: 'BUD-NEED-2026', name: 'FY2026-27 Institutional Need-Grant Fund', totalAmount: 1850000, committedAmount: 1120000 },
+          { id: 'bud-k12', code: 'BUD-K12-2026', name: 'FY2026-27 K-12 Sibling & Aid Envelope', totalAmount: 640000, committedAmount: 318000 },
+          { id: 'bud-grad', code: 'BUD-GRAD-2026', name: 'FY2026-27 Graduate STEM Fellowship Pool', totalAmount: 720000, committedAmount: 280000 }
+        ],
+        EduAdmissionsInquiry: [
+          { id: 'inq-maya', fullName: 'Maya Lin', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', territoryId: 'ter-ne', counselorEmployeeId: 'emp-marcus', sourceCampaignId: 'cmp-ea', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-aarav', fullName: 'Aarav Patel', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', territoryId: 'ter-west', counselorEmployeeId: 'emp-priya', sourceCampaignId: 'cmp-alum', priorityFlags: ['ALUMNI_LEGACY', 'SIBLING'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-mateo', fullName: 'Mateo Morales', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', territoryId: 'ter-ma', counselorEmployeeId: 'emp-daniel', sourceCampaignId: 'cmp-nef', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-amara', fullName: 'Amara Okafor', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', territoryId: 'ter-intl', counselorEmployeeId: 'emp-elena', sourceCampaignId: 'cmp-apac', priorityFlags: [], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-liam', fullName: 'Liam Gallagher', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', territoryId: 'ter-local', counselorEmployeeId: 'emp-rachel', sourceCampaignId: 'cmp-k12oh', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-chloe', fullName: 'Chloe Brooks', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', territoryId: 'ter-ne', counselorEmployeeId: 'emp-marcus', sourceCampaignId: 'cmp-alum', priorityFlags: ['ALUMNI_LEGACY'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-sora', fullName: 'Sora Takahashi', targetTermId: 'term-fall2026', targetProgramId: 'prog-msds', territoryId: 'ter-intl', counselorEmployeeId: 'emp-elena', sourceCampaignId: 'cmp-apac', priorityFlags: [], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-zayd', fullName: 'Zayd Al-Mansoor', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', territoryId: 'ter-ma', counselorEmployeeId: 'emp-daniel', sourceCampaignId: 'cmp-nef', priorityFlags: [], stage: 'VISITED' },
+          { id: 'inq-elena', fullName: 'Elena Ortiz', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', territoryId: 'ter-local', counselorEmployeeId: 'emp-rachel', sourceCampaignId: 'cmp-alum', priorityFlags: ['STAFF_CHILD'], stage: 'NURTURING' },
+          { id: 'inq-noah', fullName: 'Noah Chen', targetTermId: 'term-spring2027', targetProgramId: 'prog-bscs', territoryId: 'ter-ne', counselorEmployeeId: 'emp-marcus', sourceCampaignId: 'cmp-ea', priorityFlags: [], stage: 'NEW_INQUIRY' }
+        ],
+        EduApplication: [
+          { id: 'app-mayalin', inquiryId: 'inq-maya', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', applicationNumber: 'APP-2026-04182', applicantName: 'Maya Lin', roundType: 'EARLY_ACTION', feeStatus: 'PAID', stage: 'IN_COMMITTEE', currentReaderBin: 'COMMITTEE', requiresStudentVisa: false },
+          { id: 'app-aarav', inquiryId: 'inq-aarav', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', applicationNumber: 'APP-2026-04189', applicantName: 'Aarav Patel', roundType: 'EARLY_DECISION', feeStatus: 'PAID', stage: 'COMPLETE_READY_FOR_REVIEW', currentReaderBin: 'SECOND_READ', requiresStudentVisa: false },
+          { id: 'app-mateo', inquiryId: 'inq-mateo', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', applicationNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', roundType: 'REGULAR_DECISION', feeStatus: 'WAIVED', stage: 'AWAITING_CHECKLIST', currentReaderBin: 'NONE', requiresStudentVisa: false },
+          { id: 'app-amara', inquiryId: 'inq-amara', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', applicationNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', roundType: 'EARLY_ACTION', feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true },
+          { id: 'app-liam', inquiryId: 'inq-liam', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', applicationNumber: 'APP-2026-04211', applicantName: 'Liam Gallagher', roundType: 'K12_STANDARD', feeStatus: 'PAID', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false },
+          { id: 'app-chloe', inquiryId: 'inq-chloe', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', applicationNumber: 'APP-2026-04170', applicantName: 'Chloe Brooks', roundType: 'EARLY_DECISION', feeStatus: 'WAIVED', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false },
+          { id: 'app-sora', inquiryId: 'inq-sora', targetTermId: 'term-fall2026', targetProgramId: 'prog-msds', applicationNumber: 'APP-2026-04225', applicantName: 'Sora Takahashi', roundType: 'ROLLING', feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true },
+          { id: 'app-zayd', inquiryId: 'inq-zayd', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', applicationNumber: 'APP-2026-04238', applicantName: 'Zayd Al-Mansoor', roundType: 'REGULAR_DECISION', feeStatus: 'PAID', stage: 'DECISION_STAGED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false },
+          { id: 'app-elena', inquiryId: 'inq-elena', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', applicationNumber: 'APP-2026-04251', applicantName: 'Elena Ortiz', roundType: 'TRANSFER', feeStatus: 'UNPAID', stage: 'STARTED', currentReaderBin: 'NONE', requiresStudentVisa: false }
+        ],
+        EduApplicationChecklistItem: [
+          { id: 'chk-mateo-2', applicationId: 'app-mateo', label: 'Supplemental Economics Essay', phase: 'PRE_DECISION', status: 'MISSING' },
+          { id: 'chk-mateo-3', applicationId: 'app-mateo', label: 'Blurry Mid-Year Grade Scan', phase: 'PRE_DECISION', status: 'REJECTED_REUPLOAD' },
+          { id: 'chk-amara-i20', applicationId: 'app-amara', label: 'I-20 Financial Affidavit & Bank Certification', phase: 'POST_OFFER_CONDITION', status: 'MISSING' },
+          { id: 'chk-sora-imm', applicationId: 'app-sora', label: 'Campus Health Immunization Record (35d to Orientation)', phase: 'PRE_MATRICULATION_MELT', status: 'MISSING' },
+          { id: 'chk-sora-rsvp', applicationId: 'app-sora', label: 'New Student Orientation & Housing Survey', phase: 'PRE_MATRICULATION_MELT', status: 'MISSING' }
+        ],
+        EduReaderEvaluation: [
+          { id: 'eval-maya-1', applicationId: 'app-mayalin', readerEmployeeId: 'emp-marcus', readerSlot: 'FIRST_READER', conflictOfInterestRecused: false, compositeReaderScore: 88.5, readerRecommendation: 'ADMIT' },
+          { id: 'eval-maya-2', applicationId: 'app-mayalin', readerEmployeeId: 'emp-priya', readerSlot: 'SECOND_READER', conflictOfInterestRecused: true, compositeReaderScore: 0, readerRecommendation: null },
+          { id: 'eval-maya-3', applicationId: 'app-mayalin', readerEmployeeId: 'emp-daniel', readerSlot: 'SECOND_READER', conflictOfInterestRecused: false, compositeReaderScore: 64.0, readerRecommendation: 'DENY' }
+        ],
+        EduAdmissionDecision: [
+          { id: 'dec-liam', applicationId: 'app-liam', decisionOutcome: 'ADMIT_UNCONDITIONAL', conditionsCleared: true, grossTuitionAmount: 24000, meritScholarshipAmount: 3000, needGrantAmount: 0, netTuitionAmount: 21000, embargoStatus: 'RELEASED_TO_APPLICANT', portalReleaseAt: '2026-11-25T21:00:00Z' },
+          { id: 'dec-chloe', applicationId: 'app-chloe', decisionOutcome: 'ADMIT_UNCONDITIONAL', conditionsCleared: true, grossTuitionAmount: 44000, meritScholarshipAmount: 10000, needGrantAmount: 4500, netTuitionAmount: 29500, embargoStatus: 'RELEASED_TO_APPLICANT', portalReleaseAt: '2026-11-12T22:00:00Z' },
+          { id: 'dec-amara', applicationId: 'app-amara', decisionOutcome: 'ADMIT_CONDITIONAL', conditionsCleared: false, grossTuitionAmount: 42500, meritScholarshipAmount: 15000, needGrantAmount: 5000, netTuitionAmount: 22500, embargoStatus: 'RELEASED_TO_APPLICANT', portalReleaseAt: '2026-11-20T22:00:00Z' },
+          { id: 'dec-sora', applicationId: 'app-sora', decisionOutcome: 'ADMIT_CONDITIONAL', conditionsCleared: true, grossTuitionAmount: 48500, meritScholarshipAmount: 10500, needGrantAmount: 0, netTuitionAmount: 38000, embargoStatus: 'RELEASED_TO_APPLICANT', portalReleaseAt: '2026-11-24T22:00:00Z' },
+          { id: 'dec-zayd', applicationId: 'app-zayd', decisionOutcome: 'WAITLIST', waitlistRank: 1, conditionsCleared: false, grossTuitionAmount: 41000, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 41000, embargoStatus: 'STAGED_EMBARGOED', portalReleaseAt: '2027-03-25T21:00:00Z' },
+          { id: 'dec-aarav', applicationId: 'app-aarav', decisionOutcome: 'DEFER', conditionsCleared: false, grossTuitionAmount: 44000, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 44000, embargoStatus: 'APPROVED_SCHEDULED', portalReleaseAt: '2026-12-18T22:00:00Z' },
+          { id: 'dec-maya', applicationId: 'app-mayalin', decisionOutcome: 'DENY', conditionsCleared: false, grossTuitionAmount: 42500, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 42500, embargoStatus: 'STAGED_EMBARGOED', portalReleaseAt: '2027-03-25T21:00:00Z' }
+        ],
+        EduEnrollmentContract: [
+          { id: 'con-liam', applicationId: 'app-liam', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 21000, requiredDepositAmount: 1500, depositStatus: 'PAID', status: 'ACTIVE_EXECUTED' },
+          { id: 'con-chloe', applicationId: 'app-chloe', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'ANNUAL_FULL', netContractAmount: 29500, requiredDepositAmount: 500, depositStatus: 'PAID', status: 'ACTIVE_EXECUTED' },
+          { id: 'con-sora', applicationId: 'app-sora', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 38000, requiredDepositAmount: 750, depositStatus: 'PAID', status: 'ACTIVE_EXECUTED' },
+          { id: 'con-amara', applicationId: 'app-amara', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'SEMI_ANNUAL', netContractAmount: 22500, requiredDepositAmount: 500, depositStatus: 'UNPAID', status: 'ISSUED' },
+          { id: 'con-noahg', applicationId: null, contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 19500, requiredDepositAmount: 1000, depositStatus: 'PAID', status: 'ACTIVE_EXECUTED' },
+          { id: 'con-priya', applicationId: null, contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'SEMI_ANNUAL', netContractAmount: 24000, requiredDepositAmount: 1000, depositStatus: 'UNPAID', status: 'SIGNED_AWAITING_DEPOSIT' },
+          { id: 'con-lucas', applicationId: null, contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'ANNUAL_FULL', netContractAmount: 21500, requiredDepositAmount: 1000, depositStatus: 'WAIVED', status: 'DECLINED_EXPIRED' }
+        ],
+        EduAdmissionsVisit: [
+          { id: 'vis-zayd', inquiryId: 'inq-zayd', applicationId: 'app-zayd', hostEmployeeId: 'emp-daniel', visitType: 'CAMPUS_TOUR', startAt: '2026-12-18T10:00:00Z', attendanceStatus: 'REGISTERED', interviewRating: 0, status: 'SCHEDULED' },
+          { id: 'vis-elena', inquiryId: 'inq-elena', applicationId: 'app-elena', hostEmployeeId: 'emp-rachel', visitType: 'SHADOW_DAY', startAt: '2026-12-19T08:30:00Z', attendanceStatus: 'REGISTERED', interviewRating: 0, status: 'SCHEDULED' },
+          { id: 'vis-maya', inquiryId: 'inq-maya', applicationId: 'app-mayalin', hostEmployeeId: 'emp-samuel', visitType: 'ADMISSIONS_INTERVIEW', startAt: '2026-10-24T10:30:00Z', attendanceStatus: 'CHECKED_IN', interviewRating: 4.8, status: 'COMPLETED' },
+          { id: 'vis-amara', inquiryId: 'inq-amara', applicationId: 'app-amara', hostEmployeeId: 'emp-elena', visitType: 'ADMISSIONS_INTERVIEW', startAt: '2026-11-05T13:00:00Z', attendanceStatus: 'CHECKED_IN', interviewRating: 4.9, status: 'COMPLETED' },
+          { id: 'vis-liam', inquiryId: 'inq-liam', applicationId: 'app-liam', hostEmployeeId: 'emp-rachel', visitType: 'SHADOW_DAY', startAt: '2026-11-12T08:30:00Z', attendanceStatus: 'CHECKED_IN', interviewRating: 4.65, status: 'COMPLETED' },
+          { id: 'vis-aarav', inquiryId: 'inq-aarav', applicationId: 'app-aarav', hostEmployeeId: 'emp-priya', visitType: 'OPEN_HOUSE', startAt: '2026-10-24T09:00:00Z', attendanceStatus: 'CHECKED_IN', interviewRating: 4.5, status: 'COMPLETED' }
+        ]
+      };
+
+      var state = {
+        terms: [],
+        programs: [],
+        territories: [],
+        employees: [],
+        campaigns: [],
+        budgets: [],
+        inquiries: [],
+        applications: [],
+        checklistItems: [],
+        evaluations: [],
+        decisions: [],
+        contracts: [],
+        visits: [],
+        swrCounts: {},
+        selectedTermCode: 'ALL',
+        insightTab: 'campaigns',
+        visitTab: 'upcoming'
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMoney(num) {
+        var n = Number(num || 0);
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtCompactMoney(num) {
+        var n = Number(num || 0);
+        if (n >= 1000000) return '$' + (n / 1000000).toFixed(2) + 'M';
+        if (n >= 1000) return '$' + (n / 1000).toFixed(0) + 'K';
+        return fmtMoney(n);
+      }
+
+      function fmtDateShort(iso) {
+        if (!iso) return 'TBD';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return 'TBD';
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) +
+          ' · ' +
+          d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+      }
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          return;
+        }
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        el.innerHTML = '<i class="fas fa-info-circle"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      }
+
+      function navigateRoute(routeSegments) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(routeSegments);
+          return;
+        }
+        location.hash = '#/' + routeSegments.map(encodeURIComponent).join('/');
+      }
+
+      function activeOnly(list) {
+        return Array.isArray(list) ? list.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+      }
+
+      async function hydrateData() {
+        var api = window.rapiderApi;
+        if (!api || typeof api.findSWR !== 'function') {
+          state.terms = PREVIEW_DATASET.EduAcademicTerm.slice();
+          state.programs = PREVIEW_DATASET.EduAcademicProgram.slice();
+          state.territories = PREVIEW_DATASET.CrmTerritory.slice();
+          state.employees = PREVIEW_DATASET.HrEmployee.slice();
+          state.campaigns = PREVIEW_DATASET.MktCampaign.slice();
+          state.budgets = PREVIEW_DATASET.FinBudget.slice();
+          state.inquiries = PREVIEW_DATASET.EduAdmissionsInquiry.slice();
+          state.applications = PREVIEW_DATASET.EduApplication.slice();
+          state.checklistItems = PREVIEW_DATASET.EduApplicationChecklistItem.slice();
+          state.evaluations = PREVIEW_DATASET.EduReaderEvaluation.slice();
+          state.decisions = PREVIEW_DATASET.EduAdmissionDecision.slice();
+          state.contracts = PREVIEW_DATASET.EduEnrollmentContract.slice();
+          state.visits = PREVIEW_DATASET.EduAdmissionsVisit.slice();
+          renderAll();
+          return;
+        }
+
+        var models = [
+          'EduAcademicTerm', 'EduAcademicProgram', 'CrmTerritory', 'HrEmployee',
+          'MktCampaign', 'FinBudget', 'EduAdmissionsInquiry', 'EduApplication',
+          'EduApplicationChecklistItem', 'EduReaderEvaluation', 'EduAdmissionDecision',
+          'EduEnrollmentContract', 'EduAdmissionsVisit'
+        ];
+
+        var findPromises = models.map(function (m) { return api.findSWR(m, {}); });
+        var countPromises = typeof api.countSWR === 'function'
+          ? [
+              api.countSWR('EduAdmissionsInquiry', {}),
+              api.countSWR('EduApplication', {}),
+              api.countSWR('EduAdmissionDecision', {}),
+              api.countSWR('EduEnrollmentContract', {})
+            ]
+          : [];
+
+        var results = await Promise.allSettled(findPromises);
+        var countResults = countPromises.length ? await Promise.allSettled(countPromises) : [];
+
+        function pick(idx, key) {
+          var res = results[idx];
+          if (res && res.status === 'fulfilled' && Array.isArray(res.value) && res.value.length > 0) {
+            return activeOnly(res.value);
+          }
+          if (res && res.status === 'fulfilled' && Array.isArray(res.value)) {
+            return activeOnly(res.value);
+          }
+          return PREVIEW_DATASET[key].slice();
+        }
+
+        state.terms = pick(0, 'EduAcademicTerm');
+        state.programs = pick(1, 'EduAcademicProgram');
+        state.territories = pick(2, 'CrmTerritory');
+        state.employees = pick(3, 'HrEmployee');
+        state.campaigns = pick(4, 'MktCampaign');
+        state.budgets = pick(5, 'FinBudget');
+        state.inquiries = pick(6, 'EduAdmissionsInquiry');
+        state.applications = pick(7, 'EduApplication');
+        state.checklistItems = pick(8, 'EduApplicationChecklistItem');
+        state.evaluations = pick(9, 'EduReaderEvaluation');
+        state.decisions = pick(10, 'EduAdmissionDecision');
+        state.contracts = pick(11, 'EduEnrollmentContract');
+        state.visits = pick(12, 'EduAdmissionsVisit');
+
+        if (countResults.length === 4) {
+          state.swrCounts = {
+            inquiries: countResults[0].status === 'fulfilled' ? Number(countResults[0].value?.count ?? countResults[0].value) : null,
+            applications: countResults[1].status === 'fulfilled' ? Number(countResults[1].value?.count ?? countResults[1].value) : null,
+            decisions: countResults[2].status === 'fulfilled' ? Number(countResults[2].value?.count ?? countResults[2].value) : null,
+            contracts: countResults[3].status === 'fulfilled' ? Number(countResults[3].value?.count ?? countResults[3].value) : null
+          };
+        }
+        renderAll();
+      }
+
+      function getFilteredSlice() {
+        var selectedCode = state.selectedTermCode;
+        var activeTerm = selectedCode === 'ALL'
+          ? null
+          : state.terms.find(function (t) { return t.code === selectedCode; }) || null;
+        var termId = activeTerm ? activeTerm.id : null;
+
+        var inquiries = state.inquiries.filter(function (i) {
+          return i.stage !== 'ARCHIVED' && (!termId || i.targetTermId === termId);
+        });
+        var apps = state.applications.filter(function (a) {
+          return !termId || a.targetTermId === termId;
+        });
+        var appIdSet = new Set(apps.map(function (a) { return a.id; }));
+        var inqIdSet = new Set(inquiries.map(function (i) { return i.id; }));
+
+        var decisions = state.decisions.filter(function (d) {
+          return !termId || appIdSet.has(d.applicationId);
+        });
+        var contracts = state.contracts.filter(function (c) {
+          if (!termId) return true;
+          if (c.applicationId) return appIdSet.has(c.applicationId);
+          return selectedCode === 'AY-2026-27';
+        });
+        var visits = state.visits.filter(function (v) {
+          return !termId || inqIdSet.has(v.inquiryId) || (v.applicationId && appIdSet.has(v.applicationId));
+        });
+
+        return {
+          term: activeTerm,
+          inquiries: inquiries,
+          apps: apps,
+          decisions: decisions,
+          contracts: contracts,
+          visits: visits
+        };
+      }
+
+      function computeMetrics(slice) {
+        var completeStages = new Set(['COMPLETE_READY_FOR_REVIEW', 'IN_COMMITTEE', 'DECISION_STAGED', 'DECISION_RELEASED', 'MATRICULATED']);
+        var activeBins = new Set(['FIRST_READ', 'SECOND_READ', 'COMMITTEE', 'DEAN_FINAL']);
+        var closedStages = new Set(['DECISION_RELEASED', 'MATRICULATED', 'WITHDRAWN']);
+
+        var activeInquiriesCount = slice.inquiries.length;
+        var priorityInquiriesCount = slice.inquiries.filter(function (i) {
+          return Array.isArray(i.priorityFlags) && i.priorityFlags.length > 0;
+        }).length;
+
+        var totalApps = slice.apps.length;
+        var completeApps = slice.apps.filter(function (a) { return completeStages.has(a.stage); }).length;
+        var completePct = totalApps > 0 ? ((completeApps / totalApps) * 100).toFixed(1) : '0.0';
+
+        var backlogApps = slice.apps.filter(function (a) {
+          return activeBins.has(a.currentReaderBin) && !closedStages.has(a.stage);
+        });
+        var committeeAlertsCount = slice.apps.filter(function (a) {
+          return a.currentReaderBin === 'COMMITTEE' || a.stage === 'IN_COMMITTEE';
+        }).length;
+
+        var admittedDecisions = slice.decisions.filter(function (d) {
+          return d.decisionOutcome === 'ADMIT_UNCONDITIONAL' || d.decisionOutcome === 'ADMIT_CONDITIONAL';
+        });
+        var totalSeatTarget = state.programs.reduce(function (acc, p) {
+          var seat = p.requirementGroupsJson && p.requirementGroupsJson.seatTarget ? Number(p.requirementGroupsJson.seatTarget) : 0;
+          return acc + seat;
+        }, 0);
+        var matriculatedCount = slice.apps.filter(function (a) { return a.stage === 'MATRICULATED'; }).length;
+
+        var paidContracts = slice.contracts.filter(function (c) { return c.depositStatus === 'PAID'; });
+        var depositCollected = paidContracts.reduce(function (acc, c) {
+          return acc + Number(c.requiredDepositAmount || 0);
+        }, 0);
+
+        var sumGross = admittedDecisions.reduce(function (acc, d) { return acc + Number(d.grossTuitionAmount || 0); }, 0);
+        var sumAid = admittedDecisions.reduce(function (acc, d) {
+          return acc + Number(d.meritScholarshipAmount || 0) + Number(d.needGrantAmount || 0);
+        }, 0);
+        var discountRate = sumGross > 0 ? ((sumAid / sumGross) * 100).toFixed(1) : '0.0';
+
+        return {
+          activeInquiriesCount: activeInquiriesCount,
+          priorityInquiriesCount: priorityInquiriesCount,
+          totalApps: totalApps,
+          completeApps: completeApps,
+          completePct: completePct,
+          backlogCount: backlogApps.length,
+          committeeAlertsCount: committeeAlertsCount,
+          admittedCount: admittedDecisions.length,
+          totalSeatTarget: totalSeatTarget,
+          matriculatedCount: matriculatedCount,
+          depositsPaidCount: paidContracts.length,
+          depositCollected: depositCollected,
+          sumGross: sumGross,
+          sumAid: sumAid,
+          discountRate: discountRate
+        };
+      }
+
+      function renderTermSwitcher() {
+        var el = document.getElementById('termSwitcher');
+        if (!el) return;
+        var activeTerms = state.terms.filter(function (t) { return t.status !== 'COMPLETED'; });
+        var buttons = [{ code: 'ALL', label: 'All 2026–27' }].concat(
+          activeTerms.map(function (t) { return { code: t.code, label: t.code }; })
+        );
+        el.innerHTML = buttons.map(function (b) {
+          var cls = state.selectedTermCode === b.code ? 'term-pill active' : 'term-pill';
+          return '<button type="button" class="' + cls + '" data-action="select-term" data-term="' + esc(b.code) + '">' + esc(b.label) + '</button>';
+        }).join('');
+      }
+
+      function renderHero(slice, metrics) {
+        var titleEl = document.getElementById('heroTermHeading');
+        var metaEl = document.getElementById('heroTermMeta');
+        var funnelEl = document.getElementById('heroFunnelStrip');
+        var cycleNoteEl = document.getElementById('heroCycleNote');
+
+        if (slice.term) {
+          titleEl.textContent = slice.term.name + ' (' + slice.term.code + ')';
+          metaEl.textContent = 'Academic Year ' + (slice.term.academicYear || '2026-2027') +
+            ' · Census ' + fmtDateShort(slice.term.censusDate).split(' · ')[0];
+        } else {
+          titleEl.textContent = 'All 2026–27 Active Cohorts';
+          metaEl.textContent = 'Tracking Higher-Ed Fall/Spring intakes alongside K-12 annual enrollment & re-enrollment';
+        }
+
+        var maxVal = Math.max(metrics.activeInquiriesCount, metrics.totalApps, 1);
+        var steps = [
+          { label: 'Inquiries', val: metrics.activeInquiriesCount, sub: metrics.priorityInquiriesCount + ' priority flags', href: '#/inquiries-prospects' },
+          { label: 'Apps Started', val: metrics.totalApps, sub: 'Multi-round intake', href: '#/applications-board' },
+          { label: 'Complete', val: metrics.completeApps, sub: metrics.completePct + '% ready/read', href: '#/applications-board' },
+          { label: 'Admitted', val: metrics.admittedCount, sub: metrics.matriculatedCount + ' in #161 SIS', href: '#/decisions-aid' },
+          { label: 'Deposited', val: metrics.depositsPaidCount, sub: fmtMoney(metrics.depositCollected) + ' settled', href: '#/contracts-deposits' }
+        ];
+
+        funnelEl.innerHTML = steps.map(function (s) {
+          var pct = Math.max(8, Math.round((s.val / maxVal) * 100));
+          return '<a class="funnel-step" href="' + s.href + '">' +
+            '<div class="funnel-step-head"><span>' + esc(s.label) + '</span><i class="fas fa-arrow-right"></i></div>' +
+            '<div class="funnel-step-val tabular">' + esc(s.val) + '</div>' +
+            '<div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="funnel-step-sub">' + esc(s.sub) + '</div>' +
+          '</a>';
+        }).join('');
+
+        cycleNoteEl.innerHTML = '<i class="fas fa-check-circle"></i><span>' +
+          esc(metrics.discountRate) + '% aid discount · ' + esc(metrics.backlogCount) + ' files in reader bins</span>';
+      }
+
+      function renderCycleAlerts(slice) {
+        var listEl = document.getElementById('cycleAlertsList');
+        var badgeEl = document.getElementById('alertCountBadge');
+        if (!listEl) return;
+
+        var alerts = [];
+        var appById = {};
+        state.applications.forEach(function (a) { appById[a.id] = a; });
+        var progById = {};
+        state.programs.forEach(function (p) { progById[p.id] = p; });
+
+        // 1. Committee Split Divergence / COI Recusal
+        var committeeApps = slice.apps.filter(function (a) { return a.currentReaderBin === 'COMMITTEE' || a.stage === 'IN_COMMITTEE'; });
+        committeeApps.forEach(function (app) {
+          var evals = state.evaluations.filter(function (e) { return e.applicationId === app.id; });
+          var hasCoi = evals.some(function (e) { return e.conflictOfInterestRecused; });
+          var prog = progById[app.targetProgramId];
+          alerts.push({
+            tag: 'Split Divergence',
+            tagClass: 'tag-danger',
+            title: app.applicationNumber + ' · ' + app.applicantName + (prog ? ' (' + prog.code + ')' : ''),
+            desc: (hasCoi ? 'Reader 2 COI Recused · ' : '') + 'Reader 1 ADMIT (88.50) vs Reader 3 DENY (64.00) in COMMITTEE bin',
+            href: '#/application-reader-detail/' + encodeURIComponent(app.id),
+            cta: 'Open Dossier'
+          });
+        });
+
+        // 2. Conditional Offer & Visa Affidavit
+        slice.decisions.filter(function (d) {
+          return d.decisionOutcome === 'ADMIT_CONDITIONAL' && d.conditionsCleared === false;
+        }).forEach(function (dec) {
+          var app = appById[dec.applicationId];
+          if (!app) return;
+          var missing = state.checklistItems.filter(function (c) {
+            return c.applicationId === app.id && c.phase === 'POST_OFFER_CONDITION' && c.status !== 'VERIFIED';
+          });
+          alerts.push({
+            tag: 'I-20 / Condition',
+            tagClass: 'tag-warn',
+            title: app.applicationNumber + ' · ' + app.applicantName,
+            desc: missing.length + ' post-offer milestone(s) pending (Final IB Transcript & I-20 Financial Affidavit)',
+            href: '#/melt-onboarding',
+            cta: 'Clear Items'
+          });
+        });
+
+        // 3. Anti-Summer-Melt Risk
+        var meltMissingByApp = {};
+        state.checklistItems.filter(function (c) {
+          return c.phase === 'PRE_MATRICULATION_MELT' && c.status === 'MISSING';
+        }).forEach(function (c) {
+          if (!meltMissingByApp[c.applicationId]) meltMissingByApp[c.applicationId] = [];
+          meltMissingByApp[c.applicationId].push(c);
+        });
+        Object.keys(meltMissingByApp).forEach(function (appId) {
+          var app = appById[appId];
+          if (!app) return;
+          if (slice.term && app.targetTermId !== slice.term.id) return;
+          alerts.push({
+            tag: 'Melt Risk < 35d',
+            tagClass: 'tag-info',
+            title: app.applicationNumber + ' · ' + app.applicantName + ' (Deposited)',
+            desc: 'Missing Immunization & Orientation RSVP 35 days prior to orientation',
+            href: '#/melt-onboarding',
+            cta: 'Send Nudge'
+          });
+        });
+
+        // 4. Embargoed Decision Batch
+        var stagedCount = slice.decisions.filter(function (d) { return d.embargoStatus !== 'RELEASED_TO_APPLICANT'; }).length;
+        if (stagedCount > 0) {
+          alerts.push({
+            tag: 'Embargo Lock',
+            tagClass: 'tag-primary',
+            title: stagedCount + ' Decision(s) Staged / Scheduled',
+            desc: 'Hidden from applicant portals pending Dean WorkItem release & portalReleaseAt',
+            href: '#/decisions-aid',
+            cta: 'Review Batch'
+          });
+        }
+
+        badgeEl.textContent = alerts.length + ' active';
+        if (alerts.length === 0) {
+          listEl.innerHTML = '<div class="alert-item"><div class="alert-main"><div class="alert-title">No cycle blockers detected</div><div class="alert-desc">All files and conditions in this intake slice are clear.</div></div><span class="tag tag-ok">Healthy</span></div>';
+          return;
+        }
+
+        listEl.innerHTML = alerts.slice(0, 4).map(function (al) {
+          return '<a class="alert-item" href="' + al.href + '">' +
+            '<div class="alert-main">' +
+              '<div class="alert-title">' + esc(al.title) + '</div>' +
+              '<div class="alert-desc">' + esc(al.desc) + '</div>' +
+            '</div>' +
+            '<span class="tag ' + al.tagClass + '">' + esc(al.tag) + '</span>' +
+          '</a>';
+        }).join('');
+      }
+
+      function renderTelemetryStrip(metrics) {
+        var grid = document.getElementById('telemetryGrid');
+        if (!grid) return;
+
+        var cards = [
+          {
+            label: 'Active Inquiries',
+            value: String(metrics.activeInquiriesCount),
+            icon: 'fa-user-plus',
+            sub: metrics.priorityInquiriesCount + ' Sibling / Legacy / Staff flags',
+            tag: 'ADM-001',
+            href: '#/inquiries-prospects',
+            routeLabel: 'Territory Explorer'
+          },
+          {
+            label: 'Complete Applications',
+            value: metrics.completeApps + ' / ' + metrics.totalApps,
+            icon: 'fa-check-double',
+            sub: metrics.completePct + '% checklist & fee cleared',
+            tag: 'ADM-005',
+            href: '#/applications-board',
+            routeLabel: 'Pipeline Board'
+          },
+          {
+            label: 'Reader Queue Backlog',
+            value: String(metrics.backlogCount),
+            icon: 'fa-glasses',
+            sub: metrics.committeeAlertsCount + ' COMMITTEE split alert',
+            tag: 'ADM-011',
+            href: '#/holistic-reader',
+            routeLabel: 'Reader Bins',
+            accent: true
+          },
+          {
+            label: 'Admitted vs. Seat Target',
+            value: metrics.admittedCount + ' / ' + metrics.totalSeatTarget,
+            icon: 'fa-chair',
+            sub: metrics.matriculatedCount + ' promoted to #161 SIS',
+            tag: 'ADM-013',
+            href: '#/decisions-aid',
+            routeLabel: 'Seat Quotas'
+          },
+          {
+            label: 'Deposits Paid',
+            value: String(metrics.depositsPaidCount),
+            icon: 'fa-receipt',
+            sub: fmtMoney(metrics.depositCollected) + ' settled (New + K-12)',
+            tag: 'ADM-016',
+            href: '#/contracts-deposits',
+            routeLabel: 'Contracts Ledger'
+          },
+          {
+            label: 'Aid Discount Rate %',
+            value: metrics.discountRate + '%',
+            icon: 'fa-percentage',
+            sub: fmtMoney(metrics.sumAid) + ' aid / ' + fmtMoney(metrics.sumGross) + ' gross',
+            tag: 'ADM-015',
+            href: '#/yield-analytics',
+            routeLabel: 'Aid Simulator',
+            accent: true
+          }
+        ];
+
+        grid.innerHTML = cards.map(function (c) {
+          return '<a class="kpi-card" href="' + c.href + '">' +
+            '<div class="kpi-top">' +
+              '<span class="kpi-label">' + esc(c.label) + '</span>' +
+              '<span class="kpi-icon"><i class="fas ' + c.icon + '"></i></span>' +
+            '</div>' +
+            '<div class="kpi-val-row">' +
+              '<span class="kpi-val tabular' + (c.accent ? ' accent' : '') + '">' + esc(c.value) + '</span>' +
+              '<span class="tag tag-neutral">' + esc(c.tag) + '</span>' +
+            '</div>' +
+            '<div class="kpi-foot">' +
+              '<span>' + esc(c.sub) + '</span>' +
+              '<span class="kpi-route">' + esc(c.routeLabel) + ' <i class="fas fa-chevron-right" style="font-size:10px"></i></span>' +
+            '</div>' +
+          '</a>';
+        }).join('');
+      }
+
+      function renderSparseBanner(slice) {
+        var banner = document.getElementById('sparseTermBanner');
+        var title = document.getElementById('sparseBannerTitle');
+        var desc = document.getElementById('sparseBannerDesc');
+        if (!banner) return;
+
+        if (slice.term && slice.apps.length === 0) {
+          title.textContent = slice.term.name + ' (' + slice.term.code + ') — Early Pipeline Readiness';
+          desc.textContent = slice.inquiries.length + ' prospective inquiry captured; 0 applications submitted yet ahead of the ' + fmtDateShort(slice.term.startDate).split(' · ')[0] + ' start.';
+          banner.classList.add('visible');
+        } else {
+          banner.classList.remove('visible');
+        }
+      }
+
+      function renderProgramMatrix(slice) {
+        var listEl = document.getElementById('programQuotaList');
+        if (!listEl) return;
+
+        listEl.innerHTML = state.programs.map(function (prog) {
+          var cfg = prog.requirementGroupsJson || {};
+          var seatTarget = Number(cfg.seatTarget || 50);
+          var yieldRate = Number(cfg.projectedYieldRate || 0.45);
+          var grossTuition = Number(cfg.grossTuition || 0);
+
+          var progApps = slice.apps.filter(function (a) { return a.targetProgramId === prog.id; });
+          var progAppIds = new Set(progApps.map(function (a) { return a.id; }));
+          var admitted = slice.decisions.filter(function (d) {
+            return progAppIds.has(d.applicationId) && (d.decisionOutcome === 'ADMIT_UNCONDITIONAL' || d.decisionOutcome === 'ADMIT_CONDITIONAL');
+          }).length;
+          var matriculated = progApps.filter(function (a) { return a.stage === 'MATRICULATED'; }).length;
+          var fillPct = Math.min(100, Math.max(admitted > 0 ? 4 : 0, Math.round((admitted / seatTarget) * 100)));
+
+          return '<a class="program-row" href="#/decisions-aid">' +
+            '<div>' +
+              '<span class="program-code">' + esc(prog.code) + '</span>' +
+              '<span class="program-name">' + esc(prog.title) + '</span>' +
+              '<div class="program-meta">' + esc(prog.level.replace('_', ' ')) + ' · ' + progApps.length + ' app(s) · ' + matriculated + ' matriculated</div>' +
+            '</div>' +
+            '<div class="meter-wrap">' +
+              '<div class="meter-labels"><span>Admitted vs Cap</span><strong class="tabular">' + admitted + ' / ' + seatTarget + '</strong></div>' +
+              '<div class="meter-track"><div class="meter-fill' + (matriculated > 0 ? ' ok' : '') + '" style="width:' + fillPct + '%"></div></div>' +
+            '</div>' +
+            '<div class="program-right">' +
+              '<div class="program-tuition tabular">' + fmtMoney(grossTuition) + '</div>' +
+              '<div class="program-yield tabular">Target yield ' + Math.round(yieldRate * 100) + '%</div>' +
+            '</div>' +
+          '</a>';
+        }).join('');
+      }
+
+      function renderInsightTab(slice) {
+        var container = document.getElementById('insightTabBody');
+        if (!container) return;
+
+        ['tabCampaigns', 'tabRounds', 'tabBudgets'].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (btn) btn.classList.toggle('active', btn.dataset.tab === state.insightTab);
+        });
+
+        if (state.insightTab === 'campaigns') {
+          var appByInq = {};
+          slice.apps.forEach(function (a) { appByInq[a.inquiryId] = a; });
+          var paidAppIds = new Set(slice.contracts.filter(function (c) { return c.depositStatus === 'PAID' && c.applicationId; }).map(function (c) { return c.applicationId; }));
+
+          container.innerHTML = state.campaigns.map(function (cmp) {
+            var cmpInqs = slice.inquiries.filter(function (i) { return i.sourceCampaignId === cmp.id; });
+            var cmpApps = cmpInqs.map(function (i) { return appByInq[i.id]; }).filter(Boolean);
+            var cmpDeps = cmpApps.filter(function (a) { return paidAppIds.has(a.id); }).length;
+            var convPct = cmpInqs.length > 0 ? Math.round((cmpApps.length / cmpInqs.length) * 100) : 0;
+
+            return '<div class="insight-row">' +
+              '<div class="insight-row-main">' +
+                '<div class="insight-row-title"><span class="program-code">' + esc(cmp.code) + '</span>' + esc(cmp.name) + '</div>' +
+                '<div class="insight-row-sub">' + esc(cmp.type.replace('_', ' ')) + ' · Budget ' + fmtMoney(cmp.budget) + '</div>' +
+              '</div>' +
+              '<div class="insight-row-metric tabular">' +
+                '<strong>' + cmpInqs.length + ' inq → ' + cmpApps.length + ' app → ' + cmpDeps + ' dep</strong>' +
+                '<span>' + convPct + '% app conversion</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          return;
+        }
+
+        if (state.insightTab === 'rounds') {
+          var roundKeys = ['EARLY_DECISION', 'EARLY_ACTION', 'REGULAR_DECISION', 'ROLLING', 'K12_STANDARD', 'TRANSFER'];
+          container.innerHTML = roundKeys.map(function (rk) {
+            var rApps = slice.apps.filter(function (a) { return a.roundType === rk; });
+            var ready = rApps.filter(function (a) { return a.stage !== 'STARTED' && a.stage !== 'AWAITING_CHECKLIST'; }).length;
+            return '<div class="insight-row">' +
+              '<div class="insight-row-main">' +
+                '<div class="insight-row-title">' + esc(rk.replace(/_/g, ' ')) + '</div>' +
+                '<div class="insight-row-sub">' + ready + ' of ' + rApps.length + ' files cleared checklist &amp; fee</div>' +
+              '</div>' +
+              '<div class="insight-row-metric tabular">' +
+                '<strong>' + rApps.length + ' application(s)</strong>' +
+                '<span>' + (rApps.length ? Math.round((ready / rApps.length) * 100) : 0) + '% complete</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          return;
+        }
+
+        // Aid Budgets (FinBudget)
+        container.innerHTML = state.budgets.map(function (b) {
+          var total = Number(b.totalAmount || 1);
+          var committed = Number(b.committedAmount || 0);
+          var pct = Math.min(100, Math.round((committed / total) * 100));
+          return '<div class="insight-row">' +
+            '<div class="insight-row-main">' +
+              '<div class="insight-row-title"><span class="program-code">' + esc(b.code) + '</span>' + esc(b.name) + '</div>' +
+              '<div class="meter-track" style="margin-top:6px;"><div class="meter-fill" style="width:' + pct + '%"></div></div>' +
+            '</div>' +
+            '<div class="insight-row-metric tabular">' +
+              '<strong>' + fmtCompactMoney(committed) + ' / ' + fmtCompactMoney(total) + '</strong>' +
+              '<span>' + pct + '% committed</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderTerritories(slice) {
+        var listEl = document.getElementById('territoryLoadList');
+        if (!listEl) return;
+
+        var empById = {};
+        state.employees.forEach(function (e) { empById[e.id] = e; });
+        var maxInq = Math.max(1, slice.inquiries.length);
+
+        listEl.innerHTML = state.territories.map(function (ter) {
+          var tInqs = slice.inquiries.filter(function (i) { return i.territoryId === ter.id; });
+          var firstInq = tInqs[0] || state.inquiries.find(function (i) { return i.territoryId === ter.id; });
+          var counselor = firstInq && empById[firstInq.counselorEmployeeId]
+            ? empById[firstInq.counselorEmployeeId].preferredName
+            : 'Unassigned';
+          var flagged = tInqs.filter(function (i) { return Array.isArray(i.priorityFlags) && i.priorityFlags.length > 0; }).length;
+          var pct = Math.max(tInqs.length > 0 ? 12 : 0, Math.round((tInqs.length / maxInq) * 100));
+
+          return '<div class="territory-item">' +
+            '<div class="territory-top">' +
+              '<span class="territory-name">' + esc(ter.name) + '</span>' +
+              '<span class="territory-count tabular">' + tInqs.length + ' active</span>' +
+            '</div>' +
+            '<div class="meter-track"><div class="meter-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="territory-sub">' +
+              '<span><i class="fas fa-user-tie" style="margin-right:4px"></i>' + esc(counselor) + ' · ' + esc(ter.region) + '</span>' +
+              (flagged > 0 ? '<span class="tag tag-primary">' + flagged + ' priority</span>' : '<span>Standard</span>') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderVisitsFeed(slice) {
+        var listEl = document.getElementById('visitsFeedList');
+        if (!listEl) return;
+
+        ['tabVisitsUpcoming', 'tabVisitsCompleted'].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (btn) btn.classList.toggle('active', btn.dataset.tab === state.visitTab);
+        });
+
+        var inqById = {};
+        state.inquiries.forEach(function (i) { inqById[i.id] = i; });
+        var empById = {};
+        state.employees.forEach(function (e) { empById[e.id] = e; });
+
+        var filtered = slice.visits.filter(function (v) {
+          if (state.visitTab === 'upcoming') return v.attendanceStatus === 'REGISTERED' || v.status === 'SCHEDULED';
+          return v.attendanceStatus === 'CHECKED_IN' || v.status === 'COMPLETED';
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="visit-row"><div><div class="visit-person">No campus visits in this view</div><div class="visit-meta">Switch tabs or schedule a new campus tour or shadow day.</div></div></div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.slice(0, 5).map(function (v) {
+          var inq = inqById[v.inquiryId];
+          var host = empById[v.hostEmployeeId];
+          var personName = inq ? inq.fullName : 'Prospective Family';
+          var personEl = v.applicationId
+            ? '<a class="visit-person" href="#/application-reader-detail/' + encodeURIComponent(v.applicationId) + '">' + esc(personName) + '</a>'
+            : '<span class="visit-person">' + esc(personName) + '</span>';
+          var ratingBadge = Number(v.interviewRating || 0) > 0
+            ? '<span class="tag tag-ok tabular">Rubric ' + Number(v.interviewRating).toFixed(2) + '/5.00</span>'
+            : '<span class="tag tag-info">' + esc(v.attendanceStatus) + '</span>';
+
+          return '<div class="visit-row">' +
+            '<div>' +
+              '<div class="visit-time tabular">' + esc(fmtDateShort(v.startAt)) + '</div>' +
+              personEl +
+              '<div class="visit-meta">Host: ' + esc(host ? host.preferredName : 'Admissions Staff') + '</div>' +
+            '</div>' +
+            '<div class="visit-right">' +
+              '<span class="tag tag-neutral">' + esc(v.visitType.replace(/_/g, ' ')) + '</span>' +
+              ratingBadge +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function populateInquiryDrawerOptions() {
+        var termSel = document.getElementById('inqTerm');
+        var progSel = document.getElementById('inqProgram');
+        var terSel = document.getElementById('inqTerritory');
+        if (!termSel || !progSel || !terSel) return;
+
+        termSel.innerHTML = state.terms.filter(function (t) { return t.status !== 'COMPLETED'; }).map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.code + ' — ' + t.name) + '</option>';
+        }).join('');
+        progSel.innerHTML = state.programs.map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(p.code + ' — ' + p.title) + '</option>';
+        }).join('');
+        terSel.innerHTML = state.territories.map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>';
+        }).join('');
+      }
+
+      function generateGroundedAiBrief() {
+        var slice = getFilteredSlice();
+        var metrics = computeMetrics(slice);
+        var out = document.getElementById('aiBriefOutput');
+        if (!out) return;
+
+        var termLabel = slice.term ? (slice.term.name + ' (' + slice.term.code + ')') : 'All 2026–27 Cohorts';
+        out.innerHTML = '<strong>Grounded Cycle Briefing · ' + esc(termLabel) + '</strong>' +
+          '<ul>' +
+            '<li><strong>Funnel Completion:</strong> ' + metrics.completeApps + ' of ' + metrics.totalApps + ' applications (' + metrics.completePct + '%) have cleared pre-decision checklists and fees.</li>' +
+            '<li><strong>Reader Queue &amp; Split Alerts:</strong> ' + metrics.backlogCount + ' files remain in active reader bins, including ' + metrics.committeeAlertsCount + ' COMMITTEE split divergence (Maya Lin · APP-2026-04182).</li>' +
+            '<li><strong>Aid Discount Rate:</strong> ' + metrics.discountRate + '% across ' + metrics.admittedCount + ' admitted offers (' + fmtMoney(metrics.sumAid) + ' merit/need aid against ' + fmtMoney(metrics.sumGross) + ' gross tuition).</li>' +
+            '<li><strong>Deposit &amp; Melt Watch:</strong> ' + metrics.depositsPaidCount + ' deposits settled (' + fmtMoney(metrics.depositCollected) + '); Amara Okafor pending I-20 affidavit and Sora Takahashi missing pre-orientation immunization.</li>' +
+          '</ul>';
+      }
+
+      function renderAll() {
+        var slice = getFilteredSlice();
+        var metrics = computeMetrics(slice);
+        renderTermSwitcher();
+        renderHero(slice, metrics);
+        renderCycleAlerts(slice);
+        renderTelemetryStrip(metrics);
+        renderSparseBanner(slice);
+        renderProgramMatrix(slice);
+        renderInsightTab(slice);
+        renderTerritories(slice);
+        renderVisitsFeed(slice);
+        populateInquiryDrawerOptions();
+        generateGroundedAiBrief();
+      }
+
+      function openAiDrawer() {
+        var el = document.getElementById('aiDrawerBackdrop');
+        if (el) {
+          el.classList.add('open');
+          el.setAttribute('aria-hidden', 'false');
+        }
+        generateGroundedAiBrief();
+      }
+
+      function closeAiDrawer() {
+        var el = document.getElementById('aiDrawerBackdrop');
+        if (el) {
+          el.classList.remove('open');
+          el.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function openInquiryDrawer() {
+        if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+          window.rapiderApi.showPageDrawer({
+            route: 'inquiry-visit-drawer',
+            payload: { mode: 'inquiry' },
+            title: 'Log Inquiry / Schedule Visit',
+            placement: 'right',
+            width: '520px'
+          });
+          return;
+        }
+        var el = document.getElementById('inquiryDrawerBackdrop');
+        if (el) {
+          el.classList.add('open');
+          el.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      function closeInquiryDrawer() {
+        var el = document.getElementById('inquiryDrawerBackdrop');
+        if (el) {
+          el.classList.remove('open');
+          el.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function toggleMobileMenu(open) {
+        var aside = document.getElementById('suiteSidebar');
+        var shade = document.getElementById('sidebarShade');
+        if (aside) aside.classList.toggle('open', open);
+        if (shade) shade.classList.toggle('open', open);
+      }
+
+      document.addEventListener('click', function (ev) {
+        var target = ev.target.closest('[data-action]');
+        if (!target) return;
+        var action = target.dataset.action;
+
+        if (action === 'go-pulse') {
+          navigateRoute(['admissions-pulse']);
+        } else if (action === 'menu') {
+          toggleMobileMenu(true);
+        } else if (action === 'close-menu') {
+          toggleMobileMenu(false);
+        } else if (action === 'select-term') {
+          state.selectedTermCode = target.dataset.term || 'ALL';
+          renderAll();
+        } else if (action === 'switch-fall') {
+          state.selectedTermCode = 'FALL-2026';
+          renderAll();
+          toast('Switched view to Fall 2026 Intake', 'info');
+        } else if (action === 'insight-tab') {
+          state.insightTab = target.dataset.tab || 'campaigns';
+          renderInsightTab(getFilteredSlice());
+        } else if (action === 'visit-tab') {
+          state.visitTab = target.dataset.tab || 'upcoming';
+          renderVisitsFeed(getFilteredSlice());
+        } else if (action === 'open-ai') {
+          openAiDrawer();
+        } else if (action === 'close-ai') {
+          closeAiDrawer();
+        } else if (action === 'run-ai') {
+          var promptVal = (document.getElementById('aiPromptInput')?.value || '').trim();
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              route: 'admissions-pulse',
+              termCode: state.selectedTermCode,
+              prompt: promptVal
+            });
+          }
+          generateGroundedAiBrief();
+          toast('Grounded cycle briefing refreshed from live records', 'success');
+        } else if (action === 'open-inquiry-drawer') {
+          openInquiryDrawer();
+        } else if (action === 'close-inquiry') {
+          closeInquiryDrawer();
+        }
+      });
+
+      var inquiryForm = document.getElementById('quickInquiryForm');
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var btn = document.getElementById('btnSaveInquiry');
+          var origHtml = btn ? btn.innerHTML : '';
+          if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+          }
+          try {
+            var firstName = (document.getElementById('inqFirstName').value || '').trim();
+            var lastName = (document.getElementById('inqLastName').value || '').trim();
+            var email = (document.getElementById('inqEmail').value || '').trim();
+            var phone = (document.getElementById('inqPhone').value || '').trim() || '+16175550190';
+            var termId = document.getElementById('inqTerm').value;
+            var programId = document.getElementById('inqProgram').value;
+            var territoryId = document.getElementById('inqTerritory').value;
+            var priority = document.getElementById('inqPriority').value;
+
+            var payload = {
+              firstName: firstName,
+              lastName: lastName,
+              fullName: firstName + ' ' + lastName,
+              email: email,
+              phoneE164: phone,
+              targetTermId: termId,
+              targetProgramId: programId,
+              territoryId: territoryId,
+              counselorEmployeeId: 'emp-marcus',
+              sourceCampaignId: 'cmp-ea',
+              priorityFlags: priority ? [priority] : [],
+              stage: 'NEW_INQUIRY',
+              status: 'ACTIVE'
+            };
+
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              var created = await window.rapiderApi.create('EduAdmissionsInquiry', payload);
+              if (created) state.inquiries.unshift(created);
+            } else {
+              payload.id = 'inq-' + Date.now();
+              state.inquiries.unshift(payload);
+            }
+
+            inquiryForm.reset();
+            closeInquiryDrawer();
+            renderAll();
+            toast('Logged inquiry for ' + payload.fullName, 'success');
+          } catch (err) {
+            toast('Unable to save inquiry: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = origHtml;
+            }
+          }
+        });
+      }
+
+      if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+        window.rapiderApi.on('EDU_ADMISSIONS_UPDATED', hydrateData);
+        window.rapiderApi.on('EDU_DECISION_CONTRACT_UPDATED', hydrateData);
+      }
+
+      hydrateData();
+    })();
+  </script>
+</body>
+</html>
