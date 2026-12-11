@@ -1,0 +1,3345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reader Bins &amp; Committee — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-hover: #a63547;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    html.dark, .dark {
+      --bg: #111522;
+      --paper: #191f30;
+      --ink: #eef2fb;
+      --muted: #98a3ba;
+      --line: #283047;
+      --soft-line: #22293e;
+      --primary-soft: rgba(104, 84, 223, 0.18);
+      --primary-ink: #c7befa;
+      --ok-bg: rgba(31, 138, 104, 0.18);
+      --warn-bg: rgba(179, 107, 20, 0.2);
+      --danger-bg: rgba(192, 67, 86, 0.2);
+      --info-bg: rgba(46, 109, 180, 0.2);
+      --neutral-bg: rgba(88, 99, 122, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mr-1 { margin-right: 4px; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    html.dark .nav-link, .dark .nav-link { color: var(--muted); }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: var(--soft-line); color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page {
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 26px 30px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .head-left { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--soft-line); border-color: #d6dce9; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-danger, .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn-danger:hover, .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #f0c2ca;
+      background: rgba(192, 67, 86, 0.05);
+    }
+    .btn-danger-outline:hover {
+      background: var(--danger-bg);
+      border-color: #e4a1ad;
+    }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { height: 27px; padding: 0 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn-icon { width: 30px; padding: 0; }
+    .btn-icon-xs { width: 27px; padding: 0; }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Dark Reader Context & Governance Command Bar */
+    .reader-banner {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      border: 1px solid #2f3454;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .reader-identity-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 540px;
+    }
+    .reader-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .reader-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #c2bcf8;
+    }
+    .reader-role-note {
+      font-size: 12px;
+      color: var(--hero-muted);
+    }
+    .reader-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .reader-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--hero-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .reader-pill:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .reader-pill.active {
+      background: var(--primary);
+      border-color: #8472ef;
+      color: #ffffff !important;
+    }
+    .reader-pill-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+    .banner-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .banner-stat {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--hero-border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      min-width: 96px;
+    }
+    .banner-stat-label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--hero-muted);
+      font-weight: 600;
+    }
+    .banner-stat-val {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .eu-ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(31, 138, 104, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #bbf7d0;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Sequential Reader Bin Tabs & Filter Toolbar */
+    .controls-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bin-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--soft-line);
+      padding-bottom: 10px;
+    }
+    .bin-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 33px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .bin-tab:hover { color: var(--ink); background: var(--soft-line); }
+    .bin-tab.active {
+      background: var(--primary-soft);
+      border-color: #cfc6fa;
+      color: var(--primary-ink);
+    }
+    .bin-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: var(--soft-line);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .bin-tab.active .bin-count {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .bin-count.alert {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 35px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      min-width: 240px;
+      flex: 1 1 260px;
+      max-width: 360px;
+    }
+    .search-box i { color: var(--muted); font-size: 12.5px; flex-shrink: 0; }
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .filter-select {
+      height: 35px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .gov-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .gov-pill {
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .gov-pill:hover { color: var(--ink); background: var(--soft-line); }
+    .gov-pill.active {
+      background: var(--hero);
+      border-color: var(--hero);
+      color: #ffffff;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .active-filter-bar.visible { display: flex; }
+    .active-filter-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+      opacity: 0.78;
+    }
+    .filter-chip button:hover { opacity: 1; }
+    .clear-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary-ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 6px;
+      text-decoration: underline;
+    }
+
+    /* Triage Split-Pane Layout */
+    .triage-split {
+      display: grid;
+      grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .panel-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--soft-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Left Pane: Bin Queue Cards */
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      max-height: 760px;
+      overflow-y: auto;
+    }
+    .queue-card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 13px;
+      background: var(--paper);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .queue-card:hover {
+      border-color: #c5cbe0;
+      background: var(--soft-line);
+    }
+    .queue-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .queue-card.has-split {
+      border-left: 3px solid var(--danger);
+    }
+    .queue-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .queue-app-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .queue-app-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .queue-app-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+    .queue-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .queue-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .queue-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--soft-line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--soft-line);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .empty-state h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .empty-state p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 320px; }
+
+    /* Right Pane: Evaluation Triage & Governance Inspector */
+    .inspector-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .dossier-hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--soft-line);
+    }
+    .dossier-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dossier-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+    .dossier-name:hover { color: var(--primary); text-decoration: underline; }
+    .dossier-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dossier-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Priority & Sibling Context Strip */
+    .sibling-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--info-bg);
+      border: 1px solid #c7daf5;
+      font-size: 12px;
+      color: var(--info);
+    }
+
+    /* COI Lock-Out Shield */
+    .coi-lock-shield {
+      border: 1px solid #f0b9c2;
+      background: var(--danger-bg);
+      border-radius: 12px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .coi-lock-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .coi-lock-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--danger);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .coi-lock-shield h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--danger);
+    }
+    .coi-lock-shield p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Split Divergence Escalation Banner */
+    .divergence-alert {
+      border: 1px solid #f3c4cb;
+      background: var(--danger-bg);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .divergence-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .divergence-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .divergence-meter {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .div-side {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .div-side-meta { font-size: 12px; color: var(--ink); font-weight: 600; }
+    .div-side-sub { font-size: 11px; color: var(--muted); }
+
+    /* Blind Co-Read Lock Panel */
+    .blind-gate-box {
+      border: 1px dashed #b9adef;
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .blind-gate-copy {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1 1 320px;
+    }
+    .blind-gate-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .blind-gate-copy h4 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+    .blind-gate-copy p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    /* Evaluation Slot Cards */
+    .eval-slots-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .eval-card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px 15px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .eval-card.recused {
+      border-color: #f0c2ca;
+      background: rgba(192, 67, 86, 0.03);
+    }
+    .eval-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .eval-reader-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .eval-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .eval-scores-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .score-pill-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+    }
+    .score-pill-box.composite {
+      background: var(--primary-soft);
+      border-color: #d6ccfa;
+    }
+    .score-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .score-num {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .score-pill-box.composite .score-num { color: var(--primary-ink); }
+    .score-bar-track {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(110, 121, 143, 0.18);
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+    .eval-note {
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+    }
+    .eval-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Governance Action Bar */
+    .gov-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+    }
+    .gov-action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Committee Thread (projectChannelMessage) */
+    .thread-box {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .thread-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .thread-head h4 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .thread-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .thread-msg {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+    .thread-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .thread-msg-author { font-weight: 700; color: var(--ink); }
+    .thread-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thread-form input {
+      flex: 1 1 auto;
+      height: 35px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 75;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 600px;
+      max-width: 100%;
+      max-height: 92vh;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 42px rgba(23, 33, 55, 0.22);
+      overflow: hidden;
+    }
+    .modal-card.compact { width: 470px; padding: 20px; }
+    .modal-head-bar {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head-bar h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-danger-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-desc { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .field input:not([type="range"]), .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .score-slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: 10px;
+      align-items: center;
+    }
+    .composite-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid #d6ccfa;
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+
+    /* Ask Rapider Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 70;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 470px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(23, 33, 55, 0.16);
+    }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .drawer-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .ai-notice {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid #d6ccfa;
+      font-size: 12px;
+      color: var(--primary-ink);
+      line-height: 1.45;
+    }
+    .ai-prompt-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ai-chip-btn {
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .ai-chip-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .ai-output {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--soft-line);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .ai-output ul { margin: 8px 0 0; padding-left: 18px; }
+    .ai-output li { margin-bottom: 5px; }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(23, 33, 55, 0.22);
+    }
+
+    @media (max-width: 1120px) {
+      .triage-split { grid-template-columns: minmax(0, 1fr); }
+      .eval-scores-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      aside.sidebar {
+        position: fixed;
+        left: -240px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; }
+      .shade.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px; }
+      .divergence-meter, .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+      <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link" href="#/admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link" href="#/inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link active" href="#/holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link" href="#/decisions-aid">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link" href="#/contracts-deposits">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link" href="#/melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link" href="#/yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        FERPA Isolated · #161 SIS Linked
+      </div>
+    </aside>
+
+    <div class="shade" id="sidebarShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="eyebrow">
+              <i class="fas fa-scale-balanced"></i>
+              <span>NORTHBRIDGE EDUCATION · HOLISTIC COMMITTEE REVIEW</span>
+            </div>
+            <h1 class="page-title">Reader Bins &amp; Committee</h1>
+            <p class="subtitle">Blind multi-reader bin routing, conflict-of-interest recusal locks, and committee split-decision triage.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="open-ai">
+              <i class="fas fa-wand-magic-sparkles"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnOpenEvalModal" data-action="open-eval" style="color: #ffffff !important;">
+              <i class="fas fa-plus"></i>
+              <span>Submit Evaluation</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Reader Context & Governance Command Bar -->
+        <section class="reader-banner" aria-label="Active Reader Governance Context">
+          <div class="reader-identity-block">
+            <div class="reader-kicker-row">
+              <span class="reader-kicker">ACTIVE READER IDENTITY · BLIND &amp; COI GOVERNANCE</span>
+              <span class="reader-role-note" id="activeReaderRoleNote">Loading reader identity...</span>
+            </div>
+            <div class="reader-pills" id="readerIdentitySwitcher" role="tablist" aria-label="Switch Active Reader">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+          <div class="banner-telemetry">
+            <div class="banner-stat">
+              <span class="banner-stat-label">Active Bin Files</span>
+              <span class="banner-stat-val tabular" id="statActiveBinCount">0</span>
+            </div>
+            <div class="banner-stat">
+              <span class="banner-stat-label">Split Escalations</span>
+              <span class="banner-stat-val tabular" id="statSplitCount">0</span>
+            </div>
+            <div class="banner-stat">
+              <span class="banner-stat-label">COI Recusals</span>
+              <span class="banner-stat-val tabular" id="statCoiCount">0</span>
+            </div>
+            <span class="eu-ai-pill">
+              <i class="fas fa-shield-halved"></i>
+              <span>EU AI Act Annex III · Human-Scored Only</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Sequential Reader Bin Tabs + Filter Toolbar -->
+        <section class="controls-panel" aria-label="Reader Bin Navigation and Filters">
+          <div class="bin-tabs" id="binTabsRow" role="tablist" aria-label="Sequential Reader Bins">
+            <!-- Dynamically rendered -->
+          </div>
+
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="queueSearchInput" placeholder="Search applicant, APP #, program, or reader..." aria-label="Search reader queue" />
+              </div>
+
+              <select class="filter-select" id="filterProgram" aria-label="Filter by academic program">
+                <option value="ALL">All Programs</option>
+              </select>
+
+              <select class="filter-select" id="filterRound" aria-label="Filter by admissions round">
+                <option value="ALL">All Rounds</option>
+                <option value="EARLY_DECISION">Early Decision</option>
+                <option value="EARLY_ACTION">Early Action</option>
+                <option value="REGULAR_DECISION">Regular Decision</option>
+                <option value="ROLLING">Rolling</option>
+                <option value="TRANSFER">Transfer</option>
+                <option value="K12_STANDARD">K-12 Standard</option>
+              </select>
+            </div>
+
+            <div class="gov-pills" id="govFilterPills" aria-label="Governance status filter">
+              <button type="button" class="gov-pill active" data-gov="ALL">All Files</button>
+              <button type="button" class="gov-pill" data-gov="SPLIT_ONLY">Split Divergence</button>
+              <button type="button" class="gov-pill" data-gov="COI_ONLY">COI Recused</button>
+              <button type="button" class="gov-pill" data-gov="NEEDS_MY_READ">Needs My Read</button>
+            </div>
+          </div>
+
+          <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite">
+            <!-- Dynamically rendered dismissible chips + Clear all -->
+          </div>
+        </section>
+
+        <!-- Split-Pane Triage Workspace -->
+        <section class="triage-split" aria-label="Reader Bin Queue and Evaluation Inspector">
+          <!-- Left Pane: Bin Queue List -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">
+                  <i class="fas fa-inbox" style="color: var(--primary);"></i>
+                  <span>Bin Queue</span>
+                </h2>
+                <p class="panel-sub" id="queueSubtitle">Select an applicant file to inspect evaluations &amp; governance</p>
+              </div>
+              <span class="tag tag-primary tabular" id="queueResultCount">0 files</span>
+            </div>
+            <div class="queue-list" id="binQueueList">
+              <!-- Dynamically rendered queue cards -->
+            </div>
+            <div class="empty-state" id="queueEmptyState" style="display: none;">
+              <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+              <h3>No files currently queued in this reader bin</h3>
+              <p id="queueEmptyDesc">Files enter FIRST_READ automatically once application fees clear and pre-decision checklist items are verified.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnViewAllBins" data-action="view-all-bins" style="color: #ffffff !important;">
+                  <i class="fas fa-layer-group"></i><span>View All Bins</span>
+                </button>
+                <a class="btn btn-sm" href="#/applications-board">
+                  <i class="fas fa-columns"></i><span>Review Awaiting Checklist Files</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Pane: Evaluation Triage & Governance Inspector -->
+          <div class="panel" id="triageInspector">
+            <div class="empty-state" id="inspectorEmptyState">
+              <div class="empty-icon"><i class="fas fa-clipboard-user"></i></div>
+              <h3>Select an application from the bin queue</h3>
+              <p>Inspect blind co-reader scorecards, conflict-of-interest recusal locks, and committee tie-breaker deliberations.</p>
+            </div>
+            <div class="inspector-body" id="inspectorContent" style="display: none;">
+              <!-- Dynamically rendered dossier triage inspector -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Evaluation Rubric Composer Modal -->
+  <div class="modal-backdrop" id="evalComposerModal" role="dialog" aria-modal="true" aria-labelledby="evalModalTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h3 id="evalModalTitle">Submit Holistic Reader Evaluation</h3>
+        <button type="button" class="btn btn-sm btn-icon" id="btnCloseEvalModal" data-action="close-eval" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="evalComposerForm" data-save-form="true">
+        <div class="modal-body">
+          <div class="field-row">
+            <div class="field">
+              <label for="evalAppSelect">Applicant File</label>
+              <select id="evalAppSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="evalSlotSelect">Reader Slot</label>
+              <select id="evalSlotSelect" required>
+                <option value="FIRST_READER">FIRST_READER</option>
+                <option value="SECOND_READER">SECOND_READER</option>
+                <option value="COMMITTEE_CHAIR">COMMITTEE_CHAIR</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="evalReaderSelect">Evaluating Reader (HrEmployee)</label>
+              <select id="evalReaderSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="evalRecSelect">Reader Recommendation</label>
+              <select id="evalRecSelect" required>
+                <option value="STRONG_ADMIT">STRONG_ADMIT</option>
+                <option value="ADMIT">ADMIT</option>
+                <option value="WAITLIST">WAITLIST</option>
+                <option value="DENY">DENY</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="evalAcademicNum">Academic Rigor &amp; Transcript Score (0.00 – 100.00 · 40% weight)</label>
+            <div class="score-slider-row">
+              <input type="range" id="evalAcademicRange" min="0" max="100" step="0.5" value="88" />
+              <input type="number" id="evalAcademicNum" class="tabular" min="0" max="100" step="0.01" value="88.00" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="evalExtraNum">Extracurricular Impact &amp; Initiative (0.00 – 100.00 · 30% weight)</label>
+            <div class="score-slider-row">
+              <input type="range" id="evalExtraRange" min="0" max="100" step="0.5" value="85" />
+              <input type="number" id="evalExtraNum" class="tabular" min="0" max="100" step="0.01" value="85.00" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="evalFitNum">Personal Fit &amp; Voice (0.00 – 100.00 · 30% weight)</label>
+            <div class="score-slider-row">
+              <input type="range" id="evalFitRange" min="0" max="100" step="0.5" value="86" />
+              <input type="number" id="evalFitNum" class="tabular" min="0" max="100" step="0.01" value="86.00" required />
+            </div>
+          </div>
+
+          <div class="composite-preview">
+            <span>Weighted Composite Reader Score (Decimal128)</span>
+            <span class="tabular" id="evalCompositePreview" style="font-size: 20px;">86.50</span>
+          </div>
+
+          <div class="field">
+            <label for="evalNoteInput">Confidential Staff Reader Note (Hidden from Applicant Portal)</label>
+            <textarea id="evalNoteInput" rows="3" placeholder="Document academic context, holistic strengths, or committee discussion points..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelEvalModal" data-action="close-eval">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitEvalForm" style="color: #ffffff !important;">
+            <i class="fas fa-check"></i><span>Save Evaluation</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirm & COI Recusal Modal (Zero Native Dialogs) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="rapiderConfirmTitle">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <div class="modal-danger-icon"><i class="fas fa-triangle-exclamation"></i></div>
+        <h3 id="rapiderConfirmTitle">Confirm Governance Action</h3>
+      </div>
+      <p class="modal-desc" id="rapiderConfirmMessage">Are you sure you want to proceed?</p>
+      <div id="coiExtraFields" style="display: none; flex-direction: column; gap: 10px; margin-bottom: 10px;">
+        <div class="field">
+          <label for="coiReasonInput">Conflict-of-Interest Relationship / Reason</label>
+          <input type="text" id="coiReasonInput" placeholder="e.g., Family neighbor, former advisee, or relative" />
+        </div>
+        <div class="field">
+          <label for="coiReassignSelect">Reassign Alternate Reader (HrEmployee)</label>
+          <select id="coiReassignSelect"></select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn" data-action="cancel-confirm">Cancel</button>
+        <button type="button" class="btn btn-danger" id="rapiderConfirmOkBtn" data-action="ok-confirm" style="color: #ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask Rapider Contextual Drawer -->
+  <div class="drawer-backdrop" id="askRapiderDrawer" role="dialog" aria-modal="true" aria-labelledby="askRapiderTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="askRapiderTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right: 7px;"></i>Ask Rapider · Committee Governance</h2>
+        <button type="button" class="btn btn-sm btn-icon" id="btnCloseAiDrawer" data-action="close-ai" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="ai-notice">
+          <strong>EU AI Act Annex III Compliance:</strong> Rapider summarizes reader bin bottlenecks, COI recusals, and score spreads using factual records only. It never assigns numeric scores or recommends ADMIT/DENY outcomes.
+        </div>
+
+        <div class="ai-prompt-chips">
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Identify all applications with divergent First and Second Reader recommendations or active Conflict-of-Interest recusals.">
+            <i class="fas fa-bolt" style="color: var(--primary); margin-right: 6px;"></i>Identify all divergent reads &amp; active COI recusals
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Which files in SECOND_READ are still waiting on a blinded co-reader evaluation?">
+            <i class="fas fa-lock" style="color: var(--primary); margin-right: 6px;"></i>Check SECOND_READ blind co-read backlog
+          </button>
+          <button type="button" class="ai-chip-btn" data-ai-prompt="Summarize Maya Lin's committee escalation timeline and checklist/FERPA verification status.">
+            <i class="fas fa-file-lines" style="color: var(--primary); margin-right: 6px;"></i>Summarize Maya Lin's committee escalation timeline
+          </button>
+        </div>
+
+        <form id="aiQueryForm" data-ai-form="true" style="display:flex;gap:8px;">
+          <input type="text" id="aiQueryInput" placeholder="Ask about reader bins, COI locks, or split files..." style="flex:1;height:36px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;" />
+          <button type="submit" class="btn btn-primary btn-sm" id="btnRunAiQuery" style="height:36px;color:#ffffff !important;">Ask</button>
+        </form>
+
+        <div class="ai-output" id="aiResponseBox">
+          Select a prompt above or enter a governance question to inspect live reader bin state.
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn" id="btnCloseAiDrawerFoot" data-action="close-ai">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FILTER_STORAGE_KEY = 'rapider_edu_holistic_reader_filters';
+
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        var kind = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: kind, message: message });
+          } catch (_) {}
+        }
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        var icon = kind === 'success' ? 'fa-check-circle' : kind === 'error' ? 'fa-circle-exclamation' : kind === 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-info';
+        el.innerHTML = '<i class="fas ' + icon + '"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3800);
+      }
+      window.toast = toast;
+
+      function fmtScore(num) {
+        var n = Number(num);
+        if (!isFinite(n)) return '0.00';
+        return n.toFixed(2);
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return 'Pending';
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return String(iso);
+          return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        } catch (_) {
+          return String(iso);
+        }
+      }
+
+      function initials(name) {
+        var parts = String(name || 'RD').trim().split(/\s+/);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function navigateTo(route, id) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (id) {
+            window.rapiderApi.navigate([route, id]);
+          } else {
+            window.rapiderApi.navigate(['/' + route]);
+          }
+          return;
+        }
+        window.location.hash = id ? '#/' + route + '/' + encodeURIComponent(id) : '#/' + route;
+      }
+
+      /* Preview fallback dataset aligned with sample-data.json using clean non-zero preview IDs */
+      var PREVIEW_SEED = {
+        HrEmployee: [
+          { id: 'emp-elena-vance', employeeNumber: 'EMP-ADM-001', firstName: 'Elena', lastName: 'Vance', preferredName: 'Dr. Elena Vance', jobTitle: 'Dean of Admissions & Enrollment', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-marcus-thorne', employeeNumber: 'EMP-ADM-002', firstName: 'Marcus', lastName: 'Thorne', preferredName: 'Marcus Thorne', jobTitle: 'Associate Director — Northeast & STEM Reader', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-priya-nair', employeeNumber: 'EMP-ADM-003', firstName: 'Priya', lastName: 'Nair', preferredName: 'Priya Nair', jobTitle: 'Senior Admissions Counselor — West Coast', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-daniel-kowalski', employeeNumber: 'EMP-ADM-004', firstName: 'Daniel', lastName: 'Kowalski', preferredName: 'Daniel Kowalski', jobTitle: 'Assistant Director — Mid-Atlantic & Reader', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-rachel-osei', employeeNumber: 'EMP-ADM-005', firstName: 'Rachel', lastName: 'Osei', preferredName: 'Rachel Osei', jobTitle: 'K-12 Enrollment & Financial Aid Manager', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-samuel-ortiz', employeeNumber: 'EMP-FAC-014', firstName: 'Samuel', lastName: 'Ortiz', preferredName: 'Prof. Samuel Ortiz', jobTitle: 'Professor of Computer Science & Faculty Interviewer', status: 'ACTIVE', isDeleted: false }
+        ],
+        EduAcademicTerm: [
+          { id: 'term-fall-2026', code: 'FALL-2026', name: 'Fall 2026 Intake', isDeleted: false },
+          { id: 'term-spring-2027', code: 'SPRING-2027', name: 'Spring 2027 Intake', isDeleted: false },
+          { id: 'term-ay-2026-27', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year', isDeleted: false }
+        ],
+        EduAcademicProgram: [
+          { id: 'prog-bs-cs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE', isDeleted: false },
+          { id: 'prog-bs-bio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE', isDeleted: false },
+          { id: 'prog-ba-econ', code: 'BA-ECON', title: 'B.A. Economics & Public Policy', level: 'UNDERGRADUATE', isDeleted: false },
+          { id: 'prog-ms-ds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE', isDeleted: false },
+          { id: 'prog-k12-upper', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER', isDeleted: false }
+        ],
+        EduAdmissionsInquiry: [
+          { id: 'inq-maya-lin', firstName: 'Maya', lastName: 'Lin', fullName: 'Maya Lin', priorityFlags: ['SIBLING'], entryGradeOrLevel: 'Undergraduate Freshman', isDeleted: false },
+          { id: 'inq-aarav-patel', firstName: 'Aarav', lastName: 'Patel', fullName: 'Aarav Patel', priorityFlags: ['ALUMNI_LEGACY', 'SIBLING'], entryGradeOrLevel: 'Undergraduate Freshman', isDeleted: false },
+          { id: 'inq-mateo-morales', firstName: 'Mateo', lastName: 'Morales', fullName: 'Mateo Morales', priorityFlags: ['SIBLING'], entryGradeOrLevel: 'Undergraduate Freshman', isDeleted: false },
+          { id: 'inq-amara-okafor', firstName: 'Amara', lastName: 'Okafor', fullName: 'Amara Okafor', priorityFlags: [], entryGradeOrLevel: 'Undergraduate Freshman (F-1)', isDeleted: false },
+          { id: 'inq-liam-gallagher', firstName: 'Liam', lastName: 'Gallagher', fullName: 'Liam Gallagher', priorityFlags: ['SIBLING'], entryGradeOrLevel: 'Grade 9', isDeleted: false },
+          { id: 'inq-chloe-brooks', firstName: 'Chloe', lastName: 'Brooks', fullName: 'Chloe Brooks', priorityFlags: ['ALUMNI_LEGACY'], entryGradeOrLevel: 'Undergraduate Freshman', isDeleted: false },
+          { id: 'inq-sora-takahashi', firstName: 'Sora', lastName: 'Takahashi', fullName: 'Sora Takahashi', priorityFlags: [], entryGradeOrLevel: 'Graduate Master (F-1)', isDeleted: false },
+          { id: 'inq-zayd-mansoor', firstName: 'Zayd', lastName: 'Al-Mansoor', fullName: 'Zayd Al-Mansoor', priorityFlags: [], entryGradeOrLevel: 'Undergraduate Freshman', isDeleted: false },
+          { id: 'inq-elena-ortiz', firstName: 'Elena', lastName: 'Ortiz', fullName: 'Elena Ortiz', priorityFlags: ['STAFF_CHILD'], entryGradeOrLevel: 'Grade 10', isDeleted: false }
+        ],
+        EduApplication: [
+          { id: 'app-maya-lin', inquiryId: 'inq-maya-lin', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-cs', applicationNumber: 'APP-2026-04182', applicantName: 'Maya Lin', roundType: 'EARLY_ACTION', feeStatus: 'PAID', stage: 'IN_COMMITTEE', currentReaderBin: 'COMMITTEE', requiresStudentVisa: false, submittedAt: '2026-10-15T14:25:00Z', version: 4, status: 'ACTIVE', isDeleted: false },
+          { id: 'app-aarav-patel', inquiryId: 'inq-aarav-patel', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-bio', applicationNumber: 'APP-2026-04189', applicantName: 'Aarav Patel', roundType: 'EARLY_DECISION', feeStatus: 'PAID', stage: 'COMPLETE_READY_FOR_REVIEW', currentReaderBin: 'SECOND_READ', requiresStudentVisa: false, submittedAt: '2026-10-19T10:20:00Z', version: 3, status: 'ACTIVE', isDeleted: false },
+          { id: 'app-amara-okafor', inquiryId: 'inq-amara-okafor', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-cs', applicationNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', roundType: 'EARLY_ACTION', feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true, submittedAt: '2026-10-22T09:45:00Z', version: 5, status: 'ACTIVE', isDeleted: false },
+          { id: 'app-liam-gallagher', inquiryId: 'inq-liam-gallagher', targetTermId: 'term-ay-2026-27', targetProgramId: 'prog-k12-upper', applicationNumber: 'APP-2026-04211', applicantName: 'Liam Gallagher', roundType: 'K12_STANDARD', feeStatus: 'PAID', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-10-10T11:00:00Z', version: 6, status: 'ACTIVE', isDeleted: false },
+          { id: 'app-chloe-brooks', inquiryId: 'inq-chloe-brooks', targetTermId: 'term-fall-2026', targetProgramId: 'prog-bs-bio', applicationNumber: 'APP-2026-04170', applicantName: 'Chloe Brooks', roundType: 'EARLY_DECISION', feeStatus: 'WAIVED', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-10-08T15:10:00Z', version: 6, status: 'ACTIVE', isDeleted: false },
+          { id: 'app-sora-takahashi', inquiryId: 'inq-sora-takahashi', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ms-ds', applicationNumber: 'APP-2026-04225', applicantName: 'Sora Takahashi', roundType: 'ROLLING', feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true, submittedAt: '2026-10-28T06:30:00Z', version: 5, status: 'ACTIVE', isDeleted: false },
+          { id: 'app-zayd-mansoor', inquiryId: 'inq-zayd-mansoor', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ba-econ', applicationNumber: 'APP-2026-04238', applicantName: 'Zayd Al-Mansoor', roundType: 'REGULAR_DECISION', feeStatus: 'PAID', stage: 'DECISION_STAGED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, submittedAt: '2026-11-08T18:10:00Z', version: 4, status: 'ACTIVE', isDeleted: false },
+          { id: 'app-mateo-morales', inquiryId: 'inq-mateo-morales', targetTermId: 'term-fall-2026', targetProgramId: 'prog-ba-econ', applicationNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', roundType: 'REGULAR_DECISION', feeStatus: 'WAIVED', stage: 'AWAITING_CHECKLIST', currentReaderBin: 'NONE', requiresStudentVisa: false, submittedAt: '2026-11-02T16:40:00Z', version: 2, status: 'ACTIVE', isDeleted: false },
+          { id: 'app-elena-ortiz', inquiryId: 'inq-elena-ortiz', targetTermId: 'term-ay-2026-27', targetProgramId: 'prog-k12-upper', applicationNumber: 'APP-2026-04251', applicantName: 'Elena Ortiz', roundType: 'TRANSFER', feeStatus: 'UNPAID', stage: 'STARTED', currentReaderBin: 'NONE', requiresStudentVisa: false, submittedAt: null, version: 1, status: 'ACTIVE', isDeleted: false }
+        ],
+        EduReaderEvaluation: [
+          { id: 'eval-maya-r1', applicationId: 'app-maya-lin', readerEmployeeId: 'emp-marcus-thorne', readerSlot: 'FIRST_READER', conflictOfInterestRecused: false, academicScore: 92, extracurricularScore: 86, personalFitScore: 87.5, compositeReaderScore: 88.5, readerRecommendation: 'ADMIT', confidentialReaderNote: 'Strong AP Calculus BC & robotics team captain; siblings already thriving at Northbridge.', submittedAt: '2026-11-04T14:20:00Z', version: 1, status: 'SUBMITTED', isDeleted: false },
+          { id: 'eval-maya-r2-coi', applicationId: 'app-maya-lin', readerEmployeeId: 'emp-priya-nair', readerSlot: 'SECOND_READER', conflictOfInterestRecused: true, academicScore: 0, extracurricularScore: 0, personalFitScore: 0, compositeReaderScore: 0, readerRecommendation: null, confidentialReaderNote: 'COI Recusal Declared: Family neighbor in Brookline; file access revoked and reassigned to Reader 3.', submittedAt: '2026-11-05T09:10:00Z', version: 1, status: 'RECUSED_COI', isDeleted: false },
+          { id: 'eval-maya-r3', applicationId: 'app-maya-lin', readerEmployeeId: 'emp-daniel-kowalski', readerSlot: 'SECOND_READER', conflictOfInterestRecused: false, academicScore: 68, extracurricularScore: 62, personalFitScore: 62, compositeReaderScore: 64, readerRecommendation: 'DENY', confidentialReaderNote: 'Blinded second read: Concerned by limited humanities writing depth and competitive CS seat cap; split with Reader 1 -> auto-routed to COMMITTEE.', submittedAt: '2026-11-07T16:45:00Z', version: 1, status: 'SUBMITTED', isDeleted: false },
+          { id: 'eval-aarav-r1', applicationId: 'app-aarav-patel', readerEmployeeId: 'emp-priya-nair', readerSlot: 'FIRST_READER', conflictOfInterestRecused: false, academicScore: 91.5, extracurricularScore: 89, personalFitScore: 90, compositeReaderScore: 90.25, readerRecommendation: 'STRONG_ADMIT', confidentialReaderNote: 'Published bio-sensor preprint; alumni legacy tie; awaiting blinded SECOND_READER.', submittedAt: '2026-11-09T11:30:00Z', version: 1, status: 'SUBMITTED', isDeleted: false },
+          { id: 'eval-amara-r1', applicationId: 'app-amara-okafor', readerEmployeeId: 'emp-marcus-thorne', readerSlot: 'FIRST_READER', conflictOfInterestRecused: false, academicScore: 94, extracurricularScore: 88, personalFitScore: 91, compositeReaderScore: 91.2, readerRecommendation: 'STRONG_ADMIT', confidentialReaderNote: 'Top IB predicted 43/45; strong faculty interview score (4.90).', submittedAt: '2026-11-01T10:15:00Z', version: 1, status: 'SUBMITTED', isDeleted: false },
+          { id: 'eval-amara-chair', applicationId: 'app-amara-okafor', readerEmployeeId: 'emp-elena-vance', readerSlot: 'COMMITTEE_CHAIR', conflictOfInterestRecused: false, academicScore: 93, extracurricularScore: 89, personalFitScore: 92, compositeReaderScore: 91.5, readerRecommendation: 'STRONG_ADMIT', confidentialReaderNote: 'Approved conditional admit pending final IB transcript GPA >= 3.00 and I-20 affidavit.', submittedAt: '2026-11-12T15:00:00Z', version: 1, status: 'SUBMITTED', isDeleted: false },
+          { id: 'eval-zayd-r1', applicationId: 'app-zayd-mansoor', readerEmployeeId: 'emp-daniel-kowalski', readerSlot: 'FIRST_READER', conflictOfInterestRecused: false, academicScore: 81, extracurricularScore: 79, personalFitScore: 82, compositeReaderScore: 80.7, readerRecommendation: 'WAITLIST', confidentialReaderNote: 'Solid Economics interest; BA-ECON cohort waitlist candidate #1.', submittedAt: '2026-11-18T13:20:00Z', version: 1, status: 'SUBMITTED', isDeleted: false },
+          { id: 'eval-liam-chair', applicationId: 'app-liam-gallagher', readerEmployeeId: 'emp-rachel-osei', readerSlot: 'COMMITTEE_CHAIR', conflictOfInterestRecused: false, academicScore: 90, extracurricularScore: 87, personalFitScore: 93, compositeReaderScore: 90, readerRecommendation: 'ADMIT', confidentialReaderNote: 'Outstanding shadow day feedback + active #161 Grade 8 sibling Noah Gallagher.', submittedAt: '2026-10-28T14:40:00Z', version: 1, status: 'SUBMITTED', isDeleted: false }
+        ],
+        EduApplicationChecklistItem: [
+          { id: 'chk-maya-1', applicationId: 'app-maya-lin', phase: 'PRE_DECISION', isRequired: true, status: 'VERIFIED', isDeleted: false },
+          { id: 'chk-maya-2', applicationId: 'app-maya-lin', phase: 'PRE_DECISION', isRequired: true, status: 'VERIFIED', isDeleted: false },
+          { id: 'chk-maya-3', applicationId: 'app-maya-lin', phase: 'PRE_DECISION', isRequired: true, status: 'VERIFIED', isDeleted: false },
+          { id: 'chk-aarav-1', applicationId: 'app-aarav-patel', phase: 'PRE_DECISION', isRequired: true, status: 'VERIFIED', isDeleted: false },
+          { id: 'chk-aarav-2', applicationId: 'app-aarav-patel', phase: 'PRE_DECISION', isRequired: false, status: 'WAIVED', isDeleted: false }
+        ],
+        EduRecommendationRequest: [
+          { id: 'rec-maya-1', applicationId: 'app-maya-lin', recommenderName: 'Dr. Evelyn Harper', waivedRightToView: true, status: 'VERIFIED', isDeleted: false },
+          { id: 'rec-maya-2', applicationId: 'app-maya-lin', recommenderName: 'Mr. Arthur Pendelton', waivedRightToView: true, status: 'VERIFIED', isDeleted: false },
+          { id: 'rec-aarav-1', applicationId: 'app-aarav-patel', recommenderName: 'Ms. Monica Alvarez', waivedRightToView: true, status: 'VERIFIED', isDeleted: false },
+          { id: 'rec-amara-1', applicationId: 'app-amara-okafor', recommenderName: 'Mrs. Ngozi Adeyemi', waivedRightToView: true, status: 'SUBMITTED', isDeleted: false },
+          { id: 'rec-sora-1', applicationId: 'app-sora-takahashi', recommenderName: 'Hiroshi Sato (VP Engineering)', waivedRightToView: false, status: 'VERIFIED', isDeleted: false },
+          { id: 'rec-liam-1', applicationId: 'app-liam-gallagher', recommenderName: 'Ms. Patricia OConnor', waivedRightToView: true, status: 'VERIFIED', isDeleted: false }
+        ],
+        EduAdmissionDecision: [
+          { id: 'dec-liam', applicationId: 'app-liam-gallagher', decisionOutcome: 'ADMIT_UNCONDITIONAL', embargoStatus: 'RELEASED_TO_APPLICANT', isDeleted: false },
+          { id: 'dec-chloe', applicationId: 'app-chloe-brooks', decisionOutcome: 'ADMIT_UNCONDITIONAL', embargoStatus: 'RELEASED_TO_APPLICANT', isDeleted: false },
+          { id: 'dec-amara', applicationId: 'app-amara-okafor', decisionOutcome: 'ADMIT_CONDITIONAL', embargoStatus: 'RELEASED_TO_APPLICANT', isDeleted: false },
+          { id: 'dec-sora', applicationId: 'app-sora-takahashi', decisionOutcome: 'ADMIT_CONDITIONAL', embargoStatus: 'RELEASED_TO_APPLICANT', isDeleted: false },
+          { id: 'dec-zayd', applicationId: 'app-zayd-mansoor', decisionOutcome: 'WAITLIST', embargoStatus: 'STAGED_EMBARGOED', isDeleted: false },
+          { id: 'dec-aarav', applicationId: 'app-aarav-patel', decisionOutcome: 'DEFER', embargoStatus: 'APPROVED_SCHEDULED', isDeleted: false },
+          { id: 'dec-maya', applicationId: 'app-maya-lin', decisionOutcome: 'DENY', embargoStatus: 'STAGED_EMBARGOED', isDeleted: false }
+        ]
+      };
+
+      var state = {
+        employees: [],
+        applications: [],
+        evaluations: [],
+        inquiries: [],
+        programs: [],
+        terms: [],
+        checklists: [],
+        recommendations: [],
+        decisions: [],
+        employeeById: {},
+        programById: {},
+        termById: {},
+        inquiryById: {},
+        appById: {},
+        activeReaderId: null,
+        selectedAppId: null,
+        activeBin: 'ALL',
+        searchQuery: '',
+        filterProgram: 'ALL',
+        filterRound: 'ALL',
+        filterGov: 'ALL',
+        editingEvalId: null,
+        pendingConfirmFn: null,
+        threadByAppNumber: {
+          'APP-2026-04182': [
+            { author: 'Marcus Thorne (Reader 1)', time: 'Nov 4 · 2:22 PM', text: 'AP Calculus BC & Robotics leadership align well with BS-CS seat target. Noted active #161 sibling Ethan Lin (STU-2025-4410).' },
+            { author: 'Priya Nair (Reader 2)', time: 'Nov 5 · 9:10 AM', text: 'Declared COI recusal (Brookline family neighbor); file locked and routed to Daniel Kowalski.' },
+            { author: 'Daniel Kowalski (Reader 3)', time: 'Nov 7 · 4:46 PM', text: 'Submitted blinded co-read (64.00 DENY). Split divergence detected against Reader 1 (88.50 ADMIT) -> escalated to COMMITTEE.' }
+          ],
+          'APP-2026-04189': [
+            { author: 'Priya Nair (Reader 1)', time: 'Nov 9 · 11:32 AM', text: 'First Read submitted (90.25 STRONG_ADMIT). File routed to SECOND_READ under blind co-read lock.' }
+          ]
+        }
+      };
+
+      function loadSavedFilters() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.activeBin) state.activeBin = parsed.activeBin;
+            if (typeof parsed.searchQuery === 'string') state.searchQuery = parsed.searchQuery;
+            if (parsed.filterProgram) state.filterProgram = parsed.filterProgram;
+            if (parsed.filterRound) state.filterRound = parsed.filterRound;
+            if (parsed.filterGov) state.filterGov = parsed.filterGov;
+            if (parsed.activeReaderId) state.activeReaderId = parsed.activeReaderId;
+            if (parsed.selectedAppId) state.selectedAppId = parsed.selectedAppId;
+          }
+        } catch (_) {}
+      }
+
+      function saveFilters() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+            activeBin: state.activeBin,
+            searchQuery: state.searchQuery,
+            filterProgram: state.filterProgram,
+            filterRound: state.filterRound,
+            filterGov: state.filterGov,
+            activeReaderId: state.activeReaderId,
+            selectedAppId: state.selectedAppId
+          }));
+        } catch (_) {}
+      }
+
+      function rebuildLookupMaps() {
+        state.employeeById = {};
+        state.employees.forEach(function (e) { state.employeeById[e.id] = e; });
+        state.programById = {};
+        state.programs.forEach(function (p) { state.programById[p.id] = p; });
+        state.termById = {};
+        state.terms.forEach(function (t) { state.termById[t.id] = t; });
+        state.inquiryById = {};
+        state.inquiries.forEach(function (i) { state.inquiryById[i.id] = i; });
+        state.appById = {};
+        state.applications.forEach(function (a) { state.appById[a.id] = a; });
+      }
+
+      async function fetchData() {
+        var hasSdk = Boolean(window.rapiderApi && typeof window.rapiderApi.findSWR === 'function');
+        if (hasSdk) {
+          try {
+            var results = await Promise.all([
+              window.rapiderApi.findSWR('EduApplication', {}),
+              window.rapiderApi.findSWR('EduReaderEvaluation', {}),
+              window.rapiderApi.findSWR('EduAdmissionsInquiry', {}),
+              window.rapiderApi.findSWR('EduAcademicProgram', {}),
+              window.rapiderApi.findSWR('EduAcademicTerm', {}),
+              window.rapiderApi.findSWR('HrEmployee', {}),
+              window.rapiderApi.findSWR('EduApplicationChecklistItem', {}),
+              window.rapiderApi.findSWR('EduRecommendationRequest', {}),
+              window.rapiderApi.findSWR('EduAdmissionDecision', {})
+            ]);
+            var clean = function (arr) {
+              return Array.isArray(arr) ? arr.filter(function (item) { return item && item.isDeleted !== true; }) : [];
+            };
+            state.applications = clean(results[0]);
+            state.evaluations = clean(results[1]);
+            state.inquiries = clean(results[2]);
+            state.programs = clean(results[3]);
+            state.terms = clean(results[4]);
+            state.employees = clean(results[5]);
+            state.checklists = clean(results[6]);
+            state.recommendations = clean(results[7]);
+            state.decisions = clean(results[8]);
+          } catch (err) {
+            hydratePreviewFallback();
+            toast('Loaded offline preview dataset (' + (err && err.message ? err.message : 'SDK unavailable') + ')', 'warning');
+          }
+        } else {
+          hydratePreviewFallback();
+        }
+
+        rebuildLookupMaps();
+
+        // Default active reader to Daniel Kowalski or Marcus Thorne (preferring Marcus Thorne EMP-ADM-002 on first load)
+        if (!state.activeReaderId || !state.employeeById[state.activeReaderId]) {
+          var marcus = state.employees.find(function (e) { return e.employeeNumber === 'EMP-ADM-002'; }) || state.employees[0];
+          state.activeReaderId = marcus ? marcus.id : null;
+        }
+
+        populateProgramFilter();
+        syncFilterInputs();
+        renderAll();
+      }
+
+      function hydratePreviewFallback() {
+        state.applications = PREVIEW_SEED.EduApplication.slice();
+        state.evaluations = PREVIEW_SEED.EduReaderEvaluation.slice();
+        state.inquiries = PREVIEW_SEED.EduAdmissionsInquiry.slice();
+        state.programs = PREVIEW_SEED.EduAcademicProgram.slice();
+        state.terms = PREVIEW_SEED.EduAcademicTerm.slice();
+        state.employees = PREVIEW_SEED.HrEmployee.slice();
+        state.checklists = PREVIEW_SEED.EduApplicationChecklistItem.slice();
+        state.recommendations = PREVIEW_SEED.EduRecommendationRequest.slice();
+        state.decisions = PREVIEW_SEED.EduAdmissionDecision.slice();
+      }
+
+      function populateProgramFilter() {
+        var sel = document.getElementById('filterProgram');
+        if (!sel) return;
+        var current = state.filterProgram;
+        var opts = ['<option value="ALL">All Programs</option>'];
+        state.programs.forEach(function (p) {
+          opts.push('<option value="' + esc(p.code) + '">' + esc(p.code + ' — ' + p.title) + '</option>');
+        });
+        sel.innerHTML = opts.join('');
+        sel.value = current || 'ALL';
+      }
+
+      function syncFilterInputs() {
+        var searchEl = document.getElementById('queueSearchInput');
+        if (searchEl) searchEl.value = state.searchQuery || '';
+        var progEl = document.getElementById('filterProgram');
+        if (progEl) progEl.value = state.filterProgram || 'ALL';
+        var roundEl = document.getElementById('filterRound');
+        if (roundEl) roundEl.value = state.filterRound || 'ALL';
+        document.querySelectorAll('#govFilterPills .gov-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-gov') === state.filterGov);
+        });
+      }
+
+      function getReaderDisplayName(empId) {
+        var emp = state.employeeById[empId];
+        if (!emp) return 'Assigned Admissions Reader';
+        return emp.preferredName || ((emp.firstName || '') + ' ' + (emp.lastName || '')).trim() || emp.employeeNumber || 'Reader';
+      }
+
+      function getReaderEmpNumber(empId) {
+        var emp = state.employeeById[empId];
+        return emp && emp.employeeNumber ? emp.employeeNumber : 'STAFF';
+      }
+
+      function isDeanChair(empId) {
+        var emp = state.employeeById[empId];
+        if (!emp) return false;
+        return emp.employeeNumber === 'EMP-ADM-001' || /dean/i.test(emp.jobTitle || '');
+      }
+
+      function analyzeApplication(app) {
+        var evals = state.evaluations.filter(function (ev) { return ev.applicationId === app.id; });
+        var recusedEvals = evals.filter(function (ev) { return ev.conflictOfInterestRecused === true || ev.status === 'RECUSED_COI'; });
+        var submittedEvals = evals.filter(function (ev) { return ev.conflictOfInterestRecused !== true && ev.status !== 'RECUSED_COI'; });
+
+        var firstRead = submittedEvals.find(function (ev) { return ev.readerSlot === 'FIRST_READER'; }) || null;
+        var secondRead = submittedEvals.find(function (ev) { return ev.readerSlot === 'SECOND_READER'; }) || null;
+        var chairRead = submittedEvals.find(function (ev) { return ev.readerSlot === 'COMMITTEE_CHAIR'; }) || null;
+
+        // Detect split divergence: ADMIT/STRONG_ADMIT vs DENY, or score spread >= 15
+        var hasSplit = false;
+        var splitSummary = '';
+        if (firstRead && secondRead) {
+          var r1Admit = firstRead.readerRecommendation === 'ADMIT' || firstRead.readerRecommendation === 'STRONG_ADMIT';
+          var r2Deny = secondRead.readerRecommendation === 'DENY';
+          var r1Deny = firstRead.readerRecommendation === 'DENY';
+          var r2Admit = secondRead.readerRecommendation === 'ADMIT' || secondRead.readerRecommendation === 'STRONG_ADMIT';
+          var spread = Math.abs(Number(firstRead.compositeReaderScore || 0) - Number(secondRead.compositeReaderScore || 0));
+          if ((r1Admit && r2Deny) || (r1Deny && r2Admit) || spread >= 15) {
+            hasSplit = true;
+            splitSummary = (firstRead.readerRecommendation || 'SCORE') + ' (' + fmtScore(firstRead.compositeReaderScore) + ') vs ' + (secondRead.readerRecommendation || 'SCORE') + ' (' + fmtScore(secondRead.compositeReaderScore) + ')';
+          }
+        }
+        if (app.currentReaderBin === 'COMMITTEE' && !hasSplit && submittedEvals.length >= 2) {
+          hasSplit = true;
+          splitSummary = 'Committee Escalation Review';
+        }
+
+        // Active reader COI check
+        var activeReaderRecused = recusedEvals.some(function (ev) { return ev.readerEmployeeId === state.activeReaderId; });
+        var activeReaderSubmitted = submittedEvals.some(function (ev) { return ev.readerEmployeeId === state.activeReaderId; });
+
+        // Blind Co-Read Gate (ADM-011):
+        // When active reader is NOT Dean Chair, NOT the FIRST_READER author, NOT recused,
+        // and FIRST_READER already submitted, and active reader has NOT submitted their own evaluation on this file
+        // while file is in SECOND_READ (or awaiting 2nd read), FIRST_READER scores are masked!
+        var blindLocked = false;
+        if (firstRead && !isDeanChair(state.activeReaderId) && !activeReaderRecused && !activeReaderSubmitted) {
+          if (firstRead.readerEmployeeId !== state.activeReaderId && (app.currentReaderBin === 'SECOND_READ' || !secondRead)) {
+            blindLocked = true;
+          }
+        }
+
+        var needsMyRead = !activeReaderRecused && !activeReaderSubmitted && (app.currentReaderBin === 'FIRST_READ' || app.currentReaderBin === 'SECOND_READ' || app.currentReaderBin === 'COMMITTEE');
+
+        return {
+          evals: evals,
+          recusedEvals: recusedEvals,
+          submittedEvals: submittedEvals,
+          firstRead: firstRead,
+          secondRead: secondRead,
+          chairRead: chairRead,
+          hasSplit: hasSplit,
+          splitSummary: splitSummary,
+          activeReaderRecused: activeReaderRecused,
+          activeReaderSubmitted: activeReaderSubmitted,
+          blindLocked: blindLocked,
+          needsMyRead: needsMyRead
+        };
+      }
+
+      function getBinApps() {
+        // Active reader bin queue excludes NONE unless user explicitly filters or searches?
+        // In holistic-reader, queued bins are FIRST_READ, SECOND_READ, COMMITTEE, DEAN_FINAL.
+        return state.applications.filter(function (app) {
+          return app.currentReaderBin && app.currentReaderBin !== 'NONE';
+        });
+      }
+
+      function getFilteredApps() {
+        var queued = getBinApps();
+        var q = (state.searchQuery || '').trim().toLowerCase();
+
+        var filtered = queued.filter(function (app) {
+          var meta = analyzeApplication(app);
+          var prog = state.programById[app.targetProgramId];
+          var progCode = prog ? prog.code : '';
+          var progTitle = prog ? prog.title : '';
+
+          if (state.activeBin === 'COI_ESCALATIONS') {
+            if (meta.recusedEvals.length === 0 && !meta.hasSplit) return false;
+          } else if (state.activeBin !== 'ALL') {
+            if (app.currentReaderBin !== state.activeBin) return false;
+          }
+
+          if (state.filterProgram !== 'ALL' && progCode !== state.filterProgram) return false;
+          if (state.filterRound !== 'ALL' && app.roundType !== state.filterRound) return false;
+
+          if (state.filterGov === 'SPLIT_ONLY' && !meta.hasSplit) return false;
+          if (state.filterGov === 'COI_ONLY' && meta.recusedEvals.length === 0) return false;
+          if (state.filterGov === 'NEEDS_MY_READ' && !meta.needsMyRead) return false;
+
+          if (q) {
+            var readerNames = meta.evals.map(function (ev) { return getReaderDisplayName(ev.readerEmployeeId); }).join(' ');
+            var haystack = [
+              app.applicantName,
+              app.applicationNumber,
+              progCode,
+              progTitle,
+              app.roundType,
+              app.currentReaderBin,
+              readerNames
+            ].join(' ').toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        var binPriority = { COMMITTEE: 0, SECOND_READ: 1, FIRST_READ: 2, DEAN_FINAL: 3 };
+        filtered.sort(function (a, b) {
+          var pa = binPriority[a.currentReaderBin] !== undefined ? binPriority[a.currentReaderBin] : 9;
+          var pb = binPriority[b.currentReaderBin] !== undefined ? binPriority[b.currentReaderBin] : 9;
+          if (pa !== pb) return pa - pb;
+          return String(a.applicationNumber || '').localeCompare(String(b.applicationNumber || ''));
+        });
+        return filtered;
+      }
+
+      function renderReaderIdentityBar() {
+        var container = document.getElementById('readerIdentitySwitcher');
+        var roleNote = document.getElementById('activeReaderRoleNote');
+        if (!container) return;
+
+        var keyReaders = state.employees.filter(function (e) {
+          return ['EMP-ADM-002', 'EMP-ADM-003', 'EMP-ADM-004', 'EMP-ADM-001'].indexOf(e.employeeNumber) !== -1;
+        });
+        if (keyReaders.length === 0) keyReaders = state.employees.slice(0, 4);
+
+        var slotLabelMap = {
+          'EMP-ADM-002': 'Reader 1 · NE/STEM',
+          'EMP-ADM-003': 'Reader 2 · West Coast',
+          'EMP-ADM-004': 'Reader 3 · Mid-Atlantic',
+          'EMP-ADM-001': 'Dean · Committee Chair'
+        };
+
+        container.innerHTML = keyReaders.map(function (emp) {
+          var isActive = emp.id === state.activeReaderId;
+          var roleSub = slotLabelMap[emp.employeeNumber] || emp.jobTitle || 'Reader';
+          return (
+            '<button type="button" class="reader-pill' + (isActive ? ' active' : '') + '" data-reader-id="' + esc(emp.id) + '">' +
+              '<span>' + esc(emp.preferredName || (emp.firstName + ' ' + emp.lastName)) + '</span>' +
+              '<span class="reader-pill-sub">' + esc(roleSub) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var activeEmp = state.employeeById[state.activeReaderId];
+        if (roleNote && activeEmp) {
+          roleNote.textContent = (activeEmp.employeeNumber || '') + ' · ' + (activeEmp.jobTitle || 'Admissions Reader');
+        }
+
+        // Telemetry counts across queued applications
+        var queued = getBinApps();
+        var splitCount = 0;
+        var coiCount = 0;
+        queued.forEach(function (app) {
+          var m = analyzeApplication(app);
+          if (m.hasSplit) splitCount++;
+          if (m.recusedEvals.length > 0) coiCount++;
+        });
+        var elBin = document.getElementById('statActiveBinCount');
+        var elSplit = document.getElementById('statSplitCount');
+        var elCoi = document.getElementById('statCoiCount');
+        if (elBin) elBin.textContent = String(queued.length);
+        if (elSplit) elSplit.textContent = String(splitCount);
+        if (elCoi) elCoi.textContent = String(coiCount);
+      }
+
+      function renderBinTabs() {
+        var row = document.getElementById('binTabsRow');
+        if (!row) return;
+        var queued = getBinApps();
+        var counts = {
+          ALL: queued.length,
+          FIRST_READ: 0,
+          SECOND_READ: 0,
+          COMMITTEE: 0,
+          DEAN_FINAL: 0,
+          COI_ESCALATIONS: 0
+        };
+        queued.forEach(function (app) {
+          if (counts[app.currentReaderBin] !== undefined) counts[app.currentReaderBin]++;
+          var m = analyzeApplication(app);
+          if (m.hasSplit || m.recusedEvals.length > 0) counts.COI_ESCALATIONS++;
+        });
+
+        var defs = [
+          { key: 'ALL', label: 'All Queued Bins', icon: 'fa-layer-group' },
+          { key: 'FIRST_READ', label: '1st Read', icon: 'fa-1' },
+          { key: 'SECOND_READ', label: '2nd Read', icon: 'fa-2' },
+          { key: 'COMMITTEE', label: 'Committee Split', icon: 'fa-scale-balanced', alert: counts.COMMITTEE > 0 },
+          { key: 'DEAN_FINAL', label: 'Dean Final', icon: 'fa-gavel' },
+          { key: 'COI_ESCALATIONS', label: 'COI & Divergences', icon: 'fa-user-shield', alert: counts.COI_ESCALATIONS > 0 }
+        ];
+
+        row.innerHTML = defs.map(function (d) {
+          var active = state.activeBin === d.key;
+          return (
+            '<button type="button" class="bin-tab' + (active ? ' active' : '') + '" data-bin="' + esc(d.key) + '" role="tab" aria-selected="' + (active ? 'true' : 'false') + '">' +
+              '<i class="fas ' + esc(d.icon) + '"></i>' +
+              '<span>' + esc(d.label) + '</span>' +
+              '<span class="bin-count tabular' + (d.alert && !active ? ' alert' : '') + '">' + counts[d.key] + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderActiveFilterTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        var chips = [];
+        if (state.activeBin && state.activeBin !== 'ALL') {
+          chips.push({ key: 'activeBin', label: 'Bin: ' + state.activeBin });
+        }
+        if (state.searchQuery && state.searchQuery.trim()) {
+          chips.push({ key: 'searchQuery', label: 'Search: "' + state.searchQuery.trim() + '"' });
+        }
+        if (state.filterProgram && state.filterProgram !== 'ALL') {
+          chips.push({ key: 'filterProgram', label: 'Program: ' + state.filterProgram });
+        }
+        if (state.filterRound && state.filterRound !== 'ALL') {
+          chips.push({ key: 'filterRound', label: 'Round: ' + state.filterRound });
+        }
+        if (state.filterGov && state.filterGov !== 'ALL') {
+          chips.push({ key: 'filterGov', label: 'Governance: ' + state.filterGov });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span class="active-filter-label">Active Filters:</span>' +
+          chips.map(function (c) {
+            return (
+              '<span class="filter-chip">' +
+                '<span>' + esc(c.label) + '</span>' +
+                '<button type="button" data-clear-filter="' + esc(c.key) + '" aria-label="Remove filter">&times;</button>' +
+              '</span>'
+            );
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters" data-action="clear-all-filters">Clear all</button>';
+      }
+
+      function renderQueue(filtered) {
+        var listEl = document.getElementById('binQueueList');
+        var emptyEl = document.getElementById('queueEmptyState');
+        var countBadge = document.getElementById('queueResultCount');
+        if (!listEl || !emptyEl) return;
+
+        if (countBadge) {
+          countBadge.textContent = filtered.length + (filtered.length === 1 ? ' file' : ' files');
+        }
+
+        if (filtered.length === 0) {
+          listEl.style.display = 'none';
+          listEl.innerHTML = '';
+          emptyEl.style.display = 'flex';
+          var emptyDesc = document.getElementById('queueEmptyDesc');
+          if (emptyDesc) {
+            var waitingChecklistCount = state.applications.filter(function (a) { return a.currentReaderBin === 'NONE'; }).length;
+            emptyDesc.textContent = state.activeBin === 'FIRST_READ' && waitingChecklistCount > 0
+              ? 'All completed applications have advanced past FIRST_READ. ' + waitingChecklistCount + ' files are currently in Applications & Checklists awaiting verification.'
+              : 'Adjust your bin tab, round, or governance filter to view active reader dossiers.';
+          }
+          return;
+        }
+
+        listEl.style.display = 'flex';
+        emptyEl.style.display = 'none';
+
+        // Ensure selectedAppId points to an item in filtered list (preferring COMMITTEE / Maya Lin first if unset)
+        var selectedExists = filtered.some(function (a) { return a.id === state.selectedAppId; });
+        if (!selectedExists) {
+          state.selectedAppId = filtered[0].id;
+        }
+
+        listEl.innerHTML = filtered.map(function (app) {
+          var meta = analyzeApplication(app);
+          var prog = state.programById[app.targetProgramId];
+          var term = state.termById[app.targetTermId];
+          var inq = state.inquiryById[app.inquiryId];
+          var isSelected = app.id === state.selectedAppId;
+
+          var chks = state.checklists.filter(function (c) { return c.applicationId === app.id && c.phase === 'PRE_DECISION'; });
+          var chksVerified = chks.filter(function (c) { return c.status === 'VERIFIED' || c.status === 'WAIVED'; }).length;
+          var recs = state.recommendations.filter(function (r) { return r.applicationId === app.id; });
+          var waivedCount = recs.filter(function (r) { return r.waivedRightToView === true; }).length;
+
+          var statusChips = [];
+          if (meta.activeReaderRecused) {
+            statusChips.push('<span class="tag tag-danger"><i class="fas fa-ban"></i> COI Locked Out</span>');
+          } else if (meta.hasSplit) {
+            statusChips.push('<span class="tag tag-danger"><i class="fas fa-code-branch"></i> Split: ' + esc(meta.splitSummary) + '</span>');
+          } else if (meta.blindLocked) {
+            statusChips.push('<span class="tag tag-primary"><i class="fas fa-eye-slash"></i> Blind Lock Active</span>');
+          } else if (app.currentReaderBin === 'SECOND_READ') {
+            statusChips.push('<span class="tag tag-warn"><i class="fas fa-hourglass-half"></i> Awaiting 2nd Read</span>');
+          } else if (app.currentReaderBin === 'DEAN_FINAL') {
+            statusChips.push('<span class="tag tag-ok"><i class="fas fa-check-double"></i> Dean Final</span>');
+          }
+
+          if (meta.recusedEvals.length > 0 && !meta.activeReaderRecused) {
+            statusChips.push('<span class="tag tag-warn"><i class="fas fa-user-shield"></i> COI Recusal Logged</span>');
+          }
+
+          if (inq && Array.isArray(inq.priorityFlags) && inq.priorityFlags.length > 0) {
+            statusChips.push('<span class="tag tag-info">' + esc(inq.priorityFlags[0]) + '</span>');
+          } else if (app.requiresStudentVisa) {
+            statusChips.push('<span class="tag tag-info">F-1 Visa</span>');
+          }
+
+          var binTagClass = app.currentReaderBin === 'COMMITTEE' ? 'tag-danger' : app.currentReaderBin === 'SECOND_READ' ? 'tag-warn' : app.currentReaderBin === 'DEAN_FINAL' ? 'tag-ok' : 'tag-primary';
+
+          return (
+            '<div class="queue-card' + (isSelected ? ' selected' : '') + (meta.hasSplit ? ' has-split' : '') + '" data-select-app="' + esc(app.id) + '">' +
+              '<div class="queue-card-top">' +
+                '<div>' +
+                  '<a class="queue-app-link" href="#/application-reader-detail/' + encodeURIComponent(app.id) + '" data-record-code="' + esc(app.applicationNumber) + '">' +
+                    '<span>' + esc(app.applicantName) + '</span>' +
+                  '</a>' +
+                  '<div class="queue-app-num tabular">' + esc(app.applicationNumber) + '</div>' +
+                '</div>' +
+                '<span class="tag ' + binTagClass + '">' + esc(app.currentReaderBin) + '</span>' +
+              '</div>' +
+              '<div class="queue-meta">' +
+                '<span><strong>' + esc(prog ? prog.code : 'PROGRAM') + '</strong></span>' +
+                '<span>·</span>' +
+                '<span>' + esc(term ? term.code : 'TERM') + '</span>' +
+                '<span>·</span>' +
+                '<span>' + esc(app.roundType) + '</span>' +
+              '</div>' +
+              '<div class="queue-tags">' + statusChips.slice(0, 3).join('') + '</div>' +
+              '<div class="queue-foot">' +
+                '<span class="tabular">' + (chks.length > 0 ? chksVerified + '/' + chks.length + ' Checklist' : 'Checklist Cleared') + ' · ' + waivedCount + ' FERPA-Waived Recs</span>' +
+                '<span>' + meta.submittedEvals.length + ' Read' + (meta.submittedEvals.length === 1 ? '' : 's') + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderInspector(filtered) {
+        var emptyEl = document.getElementById('inspectorEmptyState');
+        var contentEl = document.getElementById('inspectorContent');
+        if (!emptyEl || !contentEl) return;
+
+        var app = filtered.find(function (a) { return a.id === state.selectedAppId; }) || filtered[0] || null;
+        if (!app) {
+          emptyEl.style.display = 'flex';
+          contentEl.style.display = 'none';
+          contentEl.innerHTML = '';
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        contentEl.style.display = 'flex';
+
+        var meta = analyzeApplication(app);
+        var prog = state.programById[app.targetProgramId];
+        var term = state.termById[app.targetTermId];
+        var inq = state.inquiryById[app.inquiryId];
+        var dec = state.decisions.find(function (d) { return d.applicationId === app.id; }) || null;
+
+        var html = [];
+
+        // Dossier Summary Header
+        html.push(
+          '<div class="dossier-hero">' +
+            '<div>' +
+              '<div class="dossier-title-row">' +
+                '<a class="dossier-name" href="#/application-reader-detail/' + encodeURIComponent(app.id) + '" data-record-code="' + esc(app.applicationNumber) + '">' + esc(app.applicantName) + '</a>' +
+                '<span class="tag tag-neutral tabular">' + esc(app.applicationNumber) + '</span>' +
+                '<span class="tag ' + (app.currentReaderBin === 'COMMITTEE' ? 'tag-danger' : app.currentReaderBin === 'SECOND_READ' ? 'tag-warn' : 'tag-ok') + '">' + esc(app.currentReaderBin) + '</span>' +
+              '</div>' +
+              '<div class="dossier-sub">' +
+                '<span><strong>' + esc(prog ? prog.code + ' — ' + prog.title : '') + '</strong></span>' +
+                '<span>·</span>' +
+                '<span>' + esc(term ? term.name : '') + '</span>' +
+                '<span>·</span>' +
+                '<span>Round: ' + esc(app.roundType) + '</span>' +
+                '<span>·</span>' +
+                '<span>Submitted ' + esc(fmtDate(app.submittedAt)) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="dossier-actions">' +
+              '<a class="btn btn-sm" href="#/application-reader-detail/' + encodeURIComponent(app.id) + '">' +
+                '<i class="fas fa-columns"></i><span>Open Full Split-Screen Dossier</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>'
+        );
+
+        // Priority / Sibling / Decision Link Strip
+        if ((inq && inq.priorityFlags && inq.priorityFlags.length > 0) || dec) {
+          var siblingNote = app.applicationNumber === 'APP-2026-04182'
+            ? 'Linked #161 Sibling: STU-2025-4410 · Ethan Lin (Grade 11)'
+            : app.applicationNumber === 'APP-2026-04211'
+              ? 'Linked #161 Sibling: STU-2025-4418 · Noah Gallagher (Grade 8)'
+              : (inq && inq.priorityFlags && inq.priorityFlags.length > 0 ? 'Priority Household Tie: ' + inq.priorityFlags.join(', ') : 'Active Decision Record');
+          html.push(
+            '<div class="sibling-strip">' +
+              '<span><i class="fas fa-link" style="margin-right:6px;"></i><strong>' + esc(siblingNote) + '</strong></span>' +
+              (dec ? '<span>Staged Outcome: <strong>' + esc(dec.decisionOutcome) + '</strong> (' + esc(dec.embargoStatus) + ')</span>' : '') +
+            '</div>'
+          );
+        }
+
+        // HARD GATE 1: COI Lock-Out Shield (ADM-012)
+        if (meta.activeReaderRecused) {
+          var myRecusal = meta.recusedEvals.find(function (ev) { return ev.readerEmployeeId === state.activeReaderId; });
+          html.push(
+            '<div class="coi-lock-shield" id="coiLockShield">' +
+              '<div class="coi-lock-head">' +
+                '<div class="coi-lock-icon"><i class="fas fa-user-shield"></i></div>' +
+                '<div>' +
+                  '<h3>Conflict-of-Interest Lock-Out Active (Access Revoked)</h3>' +
+                  '<p><strong>' + esc(getReaderDisplayName(state.activeReaderId)) + '</strong> declared a Conflict of Interest on <strong>' + esc(app.applicationNumber + ' (' + app.applicantName + ')') + '</strong>. Rubric scores, confidential reader notes, recommendations, and committee deliberations are sealed for this account.</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="eval-note">' +
+                '<strong>Audit Record (' + esc(fmtDate(myRecusal && myRecusal.submittedAt)) + '):</strong> ' +
+                esc((myRecusal && myRecusal.confidentialReaderNote) || 'COI Recusal Declared; file reassigned to alternate reader.') +
+              '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btnSwitchToChair" data-action="switch-to-chair" style="color: #ffffff !important;">' +
+                  '<i class="fas fa-gavel"></i><span>Switch to Committee Chair (Dr. Elena Vance)</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+          contentEl.innerHTML = html.join('');
+          return;
+        }
+
+        // Split Divergence Escalation Banner (ADM-011 / Journey 2)
+        if (meta.hasSplit && meta.firstRead && meta.secondRead && !meta.blindLocked) {
+          var spread = Math.abs(Number(meta.firstRead.compositeReaderScore || 0) - Number(meta.secondRead.compositeReaderScore || 0));
+          html.push(
+            '<div class="divergence-alert" id="splitDivergenceAlert">' +
+              '<div class="divergence-head">' +
+                '<div class="divergence-title">' +
+                  '<i class="fas fa-triangle-exclamation"></i>' +
+                  '<span>Split Divergence Escalation: ' + esc(meta.firstRead.readerRecommendation) + ' vs ' + esc(meta.secondRead.readerRecommendation) + ' (Δ ' + fmtScore(spread) + ' pts)</span>' +
+                '</div>' +
+                '<span class="tag tag-danger">Auto-Routed to COMMITTEE</span>' +
+              '</div>' +
+              '<div class="divergence-meter">' +
+                '<div class="div-side">' +
+                  '<div>' +
+                    '<div class="div-side-meta">Reader 1 · ' + esc(getReaderDisplayName(meta.firstRead.readerEmployeeId)) + '</div>' +
+                    '<div class="div-side-sub">' + esc(getReaderEmpNumber(meta.firstRead.readerEmployeeId)) + ' · FIRST_READER</div>' +
+                  '</div>' +
+                  '<span class="tag tag-ok tabular">' + esc(meta.firstRead.readerRecommendation) + ' · ' + fmtScore(meta.firstRead.compositeReaderScore) + '</span>' +
+                '</div>' +
+                '<div class="div-side">' +
+                  '<div>' +
+                    '<div class="div-side-meta">Reader 2 · ' + esc(getReaderDisplayName(meta.secondRead.readerEmployeeId)) + '</div>' +
+                    '<div class="div-side-sub">' + esc(getReaderEmpNumber(meta.secondRead.readerEmployeeId)) + ' · SECOND_READER</div>' +
+                  '</div>' +
+                  '<span class="tag tag-danger tabular">' + esc(meta.secondRead.readerRecommendation) + ' · ' + fmtScore(meta.secondRead.compositeReaderScore) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+                '<span style="font-size:12px;color:var(--ink);">' +
+                  (meta.recusedEvals.length > 0 ? 'Includes COI recusal by ' + esc(getReaderDisplayName(meta.recusedEvals[0].readerEmployeeId)) + ' and alternate reassignment.' : 'Committee Chair tie-breaker required before staging final decision.') +
+                '</span>' +
+                '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-action="record-chair-read" data-app-id="' + esc(app.id) + '" style="color: #ffffff !important;">' +
+                    '<i class="fas fa-gavel"></i><span>Record Committee Chair Read</span>' +
+                  '</button>' +
+                  '<a class="btn btn-sm" href="#/decisions-aid">' +
+                    '<i class="fas fa-award"></i><span>Open Decisions &amp; Aid</span>' +
+                  '</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        // HARD GATE 2: Blind Co-Read Lock Box (ADM-011)
+        if (meta.blindLocked) {
+          html.push(
+            '<div class="blind-gate-box" id="blindReadGateBox">' +
+              '<div class="blind-gate-copy">' +
+                '<div class="blind-gate-icon"><i class="fas fa-eye-slash"></i></div>' +
+                '<div>' +
+                  '<h4>Blind Co-Read Active — Submit Your Read to Reveal Co-Reader Scores</h4>' +
+                  '<p>FIRST_READER scores, recommendation, and confidential notes from <strong>' + esc(getReaderDisplayName(meta.firstRead.readerEmployeeId)) + '</strong> are masked to preserve independent evaluation by <strong>' + esc(getReaderDisplayName(state.activeReaderId)) + '</strong>.</p>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-primary btn-sm" data-action="open-blind-eval" data-app-id="' + esc(app.id) + '" style="color: #ffffff !important;">' +
+                '<i class="fas fa-pen-to-square"></i><span>Submit Blind Co-Read</span>' +
+              '</button>' +
+            '</div>'
+          );
+        }
+
+        // Multi-Reader Evaluation Cards
+        html.push('<div class="eval-slots-grid">');
+        if (meta.evals.length === 0) {
+          html.push(
+            '<div class="eval-card">' +
+              '<div style="font-size:13px;color:var(--muted);">No holistic reader evaluations have been submitted for this file yet. Submit a FIRST_READER evaluation to initiate blind co-review.</div>' +
+            '</div>'
+          );
+        } else {
+          meta.evals.forEach(function (ev) {
+            var isRecused = ev.conflictOfInterestRecused === true || ev.status === 'RECUSED_COI';
+            var isBlindMasked = meta.blindLocked && ev.readerSlot === 'FIRST_READER' && !isRecused;
+            var isMine = ev.readerEmployeeId === state.activeReaderId && !isRecused;
+            var readerName = getReaderDisplayName(ev.readerEmployeeId);
+            var empNum = getReaderEmpNumber(ev.readerEmployeeId);
+
+            if (isRecused) {
+              html.push(
+                '<div class="eval-card recused">' +
+                  '<div class="eval-card-head">' +
+                    '<div class="eval-reader-info">' +
+                      '<span class="eval-avatar">' + esc(initials(readerName)) + '</span>' +
+                      '<div>' +
+                        '<div style="font-weight:700;font-size:13px;">' + esc(readerName) + ' <span class="tabular" style="font-weight:500;color:var(--muted);font-size:11.5px;">(' + esc(empNum) + ')</span></div>' +
+                        '<div style="font-size:11.5px;color:var(--muted);">Slot: ' + esc(ev.readerSlot) + ' · ' + esc(fmtDate(ev.submittedAt)) + '</div>' +
+                      '</div>' +
+                    '</div>' +
+                    '<span class="tag tag-danger"><i class="fas fa-ban"></i> RECUSED_COI</span>' +
+                  '</div>' +
+                  '<div class="eval-note">' + esc(ev.confidentialReaderNote || 'Conflict of interest recusal declared; access revoked.') + '</div>' +
+                '</div>'
+              );
+              return;
+            }
+
+            if (isBlindMasked) {
+              html.push(
+                '<div class="eval-card">' +
+                  '<div class="eval-card-head">' +
+                    '<div class="eval-reader-info">' +
+                      '<span class="eval-avatar"><i class="fas fa-lock"></i></span>' +
+                      '<div>' +
+                        '<div style="font-weight:700;font-size:13px;">' + esc(readerName) + ' <span style="font-weight:500;color:var(--muted);font-size:11.5px;">(Blinded)</span></div>' +
+                        '<div style="font-size:11.5px;color:var(--muted);">Slot: ' + esc(ev.readerSlot) + ' · Submitted ' + esc(fmtDate(ev.submittedAt)) + '</div>' +
+                      '</div>' +
+                    '</div>' +
+                    '<span class="tag tag-primary"><i class="fas fa-eye-slash"></i> Scores Masked</span>' +
+                  '</div>' +
+                  '<div class="eval-note" style="color:var(--muted);">Rubric dimensions and recommendation are hidden until your independent SECOND_READER evaluation is submitted.</div>' +
+                '</div>'
+              );
+              return;
+            }
+
+            var recTag = ev.readerRecommendation === 'STRONG_ADMIT' || ev.readerRecommendation === 'ADMIT'
+              ? 'tag-ok'
+              : ev.readerRecommendation === 'DENY'
+                ? 'tag-danger'
+                : 'tag-warn';
+
+            html.push(
+              '<div class="eval-card">' +
+                '<div class="eval-card-head">' +
+                  '<div class="eval-reader-info">' +
+                    '<span class="eval-avatar">' + esc(initials(readerName)) + '</span>' +
+                    '<div>' +
+                      '<div style="font-weight:700;font-size:13px;">' + esc(readerName) + ' <span class="tabular" style="font-weight:500;color:var(--muted);font-size:11.5px;">(' + esc(empNum) + ')</span></div>' +
+                      '<div style="font-size:11.5px;color:var(--muted);">Slot: ' + esc(ev.readerSlot) + ' · Submitted ' + esc(fmtDate(ev.submittedAt)) + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;align-items:center;gap:6px;">' +
+                    '<span class="tag ' + recTag + '">' + esc(ev.readerRecommendation || 'SUBMITTED') + '</span>' +
+                    ((isMine || isDeanChair(state.activeReaderId)) ? (
+                      '<button type="button" class="btn btn-xs" data-edit-eval="' + esc(ev.id) + '">' +
+                        '<i class="fas fa-edit mr-1"></i><span>Edit</span>' +
+                      '</button>' +
+                      '<button type="button" class="btn btn-xs btn-icon-xs btn-danger-outline" data-delete-eval="' + esc(ev.id) + '" title="Delete" aria-label="Delete">' +
+                        '<i class="fas fa-trash-alt"></i>' +
+                      '</button>'
+                    ) : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="eval-scores-row">' +
+                  '<div class="score-pill-box">' +
+                    '<span class="score-label">Academic (40%)</span>' +
+                    '<span class="score-num tabular">' + fmtScore(ev.academicScore) + '</span>' +
+                    '<div class="score-bar-track"><div class="score-bar-fill" style="width:' + Math.min(100, Math.max(0, Number(ev.academicScore || 0))) + '%;"></div></div>' +
+                  '</div>' +
+                  '<div class="score-pill-box">' +
+                    '<span class="score-label">Extracurricular (30%)</span>' +
+                    '<span class="score-num tabular">' + fmtScore(ev.extracurricularScore) + '</span>' +
+                    '<div class="score-bar-track"><div class="score-bar-fill" style="width:' + Math.min(100, Math.max(0, Number(ev.extracurricularScore || 0))) + '%;"></div></div>' +
+                  '</div>' +
+                  '<div class="score-pill-box">' +
+                    '<span class="score-label">Personal Fit (30%)</span>' +
+                    '<span class="score-num tabular">' + fmtScore(ev.personalFitScore) + '</span>' +
+                    '<div class="score-bar-track"><div class="score-bar-fill" style="width:' + Math.min(100, Math.max(0, Number(ev.personalFitScore || 0))) + '%;"></div></div>' +
+                  '</div>' +
+                  '<div class="score-pill-box composite">' +
+                    '<span class="score-label">Composite Score</span>' +
+                    '<span class="score-num tabular">' + fmtScore(ev.compositeReaderScore) + '</span>' +
+                    '<div class="score-bar-track"><div class="score-bar-fill" style="width:' + Math.min(100, Math.max(0, Number(ev.compositeReaderScore || 0))) + '%;"></div></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="eval-note">' + esc(ev.confidentialReaderNote || 'No confidential note recorded.') + '</div>' +
+              '</div>'
+            );
+          });
+        }
+        html.push('</div>');
+
+        // COI & Governance Action Bar
+        html.push(
+          '<div class="gov-action-bar">' +
+            '<div class="gov-action-group">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-action="open-eval-for-app" data-app-id="' + esc(app.id) + '" style="color: #ffffff !important;">' +
+                '<i class="fas fa-pen-to-square"></i><span>' + (meta.activeReaderSubmitted ? 'Update My Evaluation' : 'Submit My Evaluation') + '</span>' +
+              '</button>' +
+              '<button type="button" class="btn btn-sm btn-danger-outline" data-action="declare-coi" data-app-id="' + esc(app.id) + '">' +
+                '<i class="fas fa-user-shield"></i><span>Declare Conflict of Interest</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="gov-action-group">' +
+              '<select class="filter-select" id="routeBinSelect" data-app-id="' + esc(app.id) + '" aria-label="Route application to reader bin" style="height:30px;font-size:12px;">' +
+                '<option value="FIRST_READ"' + (app.currentReaderBin === 'FIRST_READ' ? ' selected' : '') + '>Bin: FIRST_READ</option>' +
+                '<option value="SECOND_READ"' + (app.currentReaderBin === 'SECOND_READ' ? ' selected' : '') + '>Bin: SECOND_READ</option>' +
+                '<option value="COMMITTEE"' + (app.currentReaderBin === 'COMMITTEE' ? ' selected' : '') + '>Bin: COMMITTEE</option>' +
+                '<option value="DEAN_FINAL"' + (app.currentReaderBin === 'DEAN_FINAL' ? ' selected' : '') + '>Bin: DEAN_FINAL</option>' +
+              '</select>' +
+              '<a class="btn btn-sm" href="#/decisions-aid">' +
+                '<i class="fas fa-award"></i><span>Decisions &amp; Aid</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>'
+        );
+
+        // Committee Deliberation Thread (projectChannelMessage)
+        var threadMsgs = state.threadByAppNumber[app.applicationNumber] || [];
+        html.push(
+          '<div class="thread-box">' +
+            '<div class="thread-head">' +
+              '<h4><i class="fas fa-comments" style="color: var(--primary);"></i> Committee Deliberation Thread (projectChannelMessage)</h4>' +
+              '<span class="tag tag-neutral"><i class="fas fa-lock"></i> Staff &amp; Committee Only · FERPA Isolated</span>' +
+            '</div>' +
+            '<div class="thread-messages" id="committeeThreadMessages">' +
+              (threadMsgs.length === 0
+                ? '<div style="font-size:12px;color:var(--muted);">No committee deliberation notes posted yet for ' + esc(app.applicationNumber) + '.</div>'
+                : threadMsgs.map(function (msg) {
+                    return (
+                      '<div class="thread-msg">' +
+                        '<div class="thread-msg-head">' +
+                          '<span class="thread-msg-author">' + esc(msg.author) + '</span>' +
+                          '<span>' + esc(msg.time) + '</span>' +
+                        '</div>' +
+                        '<div>' + esc(msg.text) + '</div>' +
+                      '</div>'
+                    );
+                  }).join('')) +
+            '</div>' +
+            '<form class="thread-form" id="committeeThreadForm" data-app-number="' + esc(app.applicationNumber) + '">' +
+              '<input type="text" id="committeeThreadInput" placeholder="Add internal committee note as ' + esc(getReaderDisplayName(state.activeReaderId)) + '..." required />' +
+              '<button type="submit" class="btn btn-sm btn-primary" id="btnPostThreadMsg" style="color: #ffffff !important;">Post Note</button>' +
+            '</form>' +
+          '</div>'
+        );
+
+        contentEl.innerHTML = html.join('');
+      }
+
+      function renderAll() {
+        renderReaderIdentityBar();
+        renderBinTabs();
+        renderActiveFilterTags();
+        var filtered = getFilteredApps();
+        renderQueue(filtered);
+        renderInspector(filtered);
+        saveFilters();
+      }
+
+      /* Evaluation Modal Helpers */
+      function computeComposite() {
+        var ac = parseFloat(document.getElementById('evalAcademicNum').value) || 0;
+        var ex = parseFloat(document.getElementById('evalExtraNum').value) || 0;
+        var fi = parseFloat(document.getElementById('evalFitNum').value) || 0;
+        var comp = ac * 0.4 + ex * 0.3 + fi * 0.3;
+        document.getElementById('evalCompositePreview').textContent = fmtScore(comp);
+        return Number(comp.toFixed(2));
+      }
+
+      function openEvalModal(opts) {
+        opts = opts || {};
+        var modal = document.getElementById('evalComposerModal');
+        var appSel = document.getElementById('evalAppSelect');
+        var readerSel = document.getElementById('evalReaderSelect');
+        var slotSel = document.getElementById('evalSlotSelect');
+        var recSel = document.getElementById('evalRecSelect');
+
+        var queued = getBinApps();
+        appSel.innerHTML = (queued.length > 0 ? queued : state.applications).map(function (a) {
+          return '<option value="' + esc(a.id) + '">' + esc(a.applicationNumber + ' — ' + a.applicantName) + '</option>';
+        }).join('');
+
+        readerSel.innerHTML = state.employees.map(function (e) {
+          return '<option value="' + esc(e.id) + '">' + esc((e.preferredName || e.firstName + ' ' + e.lastName) + ' (' + (e.employeeNumber || 'STAFF') + ')') + '</option>';
+        }).join('');
+
+        var editEval = opts.evalId ? state.evaluations.find(function (ev) { return ev.id === opts.evalId; }) : null;
+        state.editingEvalId = editEval ? editEval.id : null;
+
+        document.getElementById('evalModalTitle').textContent = editEval ? 'Edit Reader Evaluation' : 'Submit Holistic Reader Evaluation';
+
+        if (editEval) {
+          appSel.value = editEval.applicationId;
+          readerSel.value = editEval.readerEmployeeId;
+          slotSel.value = editEval.readerSlot || 'FIRST_READER';
+          recSel.value = editEval.readerRecommendation || 'ADMIT';
+          setScorePair('Academic', editEval.academicScore);
+          setScorePair('Extra', editEval.extracurricularScore);
+          setScorePair('Fit', editEval.personalFitScore);
+          document.getElementById('evalNoteInput').value = editEval.confidentialReaderNote || '';
+        } else {
+          var targetAppId = opts.appId || state.selectedAppId || (queued[0] && queued[0].id);
+          if (targetAppId) appSel.value = targetAppId;
+          if (state.activeReaderId) readerSel.value = state.activeReaderId;
+          var targetApp = state.appById[targetAppId];
+          var defaultSlot = opts.slot || (targetApp && targetApp.currentReaderBin === 'COMMITTEE' ? (isDeanChair(state.activeReaderId) ? 'COMMITTEE_CHAIR' : 'SECOND_READER') : targetApp && targetApp.currentReaderBin === 'SECOND_READ' ? 'SECOND_READER' : 'FIRST_READER');
+          slotSel.value = defaultSlot;
+          recSel.value = 'ADMIT';
+          setScorePair('Academic', 88);
+          setScorePair('Extra', 85);
+          setScorePair('Fit', 86);
+          document.getElementById('evalNoteInput').value = '';
+        }
+
+        computeComposite();
+        modal.classList.add('open');
+      }
+
+      function setScorePair(prefix, val) {
+        var n = Math.min(100, Math.max(0, Number(val) || 0));
+        document.getElementById('eval' + prefix + 'Range').value = n;
+        document.getElementById('eval' + prefix + 'Num').value = n.toFixed(2);
+      }
+
+      function closeEvalModal() {
+        document.getElementById('evalComposerModal').classList.remove('open');
+        state.editingEvalId = null;
+      }
+
+      /* Custom Confirm & COI Modal */
+      function showConfirmModal(options) {
+        var modal = document.getElementById('rapiderConfirmModal');
+        document.getElementById('rapiderConfirmTitle').textContent = options.title || 'Confirm Action';
+        document.getElementById('rapiderConfirmMessage').textContent = options.message || '';
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = options.okText || 'Confirm';
+        okBtn.className = options.isDanger ? 'btn btn-danger' : 'btn btn-primary';
+        okBtn.style.cssText = 'color: #ffffff !important;';
+
+        var coiBox = document.getElementById('coiExtraFields');
+        if (options.isCoi) {
+          coiBox.style.display = 'flex';
+          document.getElementById('coiReasonInput').value = options.defaultReason || 'Personal or family acquaintance; recusing under COI policy.';
+          var reassignSel = document.getElementById('coiReassignSelect');
+          var alternates = state.employees.filter(function (e) { return e.id !== state.activeReaderId; });
+          reassignSel.innerHTML = alternates.map(function (e) {
+            return '<option value="' + esc(e.id) + '">' + esc((e.preferredName || e.firstName + ' ' + e.lastName) + ' (' + (e.employeeNumber || '') + ')') + '</option>';
+          }).join('');
+          var daniel = alternates.find(function (e) { return e.employeeNumber === 'EMP-ADM-004'; });
+          if (daniel) reassignSel.value = daniel.id;
+        } else {
+          coiBox.style.display = 'none';
+        }
+
+        state.pendingConfirmFn = options.onConfirm || null;
+        modal.classList.add('open');
+      }
+      window.showConfirmModal = showConfirmModal;
+
+      function closeConfirmModal() {
+        document.getElementById('rapiderConfirmModal').classList.remove('open');
+        state.pendingConfirmFn = null;
+      }
+
+      function clearSwrCaches() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache();
+          }
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      async function saveEvaluationSubmit(e) {
+        e.preventDefault();
+        var submitBtn = document.getElementById('btnSubmitEvalForm');
+        var origHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+
+        try {
+          var appId = document.getElementById('evalAppSelect').value;
+          var readerEmployeeId = document.getElementById('evalReaderSelect').value;
+          var readerSlot = document.getElementById('evalSlotSelect').value;
+          var readerRecommendation = document.getElementById('evalRecSelect').value;
+          var academicScore = Number(parseFloat(document.getElementById('evalAcademicNum').value || 0).toFixed(2));
+          var extracurricularScore = Number(parseFloat(document.getElementById('evalExtraNum').value || 0).toFixed(2));
+          var personalFitScore = Number(parseFloat(document.getElementById('evalFitNum').value || 0).toFixed(2));
+          var compositeReaderScore = computeComposite();
+          var confidentialReaderNote = document.getElementById('evalNoteInput').value.trim();
+
+          var payload = {
+            applicationId: appId,
+            readerEmployeeId: readerEmployeeId,
+            readerSlot: readerSlot,
+            conflictOfInterestRecused: false,
+            academicScore: academicScore,
+            extracurricularScore: extracurricularScore,
+            personalFitScore: personalFitScore,
+            compositeReaderScore: compositeReaderScore,
+            readerRecommendation: readerRecommendation,
+            confidentialReaderNote: confidentialReaderNote,
+            submittedAt: new Date().toISOString(),
+            status: 'SUBMITTED',
+            version: 1
+          };
+
+          if (state.editingEvalId) {
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduReaderEvaluation', state.editingEvalId, payload);
+            }
+            var idx = state.evaluations.findIndex(function (ev) { return ev.id === state.editingEvalId; });
+            if (idx !== -1) state.evaluations[idx] = Object.assign({}, state.evaluations[idx], payload);
+            toast('Updated reader evaluation (' + fmtScore(compositeReaderScore) + ' · ' + readerRecommendation + ').', 'success');
+          } else {
+            var created = null;
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              created = await window.rapiderApi.create('EduReaderEvaluation', payload);
+            }
+            state.evaluations.push(created || Object.assign({ id: 'eval-local-' + Date.now(), isDeleted: false }, payload));
+
+            // Automatic bin progression & split divergence detection
+            var app = state.appById[appId];
+            if (app) {
+              var nextBin = app.currentReaderBin;
+              var nextStage = app.stage;
+              var metaAfter = analyzeApplication(app);
+              if (readerSlot === 'FIRST_READER' && app.currentReaderBin === 'FIRST_READ') {
+                nextBin = 'SECOND_READ';
+              } else if (readerSlot === 'SECOND_READER') {
+                if (metaAfter.hasSplit) {
+                  nextBin = 'COMMITTEE';
+                  nextStage = 'IN_COMMITTEE';
+                } else {
+                  nextBin = 'DEAN_FINAL';
+                }
+              } else if (readerSlot === 'COMMITTEE_CHAIR') {
+                nextBin = 'DEAN_FINAL';
+              }
+              if (nextBin !== app.currentReaderBin || nextStage !== app.stage) {
+                app.currentReaderBin = nextBin;
+                app.stage = nextStage;
+                if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                  await window.rapiderApi.updateById('EduApplication', app.id, { currentReaderBin: nextBin, stage: nextStage });
+                }
+              }
+              state.selectedAppId = app.id;
+            }
+            toast('Submitted ' + readerSlot + ' evaluation (' + fmtScore(compositeReaderScore) + ' · ' + readerRecommendation + ').', 'success');
+          }
+
+          clearSwrCaches();
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('EDU_READER_EVALUATION_UPDATED', { applicationId: appId });
+          }
+          closeEvalModal();
+          renderAll();
+        } catch (err) {
+          toast('Unable to save evaluation: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+        }
+      }
+
+      async function executeCoiRecusal(app) {
+        var reason = (document.getElementById('coiReasonInput').value || '').trim() || 'Conflict of interest declared.';
+        var altId = document.getElementById('coiReassignSelect').value;
+        var altName = getReaderDisplayName(altId);
+        var activeName = getReaderDisplayName(state.activeReaderId);
+
+        var recusalPayload = {
+          applicationId: app.id,
+          readerEmployeeId: state.activeReaderId,
+          readerSlot: app.currentReaderBin === 'FIRST_READ' ? 'FIRST_READER' : 'SECOND_READER',
+          conflictOfInterestRecused: true,
+          academicScore: 0,
+          extracurricularScore: 0,
+          personalFitScore: 0,
+          compositeReaderScore: 0,
+          readerRecommendation: null,
+          confidentialReaderNote: 'COI Recusal Declared by ' + activeName + ': ' + reason + ' Reassigned to ' + altName + '.',
+          submittedAt: new Date().toISOString(),
+          status: 'RECUSED_COI',
+          version: 1
+        };
+
+        if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+          var created = await window.rapiderApi.create('EduReaderEvaluation', recusalPayload);
+          state.evaluations.push(created || Object.assign({ id: 'eval-coi-' + Date.now(), isDeleted: false }, recusalPayload));
+        } else {
+          state.evaluations.push(Object.assign({ id: 'eval-coi-' + Date.now(), isDeleted: false }, recusalPayload));
+        }
+
+        if (!state.threadByAppNumber[app.applicationNumber]) {
+          state.threadByAppNumber[app.applicationNumber] = [];
+        }
+        state.threadByAppNumber[app.applicationNumber].push({
+          author: activeName + ' (COI Lock)',
+          time: 'Just now',
+          text: 'COI recusal recorded (' + reason + '). Access revoked; reassigned to ' + altName + '.'
+        });
+
+        clearSwrCaches();
+        toast('COI recusal logged for ' + app.applicationNumber + '. Access sealed for ' + activeName + '; reassigned to ' + altName + '.', 'warning');
+        renderAll();
+      }
+
+      async function deleteEvaluation(evalId) {
+        var ev = state.evaluations.find(function (item) { return item.id === evalId; });
+        if (!ev) return;
+        var readerName = getReaderDisplayName(ev.readerEmployeeId);
+        showConfirmModal({
+          title: 'Delete Reader Evaluation',
+          message: 'Remove the ' + ev.readerSlot + ' evaluation by ' + readerName + ' (' + fmtScore(ev.compositeReaderScore) + ')? This action cannot be undone.',
+          okText: 'Delete Evaluation',
+          isDanger: true,
+          onConfirm: async function () {
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('EduReaderEvaluation', evalId);
+            }
+            state.evaluations = state.evaluations.filter(function (item) { return item.id !== evalId; });
+            clearSwrCaches();
+            toast('Deleted evaluation record.', 'success');
+            renderAll();
+          }
+        });
+      }
+
+      async function routeApplicationBin(appId, newBin) {
+        var app = state.appById[appId];
+        if (!app || app.currentReaderBin === newBin) return;
+        app.currentReaderBin = newBin;
+        if (newBin === 'COMMITTEE') app.stage = 'IN_COMMITTEE';
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          try {
+            await window.rapiderApi.updateById('EduApplication', appId, { currentReaderBin: newBin, stage: app.stage });
+            clearSwrCaches();
+          } catch (_) {}
+        }
+        toast('Routed ' + app.applicationNumber + ' to ' + newBin + ' bin.', 'success');
+        renderAll();
+      }
+
+      function runAiGovernanceQuery(promptText) {
+        var box = document.getElementById('aiResponseBox');
+        var q = (promptText || '').trim();
+        if (!q || !box) return;
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              route: 'holistic-reader',
+              selectedAppId: state.selectedAppId,
+              prompt: q
+            });
+          } catch (_) {}
+        }
+
+        var queued = getBinApps();
+        var splits = [];
+        var cois = [];
+        var secondWait = [];
+
+        queued.forEach(function (app) {
+          var m = analyzeApplication(app);
+          if (m.hasSplit) splits.push(app.applicationNumber + ' (' + app.applicantName + ': ' + m.splitSummary + ')');
+          if (m.recusedEvals.length > 0) cois.push(app.applicationNumber + ' (' + app.applicantName + ': ' + m.recusedEvals.map(function (r) { return getReaderDisplayName(r.readerEmployeeId); }).join(', ') + ')');
+          if (app.currentReaderBin === 'SECOND_READ') secondWait.push(app.applicationNumber + ' (' + app.applicantName + ')');
+        });
+
+        var items = [
+          '<li><strong>Active Reader Bins:</strong> ' + queued.length + ' applications queued across FIRST_READ, SECOND_READ, COMMITTEE, and DEAN_FINAL.</li>',
+          '<li><strong>Split Divergences (' + splits.length + '):</strong> ' + (splits.length ? esc(splits.join('; ')) : 'None currently flagged.') + '</li>',
+          '<li><strong>COI Recusal Locks (' + cois.length + '):</strong> ' + (cois.length ? esc(cois.join('; ')) : 'None active.') + '</li>',
+          '<li><strong>Blind SECOND_READ Queue (' + secondWait.length + '):</strong> ' + (secondWait.length ? esc(secondWait.join('; ')) : 'None awaiting 2nd read.') + '</li>'
+        ];
+
+        box.innerHTML =
+          '<div><strong>Factual Committee Brief</strong> for query: <em>"' + esc(q) + '"</em></div>' +
+          '<ul>' + items.join('') + '</ul>' +
+          '<div style="margin-top:8px;font-size:11.5px;color:var(--muted);">Grounded strictly in loaded EduApplication &amp; EduReaderEvaluation records (zero autonomous scoring).</div>';
+      }
+
+      /* Event Delegation & Wiring */
+      function bindEvents() {
+        // Sidebar mobile toggle
+        var sidebar = document.getElementById('suiteSidebar');
+        var shade = document.getElementById('sidebarShade');
+        var btnMobile = document.getElementById('btnMobileMenu');
+        if (btnMobile) {
+          btnMobile.addEventListener('click', function () {
+            sidebar.classList.add('open');
+            shade.classList.add('open');
+          });
+        }
+        if (shade) {
+          shade.addEventListener('click', function () {
+            sidebar.classList.remove('open');
+            shade.classList.remove('open');
+          });
+        }
+
+        document.getElementById('brandHomeBtn').addEventListener('click', function () {
+          navigateTo('admissions-pulse');
+        });
+
+        // Reader identity switcher
+        document.getElementById('readerIdentitySwitcher').addEventListener('click', function (e) {
+          var pill = e.target.closest('[data-reader-id]');
+          if (!pill) return;
+          state.activeReaderId = pill.getAttribute('data-reader-id');
+          renderAll();
+          toast('Switched active reader view to ' + getReaderDisplayName(state.activeReaderId), 'info');
+        });
+
+        // Bin tabs
+        document.getElementById('binTabsRow').addEventListener('click', function (e) {
+          var tab = e.target.closest('[data-bin]');
+          if (!tab) return;
+          state.activeBin = tab.getAttribute('data-bin');
+          renderAll();
+        });
+
+        // Search & filters
+        document.getElementById('queueSearchInput').addEventListener('input', function (e) {
+          state.searchQuery = e.target.value || '';
+          renderAll();
+        });
+        document.getElementById('filterProgram').addEventListener('change', function (e) {
+          state.filterProgram = e.target.value || 'ALL';
+          renderAll();
+        });
+        document.getElementById('filterRound').addEventListener('change', function (e) {
+          state.filterRound = e.target.value || 'ALL';
+          renderAll();
+        });
+        document.getElementById('govFilterPills').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-gov]');
+          if (!btn) return;
+          state.filterGov = btn.getAttribute('data-gov');
+          syncFilterInputs();
+          renderAll();
+        });
+
+        // Active filter chip removal & clear all
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          var clearOne = e.target.closest('[data-clear-filter]');
+          if (clearOne) {
+            var key = clearOne.getAttribute('data-clear-filter');
+            if (key === 'activeBin') state.activeBin = 'ALL';
+            if (key === 'searchQuery') state.searchQuery = '';
+            if (key === 'filterProgram') state.filterProgram = 'ALL';
+            if (key === 'filterRound') state.filterRound = 'ALL';
+            if (key === 'filterGov') state.filterGov = 'ALL';
+            syncFilterInputs();
+            renderAll();
+            return;
+          }
+          if (e.target.closest('#btnClearAllFilters')) {
+            state.activeBin = 'ALL';
+            state.searchQuery = '';
+            state.filterProgram = 'ALL';
+            state.filterRound = 'ALL';
+            state.filterGov = 'ALL';
+            syncFilterInputs();
+            renderAll();
+          }
+        });
+
+        // Empty state View All Bins
+        document.getElementById('btnViewAllBins').addEventListener('click', function () {
+          state.activeBin = 'ALL';
+          state.searchQuery = '';
+          state.filterProgram = 'ALL';
+          state.filterRound = 'ALL';
+          state.filterGov = 'ALL';
+          syncFilterInputs();
+          renderAll();
+        });
+
+        // Left queue selection
+        document.getElementById('binQueueList').addEventListener('click', function (e) {
+          if (e.target.closest('a.queue-app-link')) return;
+          var card = e.target.closest('[data-select-app]');
+          if (!card) return;
+          state.selectedAppId = card.getAttribute('data-select-app');
+          renderAll();
+        });
+
+        // Right inspector delegated actions
+        document.getElementById('triageInspector').addEventListener('click', function (e) {
+          var chairSwitch = e.target.closest('[data-action="switch-to-chair"]');
+          if (chairSwitch) {
+            var chair = state.employees.find(function (emp) { return emp.employeeNumber === 'EMP-ADM-001'; });
+            if (chair) {
+              state.activeReaderId = chair.id;
+              renderAll();
+              toast('Switched to Committee Chair (Dr. Elena Vance).', 'info');
+            }
+            return;
+          }
+
+          var blindBtn = e.target.closest('[data-action="open-blind-eval"]');
+          if (blindBtn) {
+            openEvalModal({ appId: blindBtn.getAttribute('data-app-id'), slot: 'SECOND_READER' });
+            return;
+          }
+
+          var chairBtn = e.target.closest('[data-action="record-chair-read"]');
+          if (chairBtn) {
+            openEvalModal({ appId: chairBtn.getAttribute('data-app-id'), slot: 'COMMITTEE_CHAIR' });
+            return;
+          }
+
+          var evalBtn = e.target.closest('[data-action="open-eval-for-app"]');
+          if (evalBtn) {
+            openEvalModal({ appId: evalBtn.getAttribute('data-app-id') });
+            return;
+          }
+
+          var coiBtn = e.target.closest('[data-action="declare-coi"]');
+          if (coiBtn) {
+            var app = state.appById[coiBtn.getAttribute('data-app-id')];
+            if (!app) return;
+            showConfirmModal({
+              title: 'Declare Conflict of Interest (COI)',
+              message: 'Declaring a Conflict of Interest on ' + app.applicationNumber + ' (' + app.applicantName + ') will immediately seal this dossier for ' + getReaderDisplayName(state.activeReaderId) + ' and reassign review to an alternate reader.',
+              okText: 'Confirm COI Recusal',
+              isDanger: true,
+              isCoi: true,
+              onConfirm: function () { return executeCoiRecusal(app); }
+            });
+            return;
+          }
+
+          var editBtn = e.target.closest('[data-edit-eval]');
+          if (editBtn) {
+            openEvalModal({ evalId: editBtn.getAttribute('data-edit-eval') });
+            return;
+          }
+
+          var delBtn = e.target.closest('[data-delete-eval]');
+          if (delBtn) {
+            deleteEvaluation(delBtn.getAttribute('data-delete-eval'));
+          }
+        });
+
+        document.getElementById('triageInspector').addEventListener('change', function (e) {
+          var sel = e.target.closest('#routeBinSelect');
+          if (sel) {
+            routeApplicationBin(sel.getAttribute('data-app-id'), sel.value);
+          }
+        });
+
+        document.getElementById('triageInspector').addEventListener('submit', function (e) {
+          var form = e.target.closest('#committeeThreadForm');
+          if (!form) return;
+          e.preventDefault();
+          var input = document.getElementById('committeeThreadInput');
+          var text = (input && input.value || '').trim();
+          if (!text) return;
+          var appNum = form.getAttribute('data-app-number');
+          if (!state.threadByAppNumber[appNum]) state.threadByAppNumber[appNum] = [];
+          state.threadByAppNumber[appNum].push({
+            author: getReaderDisplayName(state.activeReaderId),
+            time: 'Just now',
+            text: text
+          });
+          toast('Posted committee deliberation note.', 'success');
+          renderInspector(getFilteredApps());
+        });
+
+        // Header buttons
+        document.getElementById('btnOpenEvalModal').addEventListener('click', function () {
+          openEvalModal({ appId: state.selectedAppId });
+        });
+        document.getElementById('btnCloseEvalModal').addEventListener('click', closeEvalModal);
+        document.getElementById('btnCancelEvalModal').addEventListener('click', closeEvalModal);
+        document.getElementById('evalComposerForm').addEventListener('submit', saveEvaluationSubmit);
+
+        ['Academic', 'Extra', 'Fit'].forEach(function (prefix) {
+          var r = document.getElementById('eval' + prefix + 'Range');
+          var n = document.getElementById('eval' + prefix + 'Num');
+          r.addEventListener('input', function () {
+            n.value = Number(r.value).toFixed(2);
+            computeComposite();
+          });
+          n.addEventListener('input', function () {
+            var val = Math.min(100, Math.max(0, parseFloat(n.value) || 0));
+            r.value = val;
+            computeComposite();
+          });
+        });
+
+        // Confirm modal buttons
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var fn = state.pendingConfirmFn;
+          closeConfirmModal();
+          if (typeof fn === 'function') {
+            await fn();
+          }
+        });
+
+        // Ask Rapider drawer
+        var aiDrawer = document.getElementById('askRapiderDrawer');
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          aiDrawer.classList.add('open');
+        });
+        document.getElementById('btnCloseAiDrawer').addEventListener('click', function () {
+          aiDrawer.classList.remove('open');
+        });
+        document.getElementById('btnCloseAiDrawerFoot').addEventListener('click', function () {
+          aiDrawer.classList.remove('open');
+        });
+        aiDrawer.addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-ai-prompt]');
+          if (chip) {
+            var p = chip.getAttribute('data-ai-prompt');
+            document.getElementById('aiQueryInput').value = p;
+            runAiGovernanceQuery(p);
+          }
+        });
+        document.getElementById('aiQueryForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          runAiGovernanceQuery(document.getElementById('aiQueryInput').value);
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('EDU_READER_EVALUATION_UPDATED', function () { fetchData(); });
+          window.rapiderApi.on('EDU_ADMISSIONS_UPDATED', function () { fetchData(); });
+        }
+      }
+
+      loadSavedFilters();
+      bindEvents();
+      fetchData();
+    })();
+  </script>
+</body>
+</html>
