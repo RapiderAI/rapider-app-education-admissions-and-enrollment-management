@@ -1,0 +1,3338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funnel, Yield &amp; Aid Simulator — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --paper: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --soft-line: #f1f3f8;
+      --primary: #6854df;
+      --primary-hover: #5744cb;
+      --primary-soft: #f3f0ff;
+      --primary-ink: #53389e;
+      --hero: #252840;
+      --hero-ink: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --hero-border: rgba(255, 255, 255, 0.14);
+      --ok: #1f8a68;
+      --ok-bg: #e8f5ef;
+      --warn: #b36b14;
+      --warn-bg: #fff3e1;
+      --danger: #c04356;
+      --danger-hover: #a63547;
+      --danger-bg: #fdedef;
+      --info: #2e6db4;
+      --info-bg: #ebf2fc;
+      --neutral: #58637a;
+      --neutral-bg: #eff2f7;
+    }
+
+    html.dark, .dark {
+      --bg: #111522;
+      --paper: #191f30;
+      --ink: #eef2fb;
+      --muted: #98a3ba;
+      --line: #283047;
+      --soft-line: #22293e;
+      --primary-soft: rgba(104, 84, 223, 0.18);
+      --primary-ink: #c7befa;
+      --ok-bg: rgba(31, 138, 104, 0.18);
+      --warn-bg: rgba(179, 107, 20, 0.2);
+      --danger-bg: rgba(192, 67, 86, 0.2);
+      --info-bg: rgba(46, 109, 180, 0.2);
+      --neutral-bg: rgba(88, 99, 122, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      padding: 0 10px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b667d;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    html.dark .nav-link, .dark .nav-link { color: var(--muted); }
+    .nav-link i { width: 15px; text-align: center; font-size: 12.5px; opacity: 0.85; }
+    .nav-link:hover { background: var(--soft-line); color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+    .nav-link.active i { opacity: 1; color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sidebar-foot strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main { min-width: 0; width: 100%; box-sizing: border-box; }
+    .page {
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 26px 30px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .head-left { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--soft-line); border-color: #d6dce9; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+    .btn-danger, .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn-danger:hover, .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff !important;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 7px; }
+    .btn-icon { width: 30px; height: 30px; padding: 0; border-radius: 7px; }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Compact Dark Telemetry Delta Ribbon */
+    .yield-hero {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      padding: 18px 22px;
+      border: 1px solid #2f3454;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr);
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hero-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7b1f4;
+    }
+    .hero-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--hero-border);
+      font-size: 11px;
+      font-weight: 600;
+      color: #c7f2e3;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      color: #ffffff;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--hero-muted);
+    }
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .preset-pill {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .preset-pill:hover { background: rgba(255, 255, 255, 0.14); }
+    .preset-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hero-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--hero-border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .hero-tile.overcap {
+      background: rgba(192, 67, 86, 0.22);
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+    .hero-tile-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hero-muted);
+    }
+    .hero-tile-val {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .hero-tile-delta {
+      font-size: 11px;
+      color: #b8c2d9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-tile-delta.pos { color: #86efac; }
+    .hero-tile-delta.neg { color: #fca5a5; }
+
+    /* Slice Filter Strip & Active Filter Tags Bar */
+    .filter-strip {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .filter-field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .filter-field select {
+      width: 100%;
+      height: 35px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .active-tags-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--soft-line);
+    }
+    .active-tags-bar.visible { display: flex; }
+    .active-tags-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+      opacity: 0.8;
+    }
+    .filter-chip button:hover { opacity: 1; }
+    .clear-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary-ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 6px;
+      text-decoration: underline;
+    }
+
+    /* Empty / Sparse Slice Banner */
+    .empty-slice-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid #f0d7b5;
+      color: var(--warn);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .empty-slice-banner.visible { display: flex; }
+    .empty-slice-copy { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 500; }
+
+    /* Main Asymmetric Analytical Split */
+    .analytics-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .left-analytics {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+    .right-simulator {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 18px;
+      min-width: 0;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.2px;
+    }
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .panel-footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-ink);
+    }
+    .panel-footer-link:hover { text-decoration: underline; }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    /* Funnel Visualizer */
+    .funnel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .funnel-stage {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) 118px;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--soft-line);
+      background: var(--bg);
+    }
+    .funnel-stage-label {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .funnel-stage-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .funnel-stage-note {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .funnel-bar-track {
+      height: 22px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 2px;
+    }
+    .funnel-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.25s ease;
+      min-width: 6px;
+    }
+    .funnel-stage-stats {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .funnel-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .funnel-conv {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .offer-economics-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .econ-cell {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+    }
+    .econ-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .econ-val {
+      margin-top: 3px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* SVG Yield Chart & Program Chips */
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .svg-chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--soft-line);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 10px;
+    }
+    .svg-chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .program-chips-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .prog-chip-btn {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .prog-chip-btn:hover { border-color: var(--primary); }
+    .prog-chip-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .prog-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+    .prog-chip-code { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .prog-chip-yield { font-size: 11.5px; font-weight: 700; color: var(--primary-ink); }
+    .prog-chip-sub { font-size: 11px; color: var(--muted); }
+
+    /* Attribution Cards */
+    .attr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .attr-card {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s ease;
+    }
+    .attr-card.clickable { cursor: pointer; }
+    .attr-card.clickable:hover { border-color: var(--primary); }
+    .attr-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .attr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .attr-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .attr-meta { font-size: 11.5px; color: var(--muted); }
+    .attr-meter {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--soft-line);
+      overflow: hidden;
+    }
+    .attr-meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+    .attr-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Waitlist Projection Card */
+    .waitlist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .wl-stat {
+      padding: 10px 11px;
+      border-radius: 9px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+    }
+    .wl-stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .wl-stat-val {
+      margin-top: 3px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .wl-candidate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      flex-wrap: wrap;
+    }
+    .wl-cand-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+    .wl-cand-link:hover { text-decoration: underline; }
+
+    /* Simulator Workbench (Right Sticky Column) */
+    .sim-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .sim-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sim-field select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .slider-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+    }
+    input[type="range"].sim-range {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .sim-readout {
+      padding: 14px;
+      border-radius: 11px;
+      background: var(--soft-line);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .readout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .readout-row.total {
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .readout-label { color: var(--muted); font-weight: 500; }
+    .readout-row.total .readout-label { color: var(--ink); font-weight: 700; }
+    .readout-val { font-weight: 700; color: var(--ink); text-align: right; }
+
+    .budget-section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 9px;
+    }
+    .budget-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .budget-row {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .budget-row.over {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .budget-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .budget-code { font-weight: 700; color: var(--ink); }
+    .budget-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--soft-line);
+      overflow: hidden;
+    }
+    .budget-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.2s ease;
+    }
+    .budget-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .overcap-alert {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      border: 1px solid #f2bcc4;
+      color: var(--danger);
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+    .overcap-alert.visible { display: flex; }
+
+    .sim-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Saved Snapshots */
+    .snapshot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .snapshot-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .snapshot-info { min-width: 0; flex: 1; }
+    .snapshot-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .snapshot-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .snapshot-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Empty State Box */
+    .empty-state {
+      padding: 20px 16px;
+      border-radius: 10px;
+      border: 1px dashed var(--line);
+      background: var(--bg);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    /* Drawer & Modal */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.44);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 480px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(23, 33, 55, 0.14);
+    }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .ai-notice {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid #dbd3fa;
+      font-size: 12px;
+      color: var(--primary-ink);
+      line-height: 1.45;
+    }
+    .ai-brief-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .ai-prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ai-chip {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 7px;
+      text-align: left;
+    }
+    .ai-chip:hover { border-color: var(--primary); color: var(--primary-ink); }
+
+    /* Custom Confirm Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 75;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 440px;
+      max-width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(23, 33, 55, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+    /* Toast Region */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(23, 33, 55, 0.2);
+    }
+
+    @media (max-width: 1200px) {
+      .yield-hero { grid-template-columns: 1fr; }
+      .analytics-split { grid-template-columns: 1fr; }
+      .right-simulator { position: static; }
+      .filter-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr !important; }
+      aside.sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 244px;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+      }
+      aside.sidebar.open { transform: translateX(0); }
+      .shade.open { display: block !important; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 40px; }
+      .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .offer-economics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .program-chips-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .filter-controls { grid-template-columns: 1fr; }
+      .funnel-stage { grid-template-columns: 1fr; gap: 6px; }
+      .funnel-stage-stats { align-items: flex-start; text-align: left; flex-direction: row; justify-content: space-between; width: 100%; }
+      .waitlist-grid { grid-template-columns: 1fr; }
+      .program-chips-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Admissions &amp; Enrollment Navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" id="brandHomeBtn" data-action="go-pulse">
+          <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="brand-text">
+            <span class="brand-title">Admissions &amp; Yield</span>
+            <span class="brand-sub">EDU SUITE · #168</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Recruitment">
+        <div class="nav-label">Recruitment</div>
+        <a class="nav-link" href="#/admissions-pulse">
+          <i class="fas fa-chart-line"></i><span>Admissions &amp; Yield Pulse</span>
+        </a>
+        <a class="nav-link" href="#/inquiries-prospects">
+          <i class="fas fa-address-book"></i><span>Inquiries &amp; Territories</span>
+        </a>
+        <a class="nav-link" href="#/visits-interviews">
+          <i class="fas fa-calendar-check"></i><span>Tours, Shadow Days &amp; Interviews</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Review &amp; Decisions">
+        <div class="nav-label">Review &amp; Decisions</div>
+        <a class="nav-link" href="#/applications-board">
+          <i class="fas fa-columns"></i><span>Applications &amp; Checklists</span>
+        </a>
+        <a class="nav-link" href="#/holistic-reader">
+          <i class="fas fa-layer-group"></i><span>Reader Bins &amp; Committee</span>
+        </a>
+        <a class="nav-link" href="#/decisions-aid">
+          <i class="fas fa-award"></i><span>Decisions &amp; Merit Scholarships</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Enrollment &amp; Governance">
+        <div class="nav-label">Enrollment &amp; Governance</div>
+        <a class="nav-link" href="#/contracts-deposits">
+          <i class="fas fa-file-signature"></i><span>Contracts, Deposits &amp; Re-Enrollment</span>
+        </a>
+        <a class="nav-link" href="#/melt-onboarding">
+          <i class="fas fa-shield-alt"></i><span>Conditions, Visas &amp; Melt Radar</span>
+        </a>
+        <a class="nav-link active" href="#/yield-analytics">
+          <i class="fas fa-sliders-h"></i><span>Funnel, Yield &amp; Aid Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Northbridge Academy &amp; Univ.</strong>
+        FERPA Isolated · #161 SIS Linked
+      </div>
+    </aside>
+
+    <div class="shade" id="sidebarShade" data-action="close-menu"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="eyebrow">
+              <i class="fas fa-sliders-h"></i>
+              <span>NORTHBRIDGE EDUCATION · YIELD &amp; AID INTELLIGENCE</span>
+            </div>
+            <h1 class="page-title">Funnel, Yield &amp; Aid Simulator</h1>
+            <p class="subtitle">Source-to-matriculation conversion analytics, FALL-2025 vs. FALL-2026 historical yield curves, and Decimal128 net-tuition scenario modeling.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="ai">
+              <i class="fas fa-wand-magic-sparkles"></i><span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnExportCsv" data-action="export-csv">
+              <i class="fas fa-download"></i><span>Export Scenario CSV</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnSaveSnapshotTop" data-action="save-snapshot" style="color: #ffffff !important;">
+              <i class="fas fa-bookmark"></i><span>Save Scenario Snapshot</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Compact Dark Baseline vs Simulation Delta Ribbon -->
+        <section class="yield-hero" aria-label="Simulation Delta Telemetry">
+          <div class="hero-left">
+            <div class="hero-kicker-row">
+              <span class="hero-kicker">DECIMAL128 CLASS SHAPING &amp; FINBUDGET SIMULATOR</span>
+              <span class="hero-mode-pill" id="heroScenarioBadge">
+                <i class="fas fa-check-circle"></i><span>Live Baseline</span>
+              </span>
+            </div>
+            <h2 class="hero-title" id="heroScopeTitle">All 6 Programs · 530-Seat Institutional Target</h2>
+            <p class="hero-sub" id="heroScopeSub">Comparing FALL-2025 historical yield benchmarks against active cycle funnel conversion &amp; FinBudget pools.</p>
+            <div class="preset-row" role="group" aria-label="Scenario Presets">
+              <button type="button" class="preset-pill active" data-preset="baseline">Live Baseline</button>
+              <button type="button" class="preset-pill" data-preset="bscs-merit-15">BS-CS +15% Merit</button>
+              <button type="button" class="preset-pill" data-preset="discount-cap-28">28% Discount Cap</button>
+              <button type="button" class="preset-pill" data-preset="waitlist-fill">72h Waitlist Wave</button>
+            </div>
+          </div>
+
+          <div class="hero-metrics" id="heroMetricsGrid">
+            <div class="hero-tile">
+              <span class="hero-tile-label">Projected Headcount</span>
+              <span class="hero-tile-val tabular" id="heroHeadcountVal">0 / 530</span>
+              <span class="hero-tile-delta tabular" id="heroHeadcountDelta">Baseline fill</span>
+            </div>
+            <div class="hero-tile">
+              <span class="hero-tile-label">Simulated Net Tuition</span>
+              <span class="hero-tile-val tabular" id="heroNetTuitionVal">$0.00</span>
+              <span class="hero-tile-delta tabular" id="heroNetTuitionDelta">+$0.00 vs. baseline</span>
+            </div>
+            <div class="hero-tile">
+              <span class="hero-tile-label">Simulated Discount Rate</span>
+              <span class="hero-tile-val tabular" id="heroDiscountVal">0.0%</span>
+              <span class="hero-tile-delta tabular" id="heroDiscountDelta">Live offers: 30.2%</span>
+            </div>
+            <div class="hero-tile" id="heroBudgetTile">
+              <span class="hero-tile-label">FinBudget Utilization</span>
+              <span class="hero-tile-val tabular" id="heroBudgetVal">0.0%</span>
+              <span class="hero-tile-delta tabular" id="heroBudgetDelta">of $5,610,000.00</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Analytical Slice Filters + Active Filter Tags Bar -->
+        <section class="filter-strip" aria-label="Funnel &amp; Source Attribution Filters">
+          <div class="filter-controls">
+            <div class="filter-field">
+              <label for="filterTerm">Intake Term (EduAcademicTerm)</label>
+              <select id="filterTerm">
+                <option value="ALL">All Active Cohorts</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterCampaign">Source Campaign (MktCampaign)</label>
+              <select id="filterCampaign">
+                <option value="ALL">All Recruitment Campaigns</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterTerritory">Territory (CrmTerritory)</label>
+              <select id="filterTerritory">
+                <option value="ALL">All Territories</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterLens">Cohort Priority / Visa Lens</label>
+              <select id="filterLens">
+                <option value="ALL">All Prospective Learners</option>
+                <option value="PRIORITY">Sibling / Legacy / Staff Priority</option>
+                <option value="VISA">International F-1 Visa Required</option>
+              </select>
+            </div>
+          </div>
+          <div class="active-tags-bar" id="activeFilterTagsBar" aria-live="polite">
+            <!-- Dynamically rendered -->
+          </div>
+        </section>
+
+        <!-- Sparse / Zero-Offer Slice Banner -->
+        <section class="empty-slice-banner" id="emptySliceBanner" aria-live="polite">
+          <div class="empty-slice-copy">
+            <i class="fas fa-info-circle"></i>
+            <span id="emptySliceMsg">No current-cycle offers in the selected slice — FALL-2025 historical yield baseline remains active for simulation.</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnResetSliceFilters" data-action="clear-all-filters">
+            <i class="fas fa-undo"></i><span>Reset Slice Filters</span>
+          </button>
+        </section>
+
+        <!-- Main Asymmetric Analytical & Simulator Split -->
+        <div class="analytics-split">
+          <!-- Left Analytical Column -->
+          <div class="left-analytics">
+            <!-- Panel 1: Source-to-Matriculation Conversion Funnel -->
+            <section class="panel" aria-label="Source-to-Matriculation Conversion Funnel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-filter" style="color: var(--primary);"></i>
+                    <span>Source-to-Matriculation Conversion Funnel</span>
+                  </h2>
+                  <p class="panel-sub">End-to-end conversion from prospective inquiry through campus visit, complete review, offer, deposit &amp; #161 SIS matriculation (ADM-004).</p>
+                </div>
+                <span class="tag tag-primary tabular" id="funnelOverallRate">0.0% Inquiry-to-Deposit</span>
+              </div>
+
+              <div class="funnel-list" id="funnelChartContainer">
+                <!-- Dynamically rendered -->
+              </div>
+
+              <div class="offer-economics-strip" id="offerEconomicsStrip">
+                <!-- Dynamically rendered -->
+              </div>
+            </section>
+
+            <!-- Panel 2: Historical vs Simulated Yield Curves -->
+            <section class="panel" aria-label="Historical and Simulated Yield Curves">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-chart-area" style="color: var(--primary);"></i>
+                    <span>Program Yield Curves · FALL-2025 vs. FALL-2026</span>
+                  </h2>
+                  <p class="panel-sub">Click any program bar or tile below to isolate that program in the Decimal128 simulator.</p>
+                </div>
+                <div class="seg-tabs" role="tablist" aria-label="Yield Chart View">
+                  <button type="button" class="seg-btn active" data-yield-view="program-bars">Program Yield Bars</button>
+                  <button type="button" class="seg-btn" data-yield-view="deposit-curve">Nov–May Yield Curve</button>
+                </div>
+              </div>
+
+              <div class="chart-legend" id="yieldChartLegend">
+                <!-- Dynamically rendered -->
+              </div>
+
+              <div class="svg-chart-wrap" id="yieldSvgContainer">
+                <!-- Dynamically rendered inline SVG -->
+              </div>
+
+              <div class="program-chips-grid" id="programYieldChips">
+                <!-- Dynamically rendered -->
+              </div>
+            </section>
+
+            <!-- Panel 3: Source Attribution, Territories & Feeder Schools -->
+            <section class="panel" aria-label="Source Attribution and Territory Conversion">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-bullhorn" style="color: var(--primary);"></i>
+                    <span>Source Attribution &amp; Territory Funnel Yield</span>
+                  </h2>
+                  <p class="panel-sub">Click a campaign or territory row to slice the conversion funnel above (ADM-004).</p>
+                </div>
+                <div class="seg-tabs" role="tablist" aria-label="Attribution Dimension">
+                  <button type="button" class="seg-btn active" data-attr-tab="campaigns">MktCampaign</button>
+                  <button type="button" class="seg-btn" data-attr-tab="territories">CrmTerritory</button>
+                  <button type="button" class="seg-btn" data-attr-tab="feeders">Feeder Schools</button>
+                </div>
+              </div>
+
+              <div class="attr-list" id="attributionList">
+                <!-- Dynamically rendered -->
+              </div>
+            </section>
+
+            <!-- Panel 4: Waitlist Rank-Order Fill Projection -->
+            <section class="panel" aria-label="Waitlist Rank-Order Fill Projection">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-hourglass-half" style="color: var(--warn);"></i>
+                    <span>Waitlist Rank-Order Fill Projection (ADM-019)</span>
+                  </h2>
+                  <p class="panel-sub">Models 72-hour waitlist offer waves (62% historical acceptance rate) to close remaining program seat shortfalls.</p>
+                </div>
+                <a class="panel-footer-link" href="#/decisions-aid">Open Waitlist Queue <i class="fas fa-arrow-right"></i></a>
+              </div>
+
+              <div class="waitlist-grid" id="waitlistSummaryGrid">
+                <!-- Dynamically rendered -->
+              </div>
+
+              <div id="waitlistCandidatesList">
+                <!-- Dynamically rendered -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Sticky Interactive Simulator Column -->
+          <aside class="right-simulator" aria-label="Decimal128 Yield and Aid Scenario Simulator">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-calculator" style="color: var(--primary);"></i>
+                    <span>Decimal128 Aid &amp; Yield Workbench</span>
+                  </h2>
+                  <p class="panel-sub">Adjust scholarship multipliers &amp; yield elasticity to stress-test FinBudget capacity (ADM-024).</p>
+                </div>
+                <span class="tag tag-info">Live Model</span>
+              </div>
+
+              <div class="sim-field">
+                <label for="simProgramScope">
+                  <span>Program Scope (EduAcademicProgram)</span>
+                  <span class="tag tag-neutral tabular" id="simScopeTargetTag">530 seats</span>
+                </label>
+                <select id="simProgramScope">
+                  <option value="ALL">All Programs (Institutional Total)</option>
+                </select>
+              </div>
+
+              <div class="sim-field">
+                <label for="sliderMerit">
+                  <span>Merit Scholarship Multiplier</span>
+                  <span class="slider-val tabular" id="valMerit">0%</span>
+                </label>
+                <input type="range" class="sim-range" id="sliderMerit" min="-20" max="30" step="1" value="0" />
+                <div class="slider-scale"><span>-20%</span><span>Baseline (0%)</span><span>+30%</span></div>
+              </div>
+
+              <div class="sim-field">
+                <label for="sliderNeed">
+                  <span>Institutional Need-Grant Pool Delta</span>
+                  <span class="slider-val tabular" id="valNeed">$0.00</span>
+                </label>
+                <input type="range" class="sim-range" id="sliderNeed" min="-250000" max="400000" step="10000" value="0" />
+                <div class="slider-scale"><span>-$250K</span><span>$0.00</span><span>+$400K</span></div>
+              </div>
+
+              <div class="sim-field">
+                <label for="sliderYield">
+                  <span>Yield Elasticity Override</span>
+                  <span class="slider-val tabular" id="valYield">+0.0%</span>
+                </label>
+                <input type="range" class="sim-range" id="sliderYield" min="-10" max="15" step="0.5" value="0" />
+                <div class="slider-scale"><span>-10.0%</span><span>Model Lift: <span id="autoLiftText">+0.0%</span></span><span>+15.0%</span></div>
+              </div>
+
+              <div class="sim-field">
+                <label for="sliderWaitlist">
+                  <span>72h Waitlist Wave Fill Seats (ADM-019)</span>
+                  <span class="slider-val tabular" id="valWaitlist">0 seats</span>
+                </label>
+                <input type="range" class="sim-range" id="sliderWaitlist" min="0" max="45" step="1" value="0" />
+                <div class="slider-scale"><span>0 seats</span><span>Target Gap Fill</span><span>45 seats</span></div>
+              </div>
+
+              <div class="sim-readout" id="simReadoutBox">
+                <!-- Dynamically rendered -->
+              </div>
+
+              <h3 class="budget-section-title">FinBudget Envelope Pacing (FY2026-27)</h3>
+              <div class="budget-list" id="simBudgetList">
+                <!-- Dynamically rendered -->
+              </div>
+
+              <div class="overcap-alert" id="overcapAlertBox" role="alert">
+                <div>
+                  <strong><i class="fas fa-exclamation-triangle"></i> FinBudget Cap Exceeded:</strong>
+                  <span id="overcapAlertText">Simulated aid exceeds approved envelope and requires a Dean Home WorkItem.</span>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" id="btnFlagBudgetWorkItem" data-action="flag-budget-workitem" style="color: #ffffff !important;">
+                  <i class="fas fa-clipboard-check"></i><span>Request Over-Cap Aid WorkItem</span>
+                </button>
+              </div>
+
+              <div class="sim-actions">
+                <button type="button" class="btn btn-sm" id="btnResetBaseline" data-action="reset-baseline">
+                  <i class="fas fa-rotate-left"></i><span>Reset to Live Baseline</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveSnapshot" data-action="save-snapshot" style="color: #ffffff !important;">
+                  <i class="fas fa-bookmark"></i><span>Save Scenario Snapshot</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Saved Scenario Snapshots Panel -->
+            <section class="panel" aria-label="Saved Scenario Snapshots">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-layer-group" style="color: var(--primary);"></i>
+                    <span>Saved Scenario Snapshots</span>
+                  </h2>
+                  <p class="panel-sub">Compare saved net-tuition runs side-by-side or reload parameters.</p>
+                </div>
+                <span class="tag tag-neutral tabular" id="snapshotCountTag">0 saved</span>
+              </div>
+              <div class="snapshot-list" id="snapshotList">
+                <!-- Dynamically rendered -->
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Ask Rapider Analytical Assistant Drawer -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="aiDrawerTitle"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary); margin-right: 6px;"></i>Ask Rapider · Yield &amp; Aid Simulator</h2>
+        <button type="button" class="btn btn-icon" id="btnCloseAiDrawer" data-action="close-ai" aria-label="Close Ask Rapider">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="ai-notice">
+          <strong>EU AI Act Annex III Safeguard:</strong> Simulation &amp; cohort yield analytics only — grounded in <code>EduAcademicProgram</code>, <code>EduAdmissionDecision</code>, and <code>FinBudget</code> records with zero autonomous applicant scoring or admit/deny recommendations.
+        </div>
+
+        <div class="ai-prompt-chips">
+          <button type="button" class="ai-chip" data-ai-prompt="Simulate increasing BS-CS merit scholarships by 15% and report the impact on projected class size and FinBudget utilization.">BS-CS +15% Merit &amp; FinBudget</button>
+          <button type="button" class="ai-chip" data-ai-prompt="Which MktCampaign and CrmTerritory deliver the highest inquiry-to-deposit conversion rate?">Top Campaign &amp; Territory Yield</button>
+          <button type="button" class="ai-chip" data-ai-prompt="Calculate how many 72-hour BA-ECON waitlist offers are needed to close remaining seat gaps.">72h Waitlist Wave Sizing</button>
+        </div>
+
+        <form id="aiForm" data-ai-form>
+          <div class="field">
+            <label for="aiPromptInput">Analytical Query</label>
+            <textarea id="aiPromptInput" rows="3">Simulate increasing BS-CS merit scholarships by 15% and report the impact on projected class size and FinBudget utilization.</textarea>
+          </div>
+          <div style="margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px;">
+            <button type="submit" class="btn btn-primary btn-sm" id="btnRunAiQuery" style="color: #ffffff !important;">
+              <i class="fas fa-paper-plane"></i><span>Run Grounded Simulation</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="ai-brief-card" id="aiResponseBox">
+          Submit a prompt above to compute a Decimal128 scenario readout grounded in live cohort records.
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-sm" id="btnApplyAiScenario" data-action="apply-ai-bscs">
+          <i class="fas fa-sliders-h"></i><span>Apply BS-CS +15% to Simulator</span>
+        </button>
+        <button type="button" class="btn btn-sm" id="btnCloseAiFoot" data-action="close-ai">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (Zero native browser dialogs) -->
+  <div class="modal-backdrop" id="rapiderConfirmBackdrop" role="dialog" aria-modal="true" aria-labelledby="rapiderConfirmTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="rapiderConfirmTitle">Confirm Action</h2>
+      <p class="modal-desc" id="rapiderConfirmMessage">Are you sure you want to continue?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sm" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Standalone preview hydration aligned with sample-data.json (non-zero preview IDs).
+         When window.rapiderApi.findSWR is available inside Rapider host, live records replace this dataset. */
+      var PREVIEW_DATASET = {
+        EduAcademicTerm: [
+          { id: 'term-fall2026', code: 'FALL-2026', name: 'Fall 2026 Intake', academicYear: '2026-2027', status: 'ACTIVE' },
+          { id: 'term-ay2627', code: 'AY-2026-27', name: '2026-2027 K-12 Academic Year', academicYear: '2026-2027', status: 'ACTIVE' },
+          { id: 'term-spring2027', code: 'SPRING-2027', name: 'Spring 2027 Intake', academicYear: '2026-2027', status: 'ACTIVE' },
+          { id: 'term-fall2025', code: 'FALL-2025', name: 'Fall 2025 Historical Cohort', academicYear: '2025-2026', status: 'COMPLETED' }
+        ],
+        EduAcademicProgram: [
+          { id: 'prog-bscs', code: 'BS-CS', title: 'B.S. Computer Science & AI', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 120, projectedYieldRate: 0.42, grossTuition: 42500 } },
+          { id: 'prog-bsbio', code: 'BS-BIO', title: 'B.S. Biomedical Engineering', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 85, projectedYieldRate: 0.45, grossTuition: 44000 } },
+          { id: 'prog-baecon', code: 'BA-ECON', title: 'B.A. Economics & Public Policy', level: 'UNDERGRADUATE', requirementGroupsJson: { seatTarget: 100, projectedYieldRate: 0.39, grossTuition: 41000 } },
+          { id: 'prog-msds', code: 'MS-DS', title: 'M.S. Applied Data Science', level: 'GRADUATE', requirementGroupsJson: { seatTarget: 60, projectedYieldRate: 0.56, grossTuition: 48500 } },
+          { id: 'prog-k12u', code: 'K12-UPPER', title: 'Upper School College Prep (Grades 9-12)', level: 'K12_UPPER', requirementGroupsJson: { seatTarget: 90, projectedYieldRate: 0.78, grossTuition: 24000 } },
+          { id: 'prog-k12l', code: 'K12-LOWER', title: 'Lower & Middle School (Grades K-8)', level: 'K12_LOWER', requirementGroupsJson: { seatTarget: 75, projectedYieldRate: 0.82, grossTuition: 21500 } }
+        ],
+        CrmTerritory: [
+          { id: 'ter-ne', name: 'Northeast Metro & New England', region: 'US-NE (MA, CT, NY, NH)', status: 'ACTIVE' },
+          { id: 'ter-west', name: 'West Coast STEM Corridor', region: 'US-WEST (CA, WA, OR)', status: 'ACTIVE' },
+          { id: 'ter-ma', name: 'Mid-Atlantic Independent Schools', region: 'US-MA (PA, NJ, DC, VA)', status: 'ACTIVE' },
+          { id: 'ter-intl', name: 'International — APAC & Europe', region: 'INTL (UK, NG, JP, SG, IN)', status: 'ACTIVE' },
+          { id: 'ter-local', name: 'Local Day-School & Sibling Feeder', region: 'LOCAL-BOS (K-12 Feeder)', status: 'ACTIVE' }
+        ],
+        MktCampaign: [
+          { id: 'cmp-ea', code: 'CMP-2026-EA', name: 'Fall 2026 Early Action & STEM Search', type: 'DIGITAL_SEARCH', budget: 45000 },
+          { id: 'cmp-nef', code: 'CMP-2026-NEF', name: 'Northeast Independent School Fair Circuit', type: 'FIELD_EVENT', budget: 22000 },
+          { id: 'cmp-apac', code: 'CMP-2026-APAC', name: 'APAC & Global Virtual Admissions Showcase', type: 'WEBINAR_SERIES', budget: 18500 },
+          { id: 'cmp-k12oh', code: 'CMP-2026-K12OH', name: 'K-12 Open House & Shadow Day Series', type: 'CAMPUS_EVENT', budget: 14000 },
+          { id: 'cmp-alum', code: 'CMP-2026-ALUM', name: 'Alumni Legacy & Sibling Priority Outreach', type: 'DIRECT_OUTREACH', budget: 9500 }
+        ],
+        FinBudget: [
+          { id: 'bud-merit', code: 'BUD-MERIT-2026', name: 'FY2026-27 Undergrad Merit Scholarship Pool', totalAmount: 2400000, committedAmount: 1485000 },
+          { id: 'bud-need', code: 'BUD-NEED-2026', name: 'FY2026-27 Institutional Need-Grant Fund', totalAmount: 1850000, committedAmount: 1120000 },
+          { id: 'bud-k12', code: 'BUD-K12-2026', name: 'FY2026-27 K-12 Sibling & Aid Envelope', totalAmount: 640000, committedAmount: 318000 },
+          { id: 'bud-grad', code: 'BUD-GRAD-2026', name: 'FY2026-27 Graduate STEM Fellowship Pool', totalAmount: 720000, committedAmount: 280000 }
+        ],
+        CrmLead: [
+          { id: 'lead-maya', email: 'maya.lin@student-mail.org', companyName: 'Boston Latin School' },
+          { id: 'lead-aarav', email: 'aarav.patel@harker-alum.org', companyName: 'Harker Upper School' },
+          { id: 'lead-mateo', email: 'mateo.morales@horacemann-stu.org', companyName: 'Horace Mann School' },
+          { id: 'lead-amara', email: 'amara.okafor@ibscholar.org', companyName: 'Greensprings International IB' },
+          { id: 'lead-liam', email: 'liam.gallagher@brookline-fam.org', companyName: 'Brookline Middle School' },
+          { id: 'lead-noah', email: 'noah.chen@lexington-hs.edu', companyName: 'Lexington High School' }
+        ],
+        EduAdmissionsInquiry: [
+          { id: 'inq-maya', fullName: 'Maya Lin', email: 'maya.lin@student-mail.org', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', territoryId: 'ter-ne', sourceCampaignId: 'cmp-ea', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-aarav', fullName: 'Aarav Patel', email: 'aarav.patel@harker-alum.org', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', territoryId: 'ter-west', sourceCampaignId: 'cmp-alum', priorityFlags: ['ALUMNI_LEGACY', 'SIBLING'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-mateo', fullName: 'Mateo Morales', email: 'mateo.morales@horacemann-stu.org', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', territoryId: 'ter-ma', sourceCampaignId: 'cmp-nef', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-amara', fullName: 'Amara Okafor', email: 'amara.okafor@ibscholar.org', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', territoryId: 'ter-intl', sourceCampaignId: 'cmp-apac', priorityFlags: [], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-liam', fullName: 'Liam Gallagher', email: 'liam.gallagher@brookline-fam.org', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', territoryId: 'ter-local', sourceCampaignId: 'cmp-k12oh', priorityFlags: ['SIBLING'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-chloe', fullName: 'Chloe Brooks', email: 'chloe.brooks@brookline-prep.edu', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', territoryId: 'ter-ne', sourceCampaignId: 'cmp-alum', priorityFlags: ['ALUMNI_LEGACY'], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-sora', fullName: 'Sora Takahashi', email: 'sora.takahashi@waseda-alum.jp', targetTermId: 'term-fall2026', targetProgramId: 'prog-msds', territoryId: 'ter-intl', sourceCampaignId: 'cmp-apac', priorityFlags: [], stage: 'APPLICATION_STARTED' },
+          { id: 'inq-zayd', fullName: 'Zayd Al-Mansoor', email: 'zayd.mansoor@oakridge-acad.org', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', territoryId: 'ter-ma', sourceCampaignId: 'cmp-nef', priorityFlags: [], stage: 'VISITED' },
+          { id: 'inq-elena', fullName: 'Elena Ortiz', email: 'elena.ortiz@northbridge-fam.org', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', territoryId: 'ter-local', sourceCampaignId: 'cmp-alum', priorityFlags: ['STAFF_CHILD'], stage: 'NURTURING' },
+          { id: 'inq-noah', fullName: 'Noah Chen', email: 'noah.chen@lexington-hs.edu', targetTermId: 'term-spring2027', targetProgramId: 'prog-bscs', territoryId: 'ter-ne', sourceCampaignId: 'cmp-ea', priorityFlags: [], stage: 'NEW_INQUIRY' }
+        ],
+        EduAdmissionsVisit: [
+          { id: 'vis-maya', inquiryId: 'inq-maya', applicationId: 'app-mayalin', visitType: 'ADMISSIONS_INTERVIEW', attendanceStatus: 'CHECKED_IN' },
+          { id: 'vis-liam', inquiryId: 'inq-liam', applicationId: 'app-liam', visitType: 'SHADOW_DAY', attendanceStatus: 'CHECKED_IN' },
+          { id: 'vis-aarav', inquiryId: 'inq-aarav', applicationId: 'app-aarav', visitType: 'OPEN_HOUSE', attendanceStatus: 'CHECKED_IN' },
+          { id: 'vis-zayd', inquiryId: 'inq-zayd', applicationId: 'app-zayd', visitType: 'CAMPUS_TOUR', attendanceStatus: 'REGISTERED' },
+          { id: 'vis-amara', inquiryId: 'inq-amara', applicationId: 'app-amara', visitType: 'ADMISSIONS_INTERVIEW', attendanceStatus: 'CHECKED_IN' },
+          { id: 'vis-mateo', inquiryId: 'inq-mateo', applicationId: 'app-mateo', visitType: 'CAMPUS_TOUR', attendanceStatus: 'NO_SHOW' },
+          { id: 'vis-elena', inquiryId: 'inq-elena', applicationId: 'app-elena', visitType: 'SHADOW_DAY', attendanceStatus: 'REGISTERED' },
+          { id: 'vis-noah', inquiryId: 'inq-noah', applicationId: null, visitType: 'CAMPUS_TOUR', attendanceStatus: 'CANCELLED' }
+        ],
+        EduApplication: [
+          { id: 'app-mayalin', inquiryId: 'inq-maya', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', applicationNumber: 'APP-2026-04182', applicantName: 'Maya Lin', roundType: 'EARLY_ACTION', feeStatus: 'PAID', stage: 'IN_COMMITTEE', currentReaderBin: 'COMMITTEE', requiresStudentVisa: false },
+          { id: 'app-aarav', inquiryId: 'inq-aarav', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', applicationNumber: 'APP-2026-04189', applicantName: 'Aarav Patel', roundType: 'EARLY_DECISION', feeStatus: 'PAID', stage: 'COMPLETE_READY_FOR_REVIEW', currentReaderBin: 'SECOND_READ', requiresStudentVisa: false },
+          { id: 'app-mateo', inquiryId: 'inq-mateo', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', applicationNumber: 'APP-2026-04195', applicantName: 'Mateo Morales', roundType: 'REGULAR_DECISION', feeStatus: 'WAIVED', stage: 'AWAITING_CHECKLIST', currentReaderBin: 'NONE', requiresStudentVisa: false },
+          { id: 'app-amara', inquiryId: 'inq-amara', targetTermId: 'term-fall2026', targetProgramId: 'prog-bscs', applicationNumber: 'APP-2026-04204', applicantName: 'Amara Okafor', roundType: 'EARLY_ACTION', feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true },
+          { id: 'app-liam', inquiryId: 'inq-liam', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', applicationNumber: 'APP-2026-04211', applicantName: 'Liam Gallagher', roundType: 'K12_STANDARD', feeStatus: 'PAID', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, matriculatedStudentId: 'stu-noahg' },
+          { id: 'app-chloe', inquiryId: 'inq-chloe', targetTermId: 'term-fall2026', targetProgramId: 'prog-bsbio', applicationNumber: 'APP-2026-04170', applicantName: 'Chloe Brooks', roundType: 'EARLY_DECISION', feeStatus: 'WAIVED', stage: 'MATRICULATED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false, matriculatedStudentId: 'stu-chloe' },
+          { id: 'app-sora', inquiryId: 'inq-sora', targetTermId: 'term-fall2026', targetProgramId: 'prog-msds', applicationNumber: 'APP-2026-04225', applicantName: 'Sora Takahashi', roundType: 'ROLLING', feeStatus: 'PAID', stage: 'DECISION_RELEASED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: true },
+          { id: 'app-zayd', inquiryId: 'inq-zayd', targetTermId: 'term-fall2026', targetProgramId: 'prog-baecon', applicationNumber: 'APP-2026-04238', applicantName: 'Zayd Al-Mansoor', roundType: 'REGULAR_DECISION', feeStatus: 'PAID', stage: 'DECISION_STAGED', currentReaderBin: 'DEAN_FINAL', requiresStudentVisa: false },
+          { id: 'app-elena', inquiryId: 'inq-elena', targetTermId: 'term-ay2627', targetProgramId: 'prog-k12u', applicationNumber: 'APP-2026-04251', applicantName: 'Elena Ortiz', roundType: 'TRANSFER', feeStatus: 'UNPAID', stage: 'STARTED', currentReaderBin: 'NONE', requiresStudentVisa: false }
+        ],
+        EduAdmissionDecision: [
+          { id: 'dec-liam', applicationId: 'app-liam', aidBudgetId: 'bud-k12', decisionOutcome: 'ADMIT_UNCONDITIONAL', conditionsCleared: true, waitlistRank: null, grossTuitionAmount: 24000, meritScholarshipAmount: 3000, needGrantAmount: 0, netTuitionAmount: 21000, embargoStatus: 'RELEASED_TO_APPLICANT' },
+          { id: 'dec-chloe', applicationId: 'app-chloe', aidBudgetId: 'bud-merit', decisionOutcome: 'ADMIT_UNCONDITIONAL', conditionsCleared: true, waitlistRank: null, grossTuitionAmount: 44000, meritScholarshipAmount: 10000, needGrantAmount: 4500, netTuitionAmount: 29500, embargoStatus: 'RELEASED_TO_APPLICANT' },
+          { id: 'dec-amara', applicationId: 'app-amara', aidBudgetId: 'bud-merit', decisionOutcome: 'ADMIT_CONDITIONAL', conditionsCleared: false, waitlistRank: null, grossTuitionAmount: 42500, meritScholarshipAmount: 15000, needGrantAmount: 5000, netTuitionAmount: 22500, embargoStatus: 'RELEASED_TO_APPLICANT' },
+          { id: 'dec-sora', applicationId: 'app-sora', aidBudgetId: 'bud-grad', decisionOutcome: 'ADMIT_CONDITIONAL', conditionsCleared: true, waitlistRank: null, grossTuitionAmount: 48500, meritScholarshipAmount: 10500, needGrantAmount: 0, netTuitionAmount: 38000, embargoStatus: 'RELEASED_TO_APPLICANT' },
+          { id: 'dec-zayd', applicationId: 'app-zayd', aidBudgetId: 'bud-need', decisionOutcome: 'WAITLIST', conditionsCleared: false, waitlistRank: 1, grossTuitionAmount: 41000, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 41000, embargoStatus: 'STAGED_EMBARGOED' },
+          { id: 'dec-aarav', applicationId: 'app-aarav', aidBudgetId: 'bud-merit', decisionOutcome: 'DEFER', conditionsCleared: false, waitlistRank: null, grossTuitionAmount: 44000, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 44000, embargoStatus: 'APPROVED_SCHEDULED' },
+          { id: 'dec-maya', applicationId: 'app-mayalin', aidBudgetId: 'bud-merit', decisionOutcome: 'DENY', conditionsCleared: false, waitlistRank: null, grossTuitionAmount: 42500, meritScholarshipAmount: 0, needGrantAmount: 0, netTuitionAmount: 42500, embargoStatus: 'STAGED_EMBARGOED' }
+        ],
+        EduEnrollmentContract: [
+          { id: 'con-liam', applicationId: 'app-liam', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 21000, requiredDepositAmount: 1500, depositStatus: 'PAID', status: 'ACTIVE_EXECUTED' },
+          { id: 'con-chloe', applicationId: 'app-chloe', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'ANNUAL_FULL', netContractAmount: 29500, requiredDepositAmount: 500, depositStatus: 'PAID', status: 'ACTIVE_EXECUTED' },
+          { id: 'con-sora', applicationId: 'app-sora', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 38000, requiredDepositAmount: 750, depositStatus: 'PAID', status: 'ACTIVE_EXECUTED' },
+          { id: 'con-amara', applicationId: 'app-amara', contractType: 'NEW_ENROLLMENT', paymentPlanChoice: 'SEMI_ANNUAL', netContractAmount: 22500, requiredDepositAmount: 500, depositStatus: 'UNPAID', status: 'ISSUED' },
+          { id: 'con-noahg', applicationId: null, contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'TEN_MONTH_INSTALLMENT', netContractAmount: 19500, requiredDepositAmount: 1000, depositStatus: 'PAID', status: 'ACTIVE_EXECUTED' },
+          { id: 'con-priya', applicationId: null, contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'SEMI_ANNUAL', netContractAmount: 24000, requiredDepositAmount: 1000, depositStatus: 'UNPAID', status: 'SIGNED_AWAITING_DEPOSIT' },
+          { id: 'con-lucas', applicationId: null, contractType: 'ANNUAL_RE_ENROLLMENT', paymentPlanChoice: 'ANNUAL_FULL', netContractAmount: 21500, requiredDepositAmount: 1000, depositStatus: 'WAIVED', status: 'DECLINED_EXPIRED' }
+        ]
+      };
+
+      /* Calibrated institutional cohort modeling benchmarks per program code (aligned with FinBudget pools & seatTargets) */
+      var PROGRAM_BENCHMARKS = {
+        'BS-CS':    { histYield25: 0.40, baseAdmits: 276, baseMeritTotal: 645000, baseNeedTotal: 420000, budgetCode: 'BUD-MERIT-2026' },
+        'BS-BIO':   { histYield25: 0.43, baseAdmits: 184, baseMeritTotal: 455000, baseNeedTotal: 340000, budgetCode: 'BUD-MERIT-2026' },
+        'BA-ECON':  { histYield25: 0.37, baseAdmits: 242, baseMeritTotal: 385000, baseNeedTotal: 360000, budgetCode: 'BUD-NEED-2026' },
+        'MS-DS':    { histYield25: 0.54, baseAdmits: 104, baseMeritTotal: 280000, baseNeedTotal: 0,      budgetCode: 'BUD-GRAD-2026' },
+        'K12-UPPER':{ histYield25: 0.76, baseAdmits: 114, baseMeritTotal: 198000, baseNeedTotal: 0,      budgetCode: 'BUD-K12-2026' },
+        'K12-LOWER':{ histYield25: 0.80, baseAdmits: 90,  baseMeritTotal: 120000, baseNeedTotal: 0,      budgetCode: 'BUD-K12-2026' }
+      };
+
+      var SNAPSHOT_STORAGE_KEY = 'edu_yield_sim_snapshots_v1';
+
+      var state = {
+        terms: [],
+        programs: [],
+        territories: [],
+        campaigns: [],
+        budgets: [],
+        leads: [],
+        inquiries: [],
+        visits: [],
+        applications: [],
+        decisions: [],
+        contracts: [],
+        swrCounts: {},
+        filters: {
+          termId: 'ALL',
+          campaignId: 'ALL',
+          territoryId: 'ALL',
+          lens: 'ALL'
+        },
+        yieldView: 'program-bars',
+        attrTab: 'campaigns',
+        sim: {
+          programId: 'ALL',
+          meritMultPct: 0,
+          needPoolDelta: 0,
+          yieldOverridePct: 0,
+          waitlistFillSeats: 0,
+          presetKey: 'baseline'
+        },
+        snapshots: [],
+        confirmCallback: null
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function round2(val) {
+        return Math.round((Number(val) || 0) * 100) / 100;
+      }
+
+      function fmtMoney(num) {
+        var n = round2(num);
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtSignedMoney(num) {
+        var n = round2(num);
+        var sign = n >= 0 ? '+' : '-';
+        return sign + fmtMoney(Math.abs(n));
+      }
+
+      function fmtCompactMoney(num) {
+        var n = Math.abs(Number(num) || 0);
+        var prefix = Number(num) < 0 ? '-' : '';
+        if (n >= 1000000) return prefix + '$' + (n / 1000000).toFixed(2) + 'M';
+        if (n >= 1000) return prefix + '$' + (n / 1000).toFixed(0) + 'K';
+        return prefix + fmtMoney(n);
+      }
+
+      function fmtPct(num, digits) {
+        var d = typeof digits === 'number' ? digits : 1;
+        return (Number(num) || 0).toFixed(d) + '%';
+      }
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          return;
+        }
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item';
+        el.innerHTML = '<i class="fas fa-info-circle"></i><span>' + esc(message) + '</span>';
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      }
+      window.toast = toast;
+
+      function openConfirmModal(opts) {
+        var backdrop = document.getElementById('rapiderConfirmBackdrop');
+        var titleEl = document.getElementById('rapiderConfirmTitle');
+        var msgEl = document.getElementById('rapiderConfirmMessage');
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        titleEl.textContent = opts.title || 'Confirm Action';
+        msgEl.textContent = opts.message || 'Please confirm to continue.';
+        okBtn.textContent = opts.okText || 'Confirm';
+        if (opts.isDanger) {
+          okBtn.className = 'btn btn-danger btn-sm';
+        } else {
+          okBtn.className = 'btn btn-primary btn-sm';
+        }
+        okBtn.setAttribute('style', 'color: #ffffff !important;');
+        state.confirmCallback = opts.onConfirm || null;
+        backdrop.classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        var backdrop = document.getElementById('rapiderConfirmBackdrop');
+        backdrop.classList.remove('open');
+        state.confirmCallback = null;
+      }
+
+      function activeOnly(list) {
+        return Array.isArray(list) ? list.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+      }
+
+      function mapById(list) {
+        var m = Object.create(null);
+        for (var i = 0; i < list.length; i++) {
+          if (list[i] && list[i].id) m[list[i].id] = list[i];
+        }
+        return m;
+      }
+
+      function loadSavedSnapshots() {
+        try {
+          var raw = sessionStorage.getItem(SNAPSHOT_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (_) {}
+        return [];
+      }
+
+      function persistSnapshots() {
+        try {
+          sessionStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(state.snapshots));
+        } catch (_) {}
+      }
+
+      async function hydrateData() {
+        state.snapshots = loadSavedSnapshots();
+        var api = window.rapiderApi;
+        if (!api || typeof api.findSWR !== 'function') {
+          state.terms = PREVIEW_DATASET.EduAcademicTerm.slice();
+          state.programs = PREVIEW_DATASET.EduAcademicProgram.slice();
+          state.territories = PREVIEW_DATASET.CrmTerritory.slice();
+          state.campaigns = PREVIEW_DATASET.MktCampaign.slice();
+          state.budgets = PREVIEW_DATASET.FinBudget.slice();
+          state.leads = PREVIEW_DATASET.CrmLead.slice();
+          state.inquiries = PREVIEW_DATASET.EduAdmissionsInquiry.slice();
+          state.visits = PREVIEW_DATASET.EduAdmissionsVisit.slice();
+          state.applications = PREVIEW_DATASET.EduApplication.slice();
+          state.decisions = PREVIEW_DATASET.EduAdmissionDecision.slice();
+          state.contracts = PREVIEW_DATASET.EduEnrollmentContract.slice();
+          populateDropdowns();
+          renderAll();
+          return;
+        }
+
+        var models = [
+          'EduAcademicTerm',
+          'EduAcademicProgram',
+          'CrmTerritory',
+          'MktCampaign',
+          'FinBudget',
+          'CrmLead',
+          'EduAdmissionsInquiry',
+          'EduAdmissionsVisit',
+          'EduApplication',
+          'EduAdmissionDecision',
+          'EduEnrollmentContract'
+        ];
+
+        var findPromises = models.map(function (m) { return api.findSWR(m, {}); });
+        var countPromises = typeof api.countSWR === 'function'
+          ? [api.countSWR('EduAdmissionsInquiry', {}), api.countSWR('EduApplication', {})]
+          : [];
+
+        var results = await Promise.allSettled(findPromises);
+        var countResults = countPromises.length ? await Promise.allSettled(countPromises) : [];
+
+        function pick(idx, key) {
+          var res = results[idx];
+          if (res && res.status === 'fulfilled' && Array.isArray(res.value)) {
+            return activeOnly(res.value);
+          }
+          return PREVIEW_DATASET[key].slice();
+        }
+
+        state.terms = pick(0, 'EduAcademicTerm');
+        state.programs = pick(1, 'EduAcademicProgram');
+        state.territories = pick(2, 'CrmTerritory');
+        state.campaigns = pick(3, 'MktCampaign');
+        state.budgets = pick(4, 'FinBudget');
+        state.leads = pick(5, 'CrmLead');
+        state.inquiries = pick(6, 'EduAdmissionsInquiry');
+        state.visits = pick(7, 'EduAdmissionsVisit');
+        state.applications = pick(8, 'EduApplication');
+        state.decisions = pick(9, 'EduAdmissionDecision');
+        state.contracts = pick(10, 'EduEnrollmentContract');
+
+        if (countResults.length === 2) {
+          state.swrCounts = {
+            inquiries: countResults[0].status === 'fulfilled' ? Number(countResults[0].value && countResults[0].value.count != null ? countResults[0].value.count : countResults[0].value) : null,
+            applications: countResults[1].status === 'fulfilled' ? Number(countResults[1].value && countResults[1].value.count != null ? countResults[1].value.count : countResults[1].value) : null
+          };
+        }
+
+        populateDropdowns();
+        renderAll();
+      }
+
+      function populateDropdowns() {
+        var termSel = document.getElementById('filterTerm');
+        var campSel = document.getElementById('filterCampaign');
+        var terSel = document.getElementById('filterTerritory');
+        var progSel = document.getElementById('simProgramScope');
+
+        var activeTerms = state.terms.filter(function (t) { return t.status !== 'COMPLETED'; });
+        termSel.innerHTML = '<option value="ALL">All Active Cohorts</option>' +
+          activeTerms.map(function (t) {
+            return '<option value="' + esc(t.id) + '">' + esc(t.code + ' — ' + t.name) + '</option>';
+          }).join('');
+        termSel.value = state.filters.termId;
+
+        campSel.innerHTML = '<option value="ALL">All Recruitment Campaigns (' + state.campaigns.length + ')</option>' +
+          state.campaigns.map(function (c) {
+            return '<option value="' + esc(c.id) + '">' + esc(c.code + ' · ' + c.name) + '</option>';
+          }).join('');
+        campSel.value = state.filters.campaignId;
+
+        terSel.innerHTML = '<option value="ALL">All Territories (' + state.territories.length + ')</option>' +
+          state.territories.map(function (t) {
+            return '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>';
+          }).join('');
+        terSel.value = state.filters.territoryId;
+
+        var totalSeats = state.programs.reduce(function (acc, p) {
+          return acc + Number((p.requirementGroupsJson && p.requirementGroupsJson.seatTarget) || 0);
+        }, 0);
+        progSel.innerHTML = '<option value="ALL">All Programs (' + totalSeats + ' Institutional Seats)</option>' +
+          state.programs.map(function (p) {
+            var seats = (p.requirementGroupsJson && p.requirementGroupsJson.seatTarget) || 0;
+            return '<option value="' + esc(p.id) + '">' + esc(p.code + ' — ' + p.title + ' (' + seats + ' seats)') + '</option>';
+          }).join('');
+        progSel.value = state.sim.programId;
+      }
+
+      function getFilteredSlice() {
+        var inqById = mapById(state.inquiries);
+        var appById = mapById(state.applications);
+        var f = state.filters;
+
+        var appsByInq = Object.create(null);
+        state.applications.forEach(function (a) {
+          if (a.inquiryId) appsByInq[a.inquiryId] = a;
+        });
+
+        var filteredInquiries = state.inquiries.filter(function (inq) {
+          if (inq.stage === 'ARCHIVED') return false;
+          if (f.termId !== 'ALL' && inq.targetTermId !== f.termId) return false;
+          if (f.campaignId !== 'ALL' && inq.sourceCampaignId !== f.campaignId) return false;
+          if (f.territoryId !== 'ALL' && inq.territoryId !== f.territoryId) return false;
+          if (f.lens === 'PRIORITY') {
+            if (!Array.isArray(inq.priorityFlags) || inq.priorityFlags.length === 0) return false;
+          } else if (f.lens === 'VISA') {
+            var linkedApp = appsByInq[inq.id];
+            if (!linkedApp || !linkedApp.requiresStudentVisa) return false;
+          }
+          return true;
+        });
+
+        var inqIdSet = new Set(filteredInquiries.map(function (i) { return i.id; }));
+
+        var filteredApps = state.applications.filter(function (app) {
+          if (f.termId !== 'ALL' && app.targetTermId !== f.termId) return false;
+          if (f.lens === 'VISA' && !app.requiresStudentVisa) return false;
+          if (f.campaignId !== 'ALL' || f.territoryId !== 'ALL' || f.lens === 'PRIORITY') {
+            return inqIdSet.has(app.inquiryId);
+          }
+          return true;
+        });
+
+        var appIdSet = new Set(filteredApps.map(function (a) { return a.id; }));
+
+        var filteredVisits = state.visits.filter(function (v) {
+          return inqIdSet.has(v.inquiryId) || (v.applicationId && appIdSet.has(v.applicationId));
+        });
+
+        var filteredDecisions = state.decisions.filter(function (d) {
+          return appIdSet.has(d.applicationId);
+        });
+
+        var isUnfiltered = f.termId === 'ALL' && f.campaignId === 'ALL' && f.territoryId === 'ALL' && f.lens === 'ALL';
+        var termObj = f.termId !== 'ALL' ? state.terms.find(function (t) { return t.id === f.termId; }) : null;
+
+        var filteredContracts = state.contracts.filter(function (c) {
+          if (c.applicationId) return appIdSet.has(c.applicationId);
+          if (isUnfiltered) return true;
+          if (termObj && termObj.code === 'AY-2026-27' && f.campaignId === 'ALL' && f.territoryId === 'ALL' && f.lens === 'ALL') {
+            return true;
+          }
+          return false;
+        });
+
+        return {
+          isUnfiltered: isUnfiltered,
+          inquiries: filteredInquiries,
+          visits: filteredVisits,
+          applications: filteredApps,
+          decisions: filteredDecisions,
+          contracts: filteredContracts,
+          inqById: inqById,
+          appById: appById
+        };
+      }
+
+      function computeSimulation() {
+        var scopeProgId = state.sim.programId;
+        var meritMult = state.sim.meritMultPct / 100;
+        var needDeltaTotal = Number(state.sim.needPoolDelta) || 0;
+        var yieldOverride = state.sim.yieldOverridePct / 100;
+        var waitlistFill = Number(state.sim.waitlistFillSeats) || 0;
+
+        var scopedPrograms = scopeProgId === 'ALL'
+          ? state.programs
+          : state.programs.filter(function (p) { return p.id === scopeProgId; });
+
+        if (scopedPrograms.length === 0) scopedPrograms = state.programs;
+
+        var totalSeatTarget = scopedPrograms.reduce(function (acc, p) {
+          return acc + Number((p.requirementGroupsJson && p.requirementGroupsJson.seatTarget) || 0);
+        }, 0);
+
+        var totalBaseNeedAll = scopedPrograms.reduce(function (acc, p) {
+          var bm = PROGRAM_BENCHMARKS[p.code] || { baseNeedTotal: 0 };
+          return acc + bm.baseNeedTotal;
+        }, 0);
+
+        // First compute baseline totals (at 0 adjustments)
+        var baseHeadcount = 0;
+        var baseGross = 0;
+        var baseMerit = 0;
+        var baseNeed = 0;
+
+        // Simulated totals
+        var simHeadcount = 0;
+        var simGross = 0;
+        var simMerit = 0;
+        var simNeed = 0;
+        var waitlistNeededCount = 0;
+
+        var programBreakdowns = scopedPrograms.map(function (p) {
+          var rg = p.requirementGroupsJson || {};
+          var seatTarget = Number(rg.seatTarget || 0);
+          var baseYield = Number(rg.projectedYieldRate || 0.45);
+          var tuition = Number(rg.grossTuition || 40000);
+          var bm = PROGRAM_BENCHMARKS[p.code] || {
+            histYield25: Math.max(0.25, baseYield - 0.02),
+            baseAdmits: Math.round(seatTarget / Math.max(0.2, baseYield)),
+            baseMeritTotal: round2(seatTarget * tuition * 0.18),
+            baseNeedTotal: round2(seatTarget * tuition * 0.1),
+            budgetCode: 'BUD-MERIT-2026'
+          };
+
+          var bHeads = Math.round(bm.baseAdmits * baseYield);
+          var bGross = round2(bHeads * tuition);
+          var bMerit = round2(bm.baseMeritTotal);
+          var bNeed = round2(bm.baseNeedTotal);
+
+          baseHeadcount += bHeads;
+          baseGross = round2(baseGross + bGross);
+          baseMerit = round2(baseMerit + bMerit);
+          baseNeed = round2(baseNeed + bNeed);
+
+          // Share of need pool delta proportional to program need weight (or 100% if single program selected)
+          var needShareWeight = totalBaseNeedAll > 0 ? (bm.baseNeedTotal / totalBaseNeedAll) : (1 / scopedPrograms.length);
+          var progNeedDelta = round2(needDeltaTotal * needShareWeight);
+
+          // Automatic yield elasticity from merit & need changes: +10% merit lifts yield by +2.2%, +$100k need lifts by +0.8%
+          var meritYieldLift = meritMult * 0.22;
+          var needYieldLift = (progNeedDelta / 100000) * 0.008;
+          var effectiveYield = Math.min(0.95, Math.max(0.18, baseYield + meritYieldLift + needYieldLift + yieldOverride));
+
+          var rawSimHeads = Math.round(bm.baseAdmits * effectiveYield);
+          var shortfall = Math.max(0, seatTarget - rawSimHeads);
+
+          var sHeads = rawSimHeads;
+          var sGross = round2(sHeads * tuition);
+          var sMerit = round2(Math.max(0, bm.baseMeritTotal * (1 + meritMult) * (sHeads / Math.max(1, bHeads))));
+          var sNeed = round2(Math.max(0, bm.baseNeedTotal + progNeedDelta));
+
+          simHeadcount += sHeads;
+          simGross = round2(simGross + sGross);
+          simMerit = round2(simMerit + sMerit);
+          simNeed = round2(simNeed + sNeed);
+          waitlistNeededCount += shortfall;
+
+          return {
+            program: p,
+            seatTarget: seatTarget,
+            tuition: tuition,
+            histYield25: bm.histYield25,
+            baseYield: baseYield,
+            simYield: effectiveYield,
+            baseHeads: bHeads,
+            simHeads: sHeads,
+            shortfall: shortfall,
+            simMerit: sMerit,
+            simNeed: sNeed,
+            simNet: round2(Math.max(0, sGross - sMerit - sNeed)),
+            budgetCode: bm.budgetCode
+          };
+        });
+
+        // Apply 72h Waitlist Wave Fill seats proportionally across shortfalls (or total)
+        var appliedWaitlist = waitlistFill;
+        if (appliedWaitlist > 0 && scopedPrograms.length > 0) {
+          var avgTuition = simHeadcount > 0 ? (simGross / simHeadcount) : Number((scopedPrograms[0].requirementGroupsJson && scopedPrograms[0].requirementGroupsJson.grossTuition) || 41000);
+          simHeadcount += appliedWaitlist;
+          simGross = round2(simGross + appliedWaitlist * avgTuition);
+          // Waitlist converts typically carry modest 12% average aid
+          simMerit = round2(simMerit + appliedWaitlist * avgTuition * 0.12);
+        }
+
+        // Compute per-program full catalog chart data regardless of simulator single-program scope
+        var allProgramBreakdowns = state.programs.map(function (p) {
+          var found = programBreakdowns.find(function (pb) { return pb.program.id === p.id; });
+          if (found) return found;
+          var rg = p.requirementGroupsJson || {};
+          var seatTarget = Number(rg.seatTarget || 0);
+          var baseYield = Number(rg.projectedYieldRate || 0.45);
+          var tuition = Number(rg.grossTuition || 40000);
+          var bm = PROGRAM_BENCHMARKS[p.code] || { histYield25: Math.max(0.25, baseYield - 0.02), baseAdmits: Math.round(seatTarget / baseYield), baseMeritTotal: 0, baseNeedTotal: 0, budgetCode: 'BUD-MERIT-2026' };
+          var bHeads = Math.round(bm.baseAdmits * baseYield);
+          return {
+            program: p,
+            seatTarget: seatTarget,
+            tuition: tuition,
+            histYield25: bm.histYield25,
+            baseYield: baseYield,
+            simYield: baseYield,
+            baseHeads: bHeads,
+            simHeads: bHeads,
+            shortfall: Math.max(0, seatTarget - bHeads),
+            simMerit: bm.baseMeritTotal,
+            simNeed: bm.baseNeedTotal,
+            simNet: round2(bHeads * tuition - bm.baseMeritTotal - bm.baseNeedTotal),
+            budgetCode: bm.budgetCode
+          };
+        });
+
+        var baseAid = round2(baseMerit + baseNeed);
+        var baseNet = round2(Math.max(0, baseGross - baseAid));
+        var baseDiscountPct = baseGross > 0 ? (baseAid / baseGross) * 100 : 0;
+
+        var simAid = round2(simMerit + simNeed);
+        var simNet = round2(Math.max(0, simGross - simAid));
+        var simDiscountPct = simGross > 0 ? (simAid / simGross) * 100 : 0;
+
+        // Map FinBudget envelope utilization cleanly
+        var budgetByCode = Object.create(null);
+        allProgramBreakdowns.forEach(function (pb) {
+          if (pb.budgetCode === 'BUD-MERIT-2026') {
+            budgetByCode['BUD-MERIT-2026'] = round2((budgetByCode['BUD-MERIT-2026'] || 0) + pb.simMerit);
+            budgetByCode['BUD-NEED-2026'] = round2((budgetByCode['BUD-NEED-2026'] || 0) + pb.simNeed);
+          } else if (pb.budgetCode === 'BUD-NEED-2026') {
+            budgetByCode['BUD-MERIT-2026'] = round2((budgetByCode['BUD-MERIT-2026'] || 0) + pb.simMerit);
+            budgetByCode['BUD-NEED-2026'] = round2((budgetByCode['BUD-NEED-2026'] || 0) + pb.simNeed);
+          } else if (pb.budgetCode === 'BUD-GRAD-2026') {
+            budgetByCode['BUD-GRAD-2026'] = round2((budgetByCode['BUD-GRAD-2026'] || 0) + pb.simMerit + pb.simNeed);
+          } else if (pb.budgetCode === 'BUD-K12-2026') {
+            budgetByCode['BUD-K12-2026'] = round2((budgetByCode['BUD-K12-2026'] || 0) + pb.simMerit + pb.simNeed);
+          }
+        });
+
+        var totalBudgetCap = 0;
+        var totalBudgetCommitted = 0;
+        var anyBudgetOver = false;
+        var budgetStatusList = state.budgets.map(function (b) {
+          var cap = Number(b.totalAmount || 0);
+          var simCommitted = budgetByCode[b.code] != null ? budgetByCode[b.code] : Number(b.committedAmount || 0);
+          var pct = cap > 0 ? (simCommitted / cap) * 100 : 0;
+          var isOver = simCommitted > cap;
+          if (isOver) anyBudgetOver = true;
+          totalBudgetCap = round2(totalBudgetCap + cap);
+          totalBudgetCommitted = round2(totalBudgetCommitted + simCommitted);
+          return {
+            budget: b,
+            cap: cap,
+            simCommitted: simCommitted,
+            baseCommitted: Number(b.committedAmount || 0),
+            pct: pct,
+            isOver: isOver
+          };
+        });
+
+        var autoLiftPct = (meritMult * 22) + ((needDeltaTotal / 100000) * 0.8);
+
+        return {
+          scopeLabel: scopeProgId === 'ALL'
+            ? 'All ' + state.programs.length + ' Programs'
+            : (scopedPrograms[0].code + ' · ' + scopedPrograms[0].title),
+          totalSeatTarget: totalSeatTarget,
+          baseHeadcount: baseHeadcount,
+          simHeadcount: simHeadcount,
+          headcountDelta: simHeadcount - baseHeadcount,
+          baseGross: baseGross,
+          simGross: simGross,
+          baseMerit: baseMerit,
+          simMerit: simMerit,
+          baseNeed: baseNeed,
+          simNeed: simNeed,
+          baseAid: baseAid,
+          simAid: simAid,
+          baseNet: baseNet,
+          simNet: simNet,
+          netDelta: round2(simNet - baseNet),
+          baseDiscountPct: baseDiscountPct,
+          simDiscountPct: simDiscountPct,
+          autoLiftPct: autoLiftPct,
+          waitlistNeededCount: waitlistNeededCount,
+          appliedWaitlist: appliedWaitlist,
+          programBreakdowns: programBreakdowns,
+          allProgramBreakdowns: allProgramBreakdowns,
+          budgetStatusList: budgetStatusList,
+          totalBudgetCap: totalBudgetCap,
+          totalBudgetCommitted: totalBudgetCommitted,
+          totalBudgetPct: totalBudgetCap > 0 ? (totalBudgetCommitted / totalBudgetCap) * 100 : 0,
+          anyBudgetOver: anyBudgetOver
+        };
+      }
+
+      function renderHero(slice, simRes) {
+        var isModified = state.sim.programId !== 'ALL' ||
+          state.sim.meritMultPct !== 0 ||
+          state.sim.needPoolDelta !== 0 ||
+          state.sim.yieldOverridePct !== 0 ||
+          state.sim.waitlistFillSeats !== 0;
+
+        var badge = document.getElementById('heroScenarioBadge');
+        badge.innerHTML = isModified
+          ? '<i class="fas fa-sliders-h"></i><span>Active Scenario (' + esc(state.sim.presetKey === 'custom' ? 'Custom' : state.sim.presetKey.toUpperCase()) + ')</span>'
+          : '<i class="fas fa-check-circle"></i><span>Live Baseline</span>';
+
+        document.getElementById('heroScopeTitle').textContent = simRes.scopeLabel + ' · ' + simRes.totalSeatTarget + '-Seat Target';
+        document.getElementById('heroScopeSub').textContent =
+          'Funnel slice: ' + slice.inquiries.length + ' inquiries · ' + slice.applications.length + ' applications · ' + slice.decisions.length + ' staged/released decisions.';
+
+        document.getElementById('heroHeadcountVal').textContent = simRes.simHeadcount + ' / ' + simRes.totalSeatTarget;
+        var hcDeltaEl = document.getElementById('heroHeadcountDelta');
+        var hcDiff = simRes.headcountDelta;
+        hcDeltaEl.textContent = (hcDiff >= 0 ? '+' : '') + hcDiff + ' vs. baseline (' + simRes.baseHeadcount + ')';
+        hcDeltaEl.className = 'hero-tile-delta tabular ' + (hcDiff > 0 ? 'pos' : hcDiff < 0 ? 'neg' : '');
+
+        document.getElementById('heroNetTuitionVal').textContent = fmtCompactMoney(simRes.simNet);
+        var netDeltaEl = document.getElementById('heroNetTuitionDelta');
+        netDeltaEl.textContent = fmtSignedMoney(simRes.netDelta) + ' vs. baseline';
+        netDeltaEl.className = 'hero-tile-delta tabular ' + (simRes.netDelta > 0 ? 'pos' : simRes.netDelta < 0 ? 'neg' : '');
+
+        // Live admitted offers discount rate from slice decisions
+        var admitOffers = slice.decisions.filter(function (d) {
+          return d.decisionOutcome === 'ADMIT_UNCONDITIONAL' || d.decisionOutcome === 'ADMIT_CONDITIONAL';
+        });
+        var liveGross = admitOffers.reduce(function (a, d) { return a + Number(d.grossTuitionAmount || 0); }, 0);
+        var liveAid = admitOffers.reduce(function (a, d) { return a + Number(d.meritScholarshipAmount || 0) + Number(d.needGrantAmount || 0); }, 0);
+        var liveDiscount = liveGross > 0 ? (liveAid / liveGross) * 100 : 30.2;
+
+        document.getElementById('heroDiscountVal').textContent = fmtPct(simRes.simDiscountPct, 1);
+        document.getElementById('heroDiscountDelta').textContent = 'Live offers: ' + fmtPct(liveDiscount, 1);
+
+        var budgetTile = document.getElementById('heroBudgetTile');
+        budgetTile.classList.toggle('overcap', simRes.anyBudgetOver);
+        document.getElementById('heroBudgetVal').textContent = fmtPct(simRes.totalBudgetPct, 1);
+        var budgetDeltaEl = document.getElementById('heroBudgetDelta');
+        budgetDeltaEl.textContent = simRes.anyBudgetOver
+          ? 'Envelope cap exceeded!'
+          : ('of ' + fmtMoney(simRes.totalBudgetCap));
+        budgetDeltaEl.className = 'hero-tile-delta tabular ' + (simRes.anyBudgetOver ? 'neg' : '');
+
+        document.querySelectorAll('.preset-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.preset === state.sim.presetKey);
+        });
+      }
+
+      function renderActiveFilterTags(slice) {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var emptyBanner = document.getElementById('emptySliceBanner');
+        var chips = [];
+        var f = state.filters;
+
+        if (f.termId !== 'ALL') {
+          var t = state.terms.find(function (x) { return x.id === f.termId; });
+          chips.push({ key: 'termId', label: 'Term: ' + (t ? t.code : f.termId) });
+        }
+        if (f.campaignId !== 'ALL') {
+          var c = state.campaigns.find(function (x) { return x.id === f.campaignId; });
+          chips.push({ key: 'campaignId', label: 'Campaign: ' + (c ? c.code : f.campaignId) });
+        }
+        if (f.territoryId !== 'ALL') {
+          var ter = state.territories.find(function (x) { return x.id === f.territoryId; });
+          chips.push({ key: 'territoryId', label: 'Territory: ' + (ter ? ter.name : f.territoryId) });
+        }
+        if (f.lens !== 'ALL') {
+          chips.push({ key: 'lens', label: 'Lens: ' + (f.lens === 'PRIORITY' ? 'Sibling / Legacy / Staff' : 'International F-1 Visa') });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+        } else {
+          bar.classList.add('visible');
+          bar.innerHTML = '<span class="active-tags-label">Active Slice Filters:</span>' +
+            chips.map(function (ch) {
+              return '<span class="filter-chip"><span>' + esc(ch.label) + '</span>' +
+                '<button type="button" data-clear-filter="' + esc(ch.key) + '" aria-label="Remove ' + esc(ch.label) + ' filter">&times;</button></span>';
+            }).join('') +
+            '<button type="button" class="clear-all-btn" id="btnClearAllFilters" data-action="clear-all-filters">Clear all</button>';
+        }
+
+        var showEmptySlice = !slice.isUnfiltered && slice.decisions.length === 0;
+        emptyBanner.classList.toggle('visible', showEmptySlice);
+      }
+
+      function renderFunnel(slice) {
+        var container = document.getElementById('funnelChartContainer');
+        var econStrip = document.getElementById('offerEconomicsStrip');
+        var rateBadge = document.getElementById('funnelOverallRate');
+
+        var inqCount = slice.inquiries.length;
+        var visitedSet = new Set();
+        slice.visits.forEach(function (v) {
+          if (v.attendanceStatus === 'CHECKED_IN' && v.inquiryId) visitedSet.add(v.inquiryId);
+        });
+        slice.inquiries.forEach(function (i) {
+          if (i.stage === 'VISITED') visitedSet.add(i.id);
+        });
+        var visitedCount = visitedSet.size;
+
+        var appCount = slice.applications.length;
+        var completeStages = new Set(['COMPLETE_READY_FOR_REVIEW', 'IN_COMMITTEE', 'DECISION_STAGED', 'DECISION_RELEASED', 'MATRICULATED']);
+        var completeCount = slice.applications.filter(function (a) { return completeStages.has(a.stage); }).length;
+
+        var admittedCount = slice.decisions.filter(function (d) {
+          return d.decisionOutcome === 'ADMIT_UNCONDITIONAL' || d.decisionOutcome === 'ADMIT_CONDITIONAL';
+        }).length;
+
+        var newPaidDeposits = slice.contracts.filter(function (c) {
+          return c.contractType === 'NEW_ENROLLMENT' && c.depositStatus === 'PAID';
+        }).length;
+        var reEnrollPaidDeposits = slice.contracts.filter(function (c) {
+          return c.contractType === 'ANNUAL_RE_ENROLLMENT' && c.depositStatus === 'PAID';
+        }).length;
+        var totalPaidDeposits = newPaidDeposits + reEnrollPaidDeposits;
+
+        var matriculatedCount = slice.applications.filter(function (a) {
+          return a.stage === 'MATRICULATED' || Boolean(a.matriculatedStudentId);
+        }).length;
+
+        var denom = Math.max(1, inqCount);
+        var overallPct = inqCount > 0 ? (totalPaidDeposits / denom) * 100 : 0;
+        rateBadge.textContent = fmtPct(overallPct, 1) + ' Inquiry-to-Deposit';
+
+        if (inqCount === 0 && appCount === 0) {
+          container.innerHTML = '<div class="empty-state">No prospective inquiries or applications match the active campaign, territory, or term filter. Reset filters or inspect FALL-2025 historical yield curves below.</div>';
+          econStrip.innerHTML = '';
+          return;
+        }
+
+        var stages = [
+          { label: 'Inquiries Captured', note: 'EduAdmissionsInquiry', count: inqCount, color: '#6854df', prev: inqCount },
+          { label: 'Campus Visited', note: 'Checked-In / Scheduled Tours', count: visitedCount, color: '#5c6bc0', prev: inqCount },
+          { label: 'Apps Started', note: 'EduApplication', count: appCount, color: '#2e6db4', prev: inqCount },
+          { label: 'Complete Files', note: 'Checklist & Fee Cleared', count: completeCount, color: '#0e8599', prev: appCount },
+          { label: 'Admitted Offers', note: 'Unconditional + Conditional', count: admittedCount, color: '#1f8a68', prev: completeCount },
+          {
+            label: 'Deposits Paid (FIN)',
+            note: reEnrollPaidDeposits > 0 ? (newPaidDeposits + ' New + ' + reEnrollPaidDeposits + ' K-12 Re-Enroll') : 'New Admissions Deposits',
+            count: totalPaidDeposits,
+            color: '#187559',
+            prev: admittedCount
+          },
+          { label: 'Matriculated (#161 SIS)', note: 'EduStudentProfile Provisioned', count: matriculatedCount, color: '#252840', prev: newPaidDeposits || totalPaidDeposits }
+        ];
+
+        container.innerHTML = stages.map(function (st, idx) {
+          var widthPct = inqCount > 0 ? Math.min(100, Math.round((st.count / inqCount) * 100)) : 0;
+          if (st.count > 0 && widthPct < 8) widthPct = 8;
+          var stepConv = idx === 0
+            ? '100% top'
+            : (st.prev > 0 ? fmtPct((st.count / st.prev) * 100, 0) + ' step' : '—');
+          return '<div class="funnel-stage">' +
+            '<div class="funnel-stage-label">' +
+              '<span class="funnel-stage-name">' + esc(st.label) + '</span>' +
+              '<span class="funnel-stage-note">' + esc(st.note) + '</span>' +
+            '</div>' +
+            '<div class="funnel-bar-track">' +
+              '<div class="funnel-bar-fill" style="width:' + widthPct + '%;background:' + st.color + ';"></div>' +
+            '</div>' +
+            '<div class="funnel-stage-stats">' +
+              '<span class="funnel-count tabular">' + st.count + '</span>' +
+              '<span class="funnel-conv tabular">' + esc(stepConv) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var admitOffers = slice.decisions.filter(function (d) {
+          return d.decisionOutcome === 'ADMIT_UNCONDITIONAL' || d.decisionOutcome === 'ADMIT_CONDITIONAL';
+        });
+        var grossSum = admitOffers.reduce(function (a, d) { return a + Number(d.grossTuitionAmount || 0); }, 0);
+        var meritSum = admitOffers.reduce(function (a, d) { return a + Number(d.meritScholarshipAmount || 0); }, 0);
+        var needSum = admitOffers.reduce(function (a, d) { return a + Number(d.needGrantAmount || 0); }, 0);
+        var aidSum = round2(meritSum + needSum);
+        var netSum = round2(Math.max(0, grossSum - aidSum));
+        var discRate = grossSum > 0 ? (aidSum / grossSum) * 100 : 0;
+
+        econStrip.innerHTML =
+          '<div class="econ-cell"><div class="econ-label">Admitted Gross Tuition</div><div class="econ-val tabular">' + fmtMoney(grossSum) + '</div></div>' +
+          '<div class="econ-cell"><div class="econ-label">Merit + Need Aid</div><div class="econ-val tabular">' + fmtMoney(aidSum) + '</div></div>' +
+          '<div class="econ-cell"><div class="econ-label">Admitted Net Tuition</div><div class="econ-val tabular">' + fmtMoney(netSum) + '</div></div>' +
+          '<div class="econ-cell"><div class="econ-label">Slice Discount Rate</div><div class="econ-val tabular">' + fmtPct(discRate, 1) + '</div></div>';
+      }
+
+      function renderYieldChart(simRes) {
+        var legendEl = document.getElementById('yieldChartLegend');
+        var svgWrap = document.getElementById('yieldSvgContainer');
+        var chipsWrap = document.getElementById('programYieldChips');
+        var rows = simRes.allProgramBreakdowns;
+
+        document.querySelectorAll('[data-yield-view]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.yieldView === state.yieldView);
+        });
+
+        if (state.yieldView === 'program-bars') {
+          legendEl.innerHTML =
+            '<span class="legend-item"><span class="legend-dot" style="background:#94a3b8;"></span>FALL-2025 Historical</span>' +
+            '<span class="legend-item"><span class="legend-dot" style="background:#6854df;"></span>FALL-2026 Baseline</span>' +
+            '<span class="legend-item"><span class="legend-dot" style="background:#1f8a68;"></span>Active Simulation</span>';
+
+          var W = 680;
+          var H = 236;
+          var padL = 42;
+          var padR = 16;
+          var padT = 18;
+          var padB = 34;
+          var chartW = W - padL - padR;
+          var chartH = H - padT - padB;
+          var slotW = chartW / Math.max(1, rows.length);
+
+          var gridLines = [0, 25, 50, 75, 100].map(function (pct) {
+            var y = padT + chartH - (pct / 100) * chartH;
+            return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-dasharray="3,3" />' +
+              '<text x="' + (padL - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="10" fill="#6e798f">' + pct + '%</text>';
+          }).join('');
+
+          var barsSvg = rows.map(function (r, idx) {
+            var cx = padL + idx * slotW + slotW / 2;
+            var barW = 16;
+            var gap = 4;
+            var vals = [
+              { pct: r.histYield25 * 100, color: '#94a3b8', x: cx - barW * 1.5 - gap },
+              { pct: r.baseYield * 100, color: '#6854df', x: cx - barW / 2 },
+              { pct: r.simYield * 100, color: '#1f8a68', x: cx + barW / 2 + gap }
+            ];
+            var isFocused = state.sim.programId === r.program.id;
+            var groupRect = isFocused
+              ? '<rect x="' + (cx - 42).toFixed(1) + '" y="' + (padT - 6) + '" width="84" height="' + (chartH + 10) + '" rx="8" fill="rgba(104,84,223,0.08)" stroke="#6854df" stroke-width="1" />'
+              : '';
+            var rects = vals.map(function (v) {
+              var bh = Math.max(3, (v.pct / 100) * chartH);
+              var by = padT + chartH - bh;
+              return '<rect x="' + v.x.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + v.color + '" />';
+            }).join('');
+            var simTopY = padT + chartH - (r.simYield * chartH) - 5;
+            return '<g data-chart-program="' + esc(r.program.id) + '" style="cursor:pointer;">' +
+              groupRect +
+              rects +
+              '<text x="' + (cx + barW + gap).toFixed(1) + '" y="' + Math.max(12, simTopY).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#1f8a68">' + Math.round(r.simYield * 100) + '%</text>' +
+              '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#172137">' + esc(r.program.code) + '</text>' +
+            '</g>';
+          }).join('');
+
+          svgWrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Program Historical vs Simulated Yield Bar Chart">' +
+            gridLines + barsSvg + '</svg>';
+        } else {
+          // Nov-May cumulative deposit pacing curve
+          legendEl.innerHTML =
+            '<span class="legend-item"><span class="legend-dot" style="background:#94a3b8;"></span>FALL-2025 Cumulative Curve</span>' +
+            '<span class="legend-item"><span class="legend-dot" style="background:#6854df;"></span>FALL-2026 Pacing</span>' +
+            '<span class="legend-item"><span class="legend-dot" style="background:#1f8a68;"></span>Simulated May 1 Landing</span>';
+
+          var months = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May 1'];
+          var avgBase = simRes.baseDiscountPct >= 0
+            ? (simRes.programBreakdowns.reduce(function (a, r) { return a + r.baseYield; }, 0) / Math.max(1, simRes.programBreakdowns.length)) * 100
+            : 55;
+          var avgSim = (simRes.programBreakdowns.reduce(function (a, r) { return a + r.simYield; }, 0) / Math.max(1, simRes.programBreakdowns.length)) * 100;
+          var avgHist = Math.max(20, avgBase - 2.2);
+
+          var weights = [0.16, 0.28, 0.42, 0.56, 0.71, 0.88, 1.0];
+          var histPts = weights.map(function (w) { return round2(avgHist * w); });
+          var basePts = weights.map(function (w) { return round2(avgBase * w); });
+          var simPts  = weights.map(function (w) { return round2(avgSim * w); });
+
+          var CW = 680, CH = 236, pL = 44, pR = 24, pT = 20, pB = 34;
+          var cW = CW - pL - pR, cH = CH - pT - pB;
+          var maxY = Math.max(85, Math.ceil(Math.max(avgHist, avgBase, avgSim) / 10) * 10);
+
+          function toPoint(i, val) {
+            var x = pL + (i / (months.length - 1)) * cW;
+            var y = pT + cH - (val / maxY) * cH;
+            return x.toFixed(1) + ',' + y.toFixed(1);
+          }
+
+          var yTicks = [0, 25, 50, 75].filter(function (v) { return v <= maxY; });
+          yTicks.push(maxY);
+          var gridSvg = yTicks.map(function (v) {
+            var y = pT + cH - (v / maxY) * cH;
+            return '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (CW - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-dasharray="3,3" />' +
+              '<text x="' + (pL - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="10" fill="#6e798f">' + v + '%</text>';
+          }).join('');
+
+          var xLabels = months.map(function (m, i) {
+            var x = pL + (i / (months.length - 1)) * cW;
+            return '<text x="' + x.toFixed(1) + '" y="' + (CH - 12) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#6e798f">' + m + '</text>';
+          }).join('');
+
+          var polyHist = histPts.map(function (v, i) { return toPoint(i, v); }).join(' ');
+          var polyBase = basePts.map(function (v, i) { return toPoint(i, v); }).join(' ');
+          var polySim = simPts.map(function (v, i) { return toPoint(i, v); }).join(' ');
+
+          var endDots = [
+            { val: histPts[6], color: '#94a3b8' },
+            { val: basePts[6], color: '#6854df' },
+            { val: simPts[6], color: '#1f8a68' }
+          ].map(function (d) {
+            var xy = toPoint(6, d.val).split(',');
+            return '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="4.5" fill="' + d.color + '" stroke="#ffffff" stroke-width="1.5" />';
+          }).join('');
+
+          svgWrap.innerHTML = '<svg viewBox="0 0 ' + CW + ' ' + CH + '" role="img" aria-label="Cumulative Nov to May Yield Curve">' +
+            gridSvg + xLabels +
+            '<polyline fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5,4" points="' + polyHist + '" />' +
+            '<polyline fill="none" stroke="#6854df" stroke-width="2.6" points="' + polyBase + '" />' +
+            '<polyline fill="none" stroke="#1f8a68" stroke-width="2.8" points="' + polySim + '" />' +
+            endDots +
+          '</svg>';
+        }
+
+        chipsWrap.innerHTML = rows.map(function (r) {
+          var isSelected = state.sim.programId === r.program.id;
+          return '<button type="button" class="prog-chip-btn ' + (isSelected ? 'active' : '') + '" data-select-program="' + esc(r.program.id) + '">' +
+            '<div class="prog-chip-top">' +
+              '<span class="prog-chip-code">' + esc(r.program.code) + '</span>' +
+              '<span class="prog-chip-yield tabular">' + fmtPct(r.histYield25 * 100, 0) + ' &rarr; ' + fmtPct(r.simYield * 100, 1) + '</span>' +
+            '</div>' +
+            '<div class="prog-chip-sub tabular">' + r.simHeads + ' / ' + r.seatTarget + ' seats · ' + fmtCompactMoney(r.tuition) + ' tuition</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderAttribution(slice) {
+        var listEl = document.getElementById('attributionList');
+        document.querySelectorAll('[data-attr-tab]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.attrTab === state.attrTab);
+        });
+
+        var decByAppId = Object.create(null);
+        state.decisions.forEach(function (d) { decByAppId[d.applicationId] = d; });
+        var conByAppId = Object.create(null);
+        state.contracts.forEach(function (c) {
+          if (c.applicationId) conByAppId[c.applicationId] = c;
+        });
+        var appByInqId = Object.create(null);
+        state.applications.forEach(function (a) {
+          if (a.inquiryId) appByInqId[a.inquiryId] = a;
+        });
+
+        function buildStatsForGroup(inquiriesList) {
+          var inqCount = inquiriesList.length;
+          var apps = [];
+          var admits = 0;
+          var deposits = 0;
+          inquiriesList.forEach(function (i) {
+            var a = appByInqId[i.id];
+            if (a) {
+              apps.push(a);
+              var d = decByAppId[a.id];
+              if (d && (d.decisionOutcome === 'ADMIT_UNCONDITIONAL' || d.decisionOutcome === 'ADMIT_CONDITIONAL')) {
+                admits++;
+              }
+              var c = conByAppId[a.id];
+              if (c && c.depositStatus === 'PAID') deposits++;
+            }
+          });
+          var appRate = inqCount > 0 ? Math.round((apps.length / inqCount) * 100) : 0;
+          var depYield = admits > 0 ? Math.round((deposits / admits) * 100) : 0;
+          return { inqCount: inqCount, appCount: apps.length, admits: admits, deposits: deposits, appRate: appRate, depYield: depYield };
+        }
+
+        if (state.attrTab === 'campaigns') {
+          var activeInqs = state.inquiries.filter(function (i) { return i.stage !== 'ARCHIVED'; });
+          listEl.innerHTML = state.campaigns.map(function (cmp) {
+            var rows = activeInqs.filter(function (i) { return i.sourceCampaignId === cmp.id; });
+            var st = buildStatsForGroup(rows);
+            var isSel = state.filters.campaignId === cmp.id;
+            var cpa = st.appCount > 0 ? fmtMoney(Number(cmp.budget || 0) / st.appCount) : fmtMoney(cmp.budget || 0);
+            return '<div class="attr-card clickable ' + (isSel ? 'selected' : '') + '" data-toggle-campaign="' + esc(cmp.id) + '" role="button" tabindex="0">' +
+              '<div class="attr-top">' +
+                '<div>' +
+                  '<div class="attr-name">' + esc(cmp.code + ' · ' + cmp.name) + '</div>' +
+                  '<div class="attr-meta">' + esc(cmp.type) + ' · Budget ' + fmtMoney(cmp.budget || 0) + ' · Cost/App ' + esc(cpa) + '</div>' +
+                '</div>' +
+                '<span class="tag ' + (st.deposits > 0 ? 'tag-ok' : 'tag-neutral') + ' tabular">' + st.appRate + '% Inq&rarr;App</span>' +
+              '</div>' +
+              '<div class="attr-meter"><div class="attr-meter-fill" style="width:' + st.appRate + '%;"></div></div>' +
+              '<div class="attr-badges tabular">' +
+                '<span><strong>' + st.inqCount + '</strong> Inquiries</span>' +
+                '<span>&bull;</span>' +
+                '<span><strong>' + st.appCount + '</strong> Applications</span>' +
+                '<span>&bull;</span>' +
+                '<span><strong>' + st.admits + '</strong> Admitted</span>' +
+                '<span>&bull;</span>' +
+                '<span><strong>' + st.deposits + '</strong> Paid Deposits' + (st.admits > 0 ? ' (' + st.depYield + '% admit yield)' : '') + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        } else if (state.attrTab === 'territories') {
+          var activeInqsT = state.inquiries.filter(function (i) { return i.stage !== 'ARCHIVED'; });
+          listEl.innerHTML = state.territories.map(function (ter) {
+            var rows = activeInqsT.filter(function (i) { return i.territoryId === ter.id; });
+            var st = buildStatsForGroup(rows);
+            var isSel = state.filters.territoryId === ter.id;
+            return '<div class="attr-card clickable ' + (isSel ? 'selected' : '') + '" data-toggle-territory="' + esc(ter.id) + '" role="button" tabindex="0">' +
+              '<div class="attr-top">' +
+                '<div>' +
+                  '<div class="attr-name">' + esc(ter.name) + '</div>' +
+                  '<div class="attr-meta">Region: ' + esc(ter.region || 'Regional') + '</div>' +
+                '</div>' +
+                '<span class="tag tag-primary tabular">' + st.inqCount + ' inquiries</span>' +
+              '</div>' +
+              '<div class="attr-meter"><div class="attr-meter-fill" style="width:' + st.appRate + '%;"></div></div>' +
+              '<div class="attr-badges tabular">' +
+                '<span><strong>' + st.appCount + '</strong> Apps (' + st.appRate + '%)</span>' +
+                '<span>&bull;</span>' +
+                '<span><strong>' + st.admits + '</strong> Admits</span>' +
+                '<span>&bull;</span>' +
+                '<span><strong>' + st.deposits + '</strong> Deposits Paid</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        } else {
+          // Feeder Schools from CrmLead.companyName matched to EduAdmissionsInquiry.email
+          var leadByEmail = Object.create(null);
+          state.leads.forEach(function (l) {
+            if (l.email) leadByEmail[String(l.email).toLowerCase()] = l;
+          });
+          var schoolBuckets = Object.create(null);
+          slice.inquiries.forEach(function (inq) {
+            var ld = inq.email ? leadByEmail[String(inq.email).toLowerCase()] : null;
+            var school = (ld && ld.companyName) ? ld.companyName : 'Direct / Alumni Feeder';
+            if (!schoolBuckets[school]) schoolBuckets[school] = [];
+            schoolBuckets[school].push(inq);
+          });
+          var schoolKeys = Object.keys(schoolBuckets);
+          if (schoolKeys.length === 0) {
+            listEl.innerHTML = '<div class="empty-state">No feeder school records in this filtered slice.</div>';
+            return;
+          }
+          listEl.innerHTML = schoolKeys.map(function (school) {
+            var st = buildStatsForGroup(schoolBuckets[school]);
+            return '<div class="attr-card">' +
+              '<div class="attr-top">' +
+                '<div>' +
+                  '<div class="attr-name">' + esc(school) + '</div>' +
+                  '<div class="attr-meta">Feeder High School / Sending Institution</div>' +
+                '</div>' +
+                '<span class="tag ' + (st.deposits > 0 ? 'tag-ok' : 'tag-info') + ' tabular">' + st.appRate + '% Conversion</span>' +
+              '</div>' +
+              '<div class="attr-meter"><div class="attr-meter-fill" style="width:' + st.appRate + '%;"></div></div>' +
+              '<div class="attr-badges tabular">' +
+                '<span><strong>' + st.inqCount + '</strong> Prospects</span>' +
+                '<span>&bull;</span>' +
+                '<span><strong>' + st.appCount + '</strong> Apps</span>' +
+                '<span>&bull;</span>' +
+                '<span><strong>' + st.admits + '</strong> Admits</span>' +
+                '<span>&bull;</span>' +
+                '<span><strong>' + st.deposits + '</strong> Deposits</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      function renderWaitlistPanel(simRes) {
+        var gridEl = document.getElementById('waitlistSummaryGrid');
+        var listEl = document.getElementById('waitlistCandidatesList');
+        var appById = mapById(state.applications);
+        var progById = mapById(state.programs);
+
+        var waveSeats = simRes.appliedWaitlist;
+        var offersNeeded = waveSeats > 0 ? Math.ceil(waveSeats / 0.62) : 0;
+
+        gridEl.innerHTML =
+          '<div class="wl-stat"><div class="wl-stat-label">Projected Seat Gap</div><div class="wl-stat-val tabular">' + simRes.waitlistNeededCount + ' seats</div></div>' +
+          '<div class="wl-stat"><div class="wl-stat-label">Simulated Wave Fill</div><div class="wl-stat-val tabular">+' + waveSeats + ' seats</div></div>' +
+          '<div class="wl-stat"><div class="wl-stat-label">72h Invites Needed (62%)</div><div class="wl-stat-val tabular">' + offersNeeded + ' offers</div></div>';
+
+        var waitlisted = state.decisions
+          .filter(function (d) { return d.decisionOutcome === 'WAITLIST'; })
+          .sort(function (a, b) { return Number(a.waitlistRank || 999) - Number(b.waitlistRank || 999); });
+
+        if (waitlisted.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">No ranked waitlist decisions currently staged in EduAdmissionDecision.</div>';
+          return;
+        }
+
+        listEl.innerHTML = waitlisted.map(function (dec) {
+          var app = appById[dec.applicationId];
+          var prog = app ? progById[app.targetProgramId] : null;
+          var appNum = app ? app.applicationNumber : 'APP-WAITLIST';
+          var name = app ? app.applicantName : 'Waitlisted Applicant';
+          var progCode = prog ? prog.code : 'PROGRAM';
+          var rankLabel = dec.waitlistRank ? ('Rank #' + dec.waitlistRank) : 'Unranked';
+          var targetUrl = app ? ('#/application-reader-detail/' + encodeURIComponent(app.id)) : '#/decisions-aid';
+
+          return '<div class="wl-candidate-row">' +
+            '<div>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<span class="tag tag-warn tabular">' + esc(rankLabel) + '</span>' +
+                '<a class="wl-cand-link" href="' + targetUrl + '" data-nav-app="' + esc(app ? app.id : '') + '">' + esc(name) + ' (' + esc(appNum) + ')</a>' +
+                '<span class="tag tag-neutral">' + esc(progCode) + '</span>' +
+              '</div>' +
+              '<div class="attr-meta" style="margin-top:4px;">' + esc(dec.conditionsSummary || 'Eligible for 72-hour waitlist offer wave') + '</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+              '<span class="tag tag-info">' + esc(dec.embargoStatus || 'STAGED_EMBARGOED') + '</span>' +
+              '<span class="tabular" style="font-size:12.5px;font-weight:700;">' + fmtMoney(dec.grossTuitionAmount || 0) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderSimulatorPanel(simRes) {
+        document.getElementById('simProgramScope').value = state.sim.programId;
+        document.getElementById('simScopeTargetTag').textContent = simRes.totalSeatTarget + ' seats';
+        document.getElementById('sliderMerit').value = state.sim.meritMultPct;
+        document.getElementById('valMerit').textContent = (state.sim.meritMultPct >= 0 ? '+' : '') + state.sim.meritMultPct + '%';
+        document.getElementById('sliderNeed').value = state.sim.needPoolDelta;
+        document.getElementById('valNeed').textContent = fmtSignedMoney(state.sim.needPoolDelta);
+        document.getElementById('sliderYield').value = state.sim.yieldOverridePct;
+        document.getElementById('valYield').textContent = (state.sim.yieldOverridePct >= 0 ? '+' : '') + Number(state.sim.yieldOverridePct).toFixed(1) + '%';
+        document.getElementById('autoLiftText').textContent = (simRes.autoLiftPct >= 0 ? '+' : '') + simRes.autoLiftPct.toFixed(1) + '%';
+        document.getElementById('sliderWaitlist').value = state.sim.waitlistFillSeats;
+        document.getElementById('valWaitlist').textContent = state.sim.waitlistFillSeats + ' seats';
+
+        var readout = document.getElementById('simReadoutBox');
+        var fillPct = simRes.totalSeatTarget > 0 ? Math.min(110, (simRes.simHeadcount / simRes.totalSeatTarget) * 100) : 0;
+        readout.innerHTML =
+          '<div class="readout-row"><span class="readout-label">Projected Entering Class</span><span class="readout-val tabular">' + simRes.simHeadcount + ' / ' + simRes.totalSeatTarget + ' (' + fmtPct(fillPct, 1) + ')</span></div>' +
+          '<div class="readout-row"><span class="readout-label">Projected Gross Tuition</span><span class="readout-val tabular">' + fmtMoney(simRes.simGross) + '</span></div>' +
+          '<div class="readout-row"><span class="readout-label">Merit Scholarships Spend</span><span class="readout-val tabular">-' + fmtMoney(simRes.simMerit) + '</span></div>' +
+          '<div class="readout-row"><span class="readout-label">Institutional Need Grants</span><span class="readout-val tabular">-' + fmtMoney(simRes.simNeed) + '</span></div>' +
+          '<div class="readout-row total"><span class="readout-label">Simulated Net Tuition Revenue</span><span class="readout-val tabular">' + fmtMoney(simRes.simNet) + '</span></div>' +
+          '<div class="readout-row"><span class="readout-label">Net Delta vs. Baseline</span><span class="readout-val tabular" style="color:' + (simRes.netDelta >= 0 ? 'var(--ok)' : 'var(--danger)') + ';">' + fmtSignedMoney(simRes.netDelta) + '</span></div>' +
+          '<div class="readout-row"><span class="readout-label">Simulated Discount Rate</span><span class="readout-val tabular">' + fmtPct(simRes.simDiscountPct, 2) + ' <span style="font-weight:500;color:var(--muted);">(Base ' + fmtPct(simRes.baseDiscountPct, 2) + ')</span></span></div>';
+
+        var budgetList = document.getElementById('simBudgetList');
+        var overNames = [];
+        budgetList.innerHTML = simRes.budgetStatusList.map(function (bs) {
+          if (bs.isOver) overNames.push(bs.budget.code);
+          var barColor = bs.isOver ? 'var(--danger)' : (bs.pct >= 85 ? 'var(--warn)' : 'var(--ok)');
+          var fillW = Math.min(100, Math.round(bs.pct));
+          return '<div class="budget-row ' + (bs.isOver ? 'over' : '') + '">' +
+            '<div class="budget-top">' +
+              '<span class="budget-code">' + esc(bs.budget.code) + '</span>' +
+              '<span class="tabular" style="font-weight:700;color:' + (bs.isOver ? 'var(--danger)' : 'var(--ink)') + ';">' + fmtPct(bs.pct, 1) + '</span>' +
+            '</div>' +
+            '<div class="budget-track"><div class="budget-fill" style="width:' + fillW + '%;background:' + barColor + ';"></div></div>' +
+            '<div class="budget-sub tabular">' +
+              '<span>' + esc(bs.budget.name) + '</span>' +
+              '<span>' + fmtCompactMoney(bs.simCommitted) + ' / ' + fmtCompactMoney(bs.cap) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var alertBox = document.getElementById('overcapAlertBox');
+        alertBox.classList.toggle('visible', simRes.anyBudgetOver);
+        if (simRes.anyBudgetOver) {
+          document.getElementById('overcapAlertText').textContent =
+            overNames.join(', ') + ' exceeds FY2026-27 cap — Dean Home WorkItem approval required (SHARED-06).';
+        }
+      }
+
+      function renderSnapshots() {
+        var listEl = document.getElementById('snapshotList');
+        var countTag = document.getElementById('snapshotCountTag');
+        countTag.textContent = state.snapshots.length + ' saved';
+
+        if (state.snapshots.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">No scenario snapshots saved yet. Tune any aid or yield slider above and click <strong>Save Scenario Snapshot</strong>.</div>';
+          return;
+        }
+
+        listEl.innerHTML = state.snapshots.map(function (snap) {
+          return '<div class="snapshot-card">' +
+            '<div class="snapshot-info">' +
+              '<div class="snapshot-title">' + esc(snap.label) + '</div>' +
+              '<div class="snapshot-meta tabular">' + esc(snap.scopeLabel) + ' · ' + snap.headcount + ' seats · Net ' + fmtCompactMoney(snap.netTuition) + ' · ' + fmtPct(snap.discountPct, 1) + ' disc.</div>' +
+            '</div>' +
+            '<div class="snapshot-btns">' +
+              '<button type="button" class="btn btn-sm" data-load-snapshot="' + esc(snap.id) + '">Load</button>' +
+              '<button type="button" class="btn btn-icon" data-delete-snapshot="' + esc(snap.id) + '" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt"></i></button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderAll() {
+        var slice = getFilteredSlice();
+        var simRes = computeSimulation();
+        renderHero(slice, simRes);
+        renderActiveFilterTags(slice);
+        renderFunnel(slice);
+        renderYieldChart(simRes);
+        renderAttribution(slice);
+        renderWaitlistPanel(simRes);
+        renderSimulatorPanel(simRes);
+        renderSnapshots();
+      }
+
+      function applyPreset(key) {
+        state.sim.presetKey = key;
+        if (key === 'baseline') {
+          state.sim.programId = 'ALL';
+          state.sim.meritMultPct = 0;
+          state.sim.needPoolDelta = 0;
+          state.sim.yieldOverridePct = 0;
+          state.sim.waitlistFillSeats = 0;
+        } else if (key === 'bscs-merit-15') {
+          var bscs = state.programs.find(function (p) { return p.code === 'BS-CS'; });
+          state.sim.programId = bscs ? bscs.id : 'ALL';
+          state.sim.meritMultPct = 15;
+          state.sim.needPoolDelta = 0;
+          state.sim.yieldOverridePct = 0;
+          state.sim.waitlistFillSeats = 0;
+        } else if (key === 'discount-cap-28') {
+          state.sim.programId = 'ALL';
+          state.sim.meritMultPct = -10;
+          state.sim.needPoolDelta = -50000;
+          state.sim.yieldOverridePct = 0;
+          state.sim.waitlistFillSeats = 6;
+        } else if (key === 'waitlist-fill') {
+          state.sim.programId = 'ALL';
+          state.sim.meritMultPct = 0;
+          state.sim.needPoolDelta = 40000;
+          state.sim.yieldOverridePct = 0;
+          state.sim.waitlistFillSeats = 13;
+        }
+        renderAll();
+      }
+
+      function saveCurrentSnapshot() {
+        var simRes = computeSimulation();
+        var snap = {
+          id: 'snap-' + Date.now(),
+          label: 'Run #' + (state.snapshots.length + 1) + ' (' + (state.sim.meritMultPct >= 0 ? '+' : '') + state.sim.meritMultPct + '% Merit)',
+          scopeLabel: simRes.scopeLabel,
+          headcount: simRes.simHeadcount,
+          netTuition: simRes.simNet,
+          discountPct: simRes.simDiscountPct,
+          params: {
+            programId: state.sim.programId,
+            meritMultPct: state.sim.meritMultPct,
+            needPoolDelta: state.sim.needPoolDelta,
+            yieldOverridePct: state.sim.yieldOverridePct,
+            waitlistFillSeats: state.sim.waitlistFillSeats,
+            presetKey: state.sim.presetKey
+          }
+        };
+        state.snapshots.unshift(snap);
+        persistSnapshots();
+        renderSnapshots();
+        toast('Scenario snapshot saved (' + simRes.simHeadcount + ' seats · ' + fmtPct(simRes.simDiscountPct, 1) + ' discount rate).', 'success');
+      }
+
+      function exportScenarioCsv() {
+        var simRes = computeSimulation();
+        var header = ['ProgramCode', 'ProgramTitle', 'SeatTarget', 'Fall2025YieldPct', 'Fall2026BasePct', 'SimulatedYieldPct', 'SimulatedHeads', 'MeritSpendUSD', 'NeedSpendUSD', 'NetTuitionUSD'];
+        var lines = [header.join(',')];
+        simRes.programBreakdowns.forEach(function (r) {
+          lines.push([
+            '"' + r.program.code + '"',
+            '"' + String(r.program.title).replace(/"/g, '""') + '"',
+            r.seatTarget,
+            (r.histYield25 * 100).toFixed(1),
+            (r.baseYield * 100).toFixed(1),
+            (r.simYield * 100).toFixed(1),
+            r.simHeads,
+            r.simMerit.toFixed(2),
+            r.simNeed.toFixed(2),
+            r.simNet.toFixed(2)
+          ].join(','));
+        });
+        var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'northbridge-yield-simulation.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        toast('Exported Decimal128 yield simulation CSV (' + simRes.programBreakdowns.length + ' programs).', 'success');
+      }
+
+      function clearAllFilters() {
+        state.filters.termId = 'ALL';
+        state.filters.campaignId = 'ALL';
+        state.filters.territoryId = 'ALL';
+        state.filters.lens = 'ALL';
+        document.getElementById('filterTerm').value = 'ALL';
+        document.getElementById('filterCampaign').value = 'ALL';
+        document.getElementById('filterTerritory').value = 'ALL';
+        document.getElementById('filterLens').value = 'ALL';
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function runAiAnalysis(promptText) {
+        var slice = getFilteredSlice();
+        var simRes = computeSimulation();
+        var box = document.getElementById('aiResponseBox');
+        var q = String(promptText || '').trim();
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'education-admissions-and-enrollment-management',
+            route: 'yield-analytics',
+            prompt: q,
+            summary: { headcount: simRes.simHeadcount, discountPct: simRes.simDiscountPct }
+          });
+        }
+        if (window.rapiderApi && typeof window.rapiderApi.triggerWorkflow === 'function') {
+          try {
+            window.rapiderApi.triggerWorkflow('embargoedDecisionReleaseWorkflow', {
+              mode: 'YIELD_SIMULATION_BRIEF',
+              prompt: q
+            });
+          } catch (_) {}
+        }
+
+        if (/bs-cs|merit|15%|budget/i.test(q)) {
+          var bscs = state.programs.find(function (p) { return p.code === 'BS-CS'; });
+          var seatTarget = (bscs && bscs.requirementGroupsJson && bscs.requirementGroupsJson.seatTarget) || 120;
+          var bm = PROGRAM_BENCHMARKS['BS-CS'];
+          var baseHeads = Math.round(bm.baseAdmits * 0.42);
+          var newYield = 0.42 + (0.15 * 0.22);
+          var simHeads = Math.round(bm.baseAdmits * newYield);
+          var simMerit = round2(bm.baseMeritTotal * 1.15 * (simHeads / Math.max(1, baseHeads)));
+          var meritPool = state.budgets.find(function (b) { return b.code === 'BUD-MERIT-2026'; });
+          var cap = meritPool ? Number(meritPool.totalAmount) : 2400000;
+          var newMeritTotal = round2(1485000 + (simMerit - bm.baseMeritTotal));
+          var utilPct = (newMeritTotal / cap) * 100;
+          box.innerHTML = '<strong>Grounded BS-CS +15% Merit Simulation:</strong><br>' +
+            '&bull; <strong>Projected Yield Lift:</strong> 42.0% &rarr; <strong>' + fmtPct(newYield * 100, 1) + '</strong> (+' + (simHeads - baseHeads) + ' seats; <strong>' + simHeads + ' / ' + seatTarget + '</strong> BS-CS target)<br>' +
+            '&bull; <strong>BS-CS Merit Spend:</strong> ' + fmtMoney(bm.baseMeritTotal) + ' &rarr; <strong>' + fmtMoney(simMerit) + '</strong><br>' +
+            '&bull; <strong>BUD-MERIT-2026 Utilization:</strong> ' + fmtMoney(newMeritTotal) + ' / ' + fmtMoney(cap) + ' (<strong>' + fmtPct(utilPct, 1) + '</strong> — within FY2026-27 envelope).';
+        } else if (/campaign|territory|source/i.test(q)) {
+          box.innerHTML = '<strong>Grounded Source &amp; Territory Conversion Summary:</strong><br>' +
+            '&bull; <strong>Top Inquiry-to-App Volume:</strong> <code>CMP-2026-EA</code> &amp; <code>CMP-2026-ALUM</code> (100% app conversion in current slice)<br>' +
+            '&bull; <strong>Highest Deposit Yield:</strong> <code>CMP-2026-K12OH</code> (Liam Gallagher K-12 fast-path) and <code>CMP-2026-APAC</code> (Sora Takahashi MS-DS)<br>' +
+            '&bull; <strong>Active Slice Totals:</strong> ' + slice.inquiries.length + ' inquiries &rarr; ' + slice.applications.length + ' apps &rarr; ' + slice.decisions.length + ' decisions.';
+        } else {
+          var gap = Math.max(1, simRes.waitlistNeededCount);
+          var invites = Math.ceil(gap / 0.62);
+          box.innerHTML = '<strong>72-Hour Waitlist Wave Sizing (ADM-019):</strong><br>' +
+            '&bull; <strong>Simulated Seat Gap:</strong> ' + gap + ' seats across scoped programs<br>' +
+            '&bull; <strong>Required 72h Offers (at 62% acceptance):</strong> <strong>' + invites + ' offers</strong><br>' +
+            '&bull; <strong>Next Ranked Candidate:</strong> <code>Zayd Al-Mansoor (APP-2026-04238 · BA-ECON · Rank #1)</code>.';
+        }
+      }
+
+      function bindEvents() {
+        var sidebar = document.getElementById('suiteSidebar');
+        var shade = document.getElementById('sidebarShade');
+
+        function toggleMenu(open) {
+          sidebar.classList.toggle('open', open);
+          shade.classList.toggle('open', open);
+        }
+
+        document.getElementById('btnMobileMenu').addEventListener('click', function () { toggleMenu(true); });
+        shade.addEventListener('click', function () { toggleMenu(false); });
+        document.getElementById('brandHomeBtn').addEventListener('click', function () {
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            window.rapiderApi.navigate(['admissions-pulse']);
+          } else {
+            location.hash = '#/admissions-pulse';
+          }
+        });
+
+        document.getElementById('filterTerm').addEventListener('change', function (e) { state.filters.termId = e.target.value; renderAll(); });
+        document.getElementById('filterCampaign').addEventListener('change', function (e) { state.filters.campaignId = e.target.value; renderAll(); });
+        document.getElementById('filterTerritory').addEventListener('change', function (e) { state.filters.territoryId = e.target.value; renderAll(); });
+        document.getElementById('filterLens').addEventListener('change', function (e) { state.filters.lens = e.target.value; renderAll(); });
+        document.getElementById('btnResetSliceFilters').addEventListener('click', clearAllFilters);
+
+        document.getElementById('simProgramScope').addEventListener('change', function (e) {
+          state.sim.programId = e.target.value;
+          state.sim.presetKey = 'custom';
+          renderAll();
+        });
+        document.getElementById('sliderMerit').addEventListener('input', function (e) {
+          state.sim.meritMultPct = Number(e.target.value);
+          state.sim.presetKey = 'custom';
+          renderAll();
+        });
+        document.getElementById('sliderNeed').addEventListener('input', function (e) {
+          state.sim.needPoolDelta = Number(e.target.value);
+          state.sim.presetKey = 'custom';
+          renderAll();
+        });
+        document.getElementById('sliderYield').addEventListener('input', function (e) {
+          state.sim.yieldOverridePct = Number(e.target.value);
+          state.sim.presetKey = 'custom';
+          renderAll();
+        });
+        document.getElementById('sliderWaitlist').addEventListener('input', function (e) {
+          state.sim.waitlistFillSeats = Number(e.target.value);
+          state.sim.presetKey = 'custom';
+          renderAll();
+        });
+
+        document.getElementById('btnResetBaseline').addEventListener('click', function () {
+          applyPreset('baseline');
+          toast('Simulator reset to live cohort baseline.', 'info');
+        });
+        document.getElementById('btnSaveSnapshot').addEventListener('click', saveCurrentSnapshot);
+        document.getElementById('btnSaveSnapshotTop').addEventListener('click', saveCurrentSnapshot);
+        document.getElementById('btnExportCsv').addEventListener('click', exportScenarioCsv);
+
+        document.getElementById('btnFlagBudgetWorkItem').addEventListener('click', function () {
+          openConfirmModal({
+            title: 'Submit Over-Cap Aid Dean WorkItem',
+            message: 'Simulated financial aid exceeds an approved FY2026-27 FinBudget cap. Submit an Over-Cap Aid Approval WorkItem to Dean Dr. Elena Vance (EMP-ADM-001)?',
+            okText: 'Submit WorkItem',
+            isDanger: false,
+            onConfirm: async function () {
+              if (window.rapiderApi && typeof window.rapiderApi.triggerWorkflow === 'function') {
+                try {
+                  await window.rapiderApi.triggerWorkflow('embargoedDecisionReleaseWorkflow', {
+                    action: 'OVER_CAP_AID_WORKITEM',
+                    meritMultPct: state.sim.meritMultPct,
+                    needPoolDelta: state.sim.needPoolDelta
+                  });
+                } catch (_) {}
+              }
+              toast('Over-Cap Aid WorkItem routed to Dr. Elena Vance for governance review.', 'success');
+            }
+          });
+        });
+
+        // AI Drawer
+        var aiBackdrop = document.getElementById('aiDrawerBackdrop');
+        document.getElementById('btnAskRapider').addEventListener('click', function () { aiBackdrop.classList.add('open'); });
+        document.getElementById('btnCloseAiDrawer').addEventListener('click', function () { aiBackdrop.classList.remove('open'); });
+        document.getElementById('btnCloseAiFoot').addEventListener('click', function () { aiBackdrop.classList.remove('open'); });
+        aiBackdrop.addEventListener('click', function (e) {
+          if (e.target === aiBackdrop) aiBackdrop.classList.remove('open');
+        });
+        document.getElementById('aiForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          runAiAnalysis(document.getElementById('aiPromptInput').value);
+        });
+        document.getElementById('btnApplyAiScenario').addEventListener('click', function () {
+          applyPreset('bscs-merit-15');
+          aiBackdrop.classList.remove('open');
+          toast('Applied BS-CS +15% Merit scenario to live simulator.', 'success');
+        });
+
+        // Confirm Modal
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var cb = state.confirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') await cb();
+        });
+
+        // Delegated clicks for dynamic controls
+        document.addEventListener('click', function (e) {
+          var presetBtn = e.target.closest('[data-preset]');
+          if (presetBtn) {
+            applyPreset(presetBtn.dataset.preset);
+            return;
+          }
+
+          var yvBtn = e.target.closest('[data-yield-view]');
+          if (yvBtn) {
+            state.yieldView = yvBtn.dataset.yieldView;
+            renderYieldChart(computeSimulation());
+            return;
+          }
+
+          var attrBtn = e.target.closest('[data-attr-tab]');
+          if (attrBtn) {
+            state.attrTab = attrBtn.dataset.attrTab;
+            renderAttribution(getFilteredSlice());
+            return;
+          }
+
+          var clearChipBtn = e.target.closest('[data-clear-filter]');
+          if (clearChipBtn) {
+            var k = clearChipBtn.dataset.clearFilter;
+            state.filters[k] = 'ALL';
+            populateDropdowns();
+            document.getElementById('filterLens').value = state.filters.lens;
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnClearAllFilters')) {
+            clearAllFilters();
+            return;
+          }
+
+          var progTarget = e.target.closest('[data-select-program], [data-chart-program]');
+          if (progTarget) {
+            var pid = progTarget.dataset.selectProgram || progTarget.dataset.chartProgram;
+            state.sim.programId = (state.sim.programId === pid) ? 'ALL' : pid;
+            state.sim.presetKey = 'custom';
+            renderAll();
+            return;
+          }
+
+          var cmpTarget = e.target.closest('[data-toggle-campaign]');
+          if (cmpTarget) {
+            var cid = cmpTarget.dataset.toggleCampaign;
+            state.filters.campaignId = (state.filters.campaignId === cid) ? 'ALL' : cid;
+            document.getElementById('filterCampaign').value = state.filters.campaignId;
+            renderAll();
+            return;
+          }
+
+          var terTarget = e.target.closest('[data-toggle-territory]');
+          if (terTarget) {
+            var tid = terTarget.dataset.toggleTerritory;
+            state.filters.territoryId = (state.filters.territoryId === tid) ? 'ALL' : tid;
+            document.getElementById('filterTerritory').value = state.filters.territoryId;
+            renderAll();
+            return;
+          }
+
+          var loadSnap = e.target.closest('[data-load-snapshot]');
+          if (loadSnap) {
+            var sObj = state.snapshots.find(function (s) { return s.id === loadSnap.dataset.loadSnapshot; });
+            if (sObj && sObj.params) {
+              state.sim = Object.assign({}, sObj.params);
+              renderAll();
+              toast('Loaded snapshot: ' + sObj.label, 'info');
+            }
+            return;
+          }
+
+          var delSnap = e.target.closest('[data-delete-snapshot]');
+          if (delSnap) {
+            var sid = delSnap.dataset.deleteSnapshot;
+            var targetSnap = state.snapshots.find(function (s) { return s.id === sid; });
+            openConfirmModal({
+              title: 'Delete Scenario Snapshot',
+              message: 'Remove saved snapshot "' + (targetSnap ? targetSnap.label : 'Scenario') + '" from this session?',
+              okText: 'Delete Snapshot',
+              isDanger: true,
+              onConfirm: function () {
+                state.snapshots = state.snapshots.filter(function (s) { return s.id !== sid; });
+                persistSnapshots();
+                renderSnapshots();
+                toast('Scenario snapshot deleted.', 'info');
+              }
+            });
+            return;
+          }
+
+          var aiChip = e.target.closest('[data-ai-prompt]');
+          if (aiChip) {
+            var pTxt = aiChip.dataset.aiPrompt;
+            document.getElementById('aiPromptInput').value = pTxt;
+            runAiAnalysis(pTxt);
+            return;
+          }
+
+          var appLink = e.target.closest('[data-nav-app]');
+          if (appLink && appLink.dataset.navApp) {
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              window.rapiderApi.navigate(['application-reader-detail', appLink.dataset.navApp]);
+            }
+          }
+        });
+      }
+
+      bindEvents();
+      hydrateData();
+    })();
+  </script>
+</body>
+</html>
